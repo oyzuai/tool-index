@@ -506,6 +506,13 @@
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "9.9.3": {
+        "first_failed": "2026-12-01T21:10:38.891946576Z",
+        "last_attempt": "2026-12-01T21:10:38.891946576Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
       }
     },
     "core:helm": {
@@ -1235,6 +1242,20 @@
       "1.106.1": {
         "first_failed": "2026-11-25T21:02:42.932109628Z",
         "last_attempt": "2026-11-25T21:02:42.932109628Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "1.106.2": {
+        "first_failed": "2026-12-01T21:10:38.891946576Z",
+        "last_attempt": "2026-12-01T21:10:38.891946576Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "1.106.3": {
+        "first_failed": "2026-12-01T21:10:38.891946576Z",
+        "last_attempt": "2026-12-01T21:10:38.891946576Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
