@@ -65,6 +65,34 @@
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 24095"
       },
+      "3.4.16": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 24043"
+      },
+      "3.4.18": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 24023"
+      },
+      "3.5.10": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 23899"
+      },
+      "3.5.12": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 24167"
+      },
       "3.5.5": {
         "first_failed": "2026-10-13T10:40:30.012573449Z",
         "last_attempt": "2026-10-22T19:03:57.538842589Z",
@@ -123,10 +151,24 @@
       },
       "3.6.3": {
         "first_failed": "2026-11-25T21:02:42.932109628Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 1,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 2,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 23951"
+      },
+      "3.6.4": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 24083"
+      },
+      "3.6.6": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 24147"
       }
     },
     "aqua:caddyserver/caddy": {
@@ -176,24 +218,31 @@
     "aqua:fluxcd/flux2": {
       "2.10.0": {
         "first_failed": "2026-11-15T23:03:05.347556261Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 2,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 3,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 25079"
       },
       "2.10.1": {
         "first_failed": "2026-11-25T21:02:42.932109628Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 1,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 2,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 25379"
+      },
+      "2.10.2": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 25135"
       }
     },
     "aqua:golang-migrate/migrate": {
       "4.20.0": {
         "first_failed": "2026-10-11T10:04:54.495778694Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 7,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 8,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native artifact: HTTP 404 Not Found"
       }
@@ -201,15 +250,15 @@
     "aqua:google/osv-scanner": {
       "2.7.0": {
         "first_failed": "2026-10-12T10:53:37.076086902Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 6,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 7,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 23623"
       },
       "2.7.1": {
         "first_failed": "2026-11-15T23:03:05.347556261Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 2,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 3,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 23299"
       }
@@ -217,15 +266,15 @@
     "aqua:ko-build/ko": {
       "0.19.0": {
         "first_failed": "2026-10-11T10:04:54.495778694Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 7,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 8,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native slsa-provenance#0: provenance file: HTTP 404 Not Found"
       },
       "0.19.1": {
         "first_failed": "2026-10-11T10:04:54.495778694Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 7,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 8,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 25375"
       }
@@ -247,22 +296,22 @@
       },
       "5.5.0": {
         "first_failed": "2026-10-11T10:04:54.495778694Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 7,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 8,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 22931"
       },
       "5.6.0": {
         "first_failed": "2026-10-12T10:53:37.076086902Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 6,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 7,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 24779"
       },
       "5.7.0": {
         "first_failed": "2026-11-25T21:02:42.932109628Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 1,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 2,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 24183"
       }
@@ -293,10 +342,19 @@
       },
       "5.0.0": {
         "first_failed": "2026-10-11T10:04:54.495778694Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 7,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 8,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "darwin/amd64/native slsa-provenance#0: the provenance file is not a DSSE envelope: missing field `payloadType` at line 1 column 30307"
+      }
+    },
+    "aqua:watchexec/watchexec": {
+      "2.9.0": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "darwin/amd64/native artifact: HTTP 404 Not Found"
       }
     },
     "core:ant": {
@@ -344,6 +402,13 @@
       }
     },
     "core:dotnet": {
+      "10.0.116": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
       "10.0.400": {
         "first_failed": "2026-11-15T23:03:05.347556261Z",
         "last_attempt": "2026-11-15T23:03:05.347556261Z",
@@ -379,9 +444,23 @@
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
+      "10.0.405": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
       "11.0.100": {
         "first_failed": "2026-11-15T23:03:05.347556261Z",
         "last_attempt": "2026-11-15T23:03:05.347556261Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.101": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
@@ -465,6 +544,13 @@
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
+      "8.14.9": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
       "9.8.0": {
         "first_failed": "2026-10-22T14:01:51.717252603Z",
         "last_attempt": "2026-11-15T23:03:05.347556261Z",
@@ -503,6 +589,20 @@
       "9.9.2": {
         "first_failed": "2026-11-25T21:02:42.932109628Z",
         "last_attempt": "2026-11-25T21:02:42.932109628Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "9.9.3": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "9.9.4": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
@@ -589,6 +689,13 @@
       "4.3.2": {
         "first_failed": "2026-11-15T23:03:05.347556261Z",
         "last_attempt": "2026-11-15T23:03:05.347556261Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "4.3.3": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
@@ -893,6 +1000,13 @@
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
+      "1.35.12": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
       "1.35.7": {
         "first_failed": "2026-10-22T14:01:51.717252603Z",
         "last_attempt": "2026-11-15T23:03:05.347556261Z",
@@ -949,6 +1063,13 @@
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
+      "1.36.8": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
       "1.37.0": {
         "first_failed": "2026-10-22T14:01:51.717252603Z",
         "last_attempt": "2026-11-15T23:03:05.347556261Z",
@@ -976,6 +1097,13 @@
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "1.37.4": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
       }
     },
     "core:liquibase": {
@@ -999,6 +1127,13 @@
         "attempts": 3,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "5.0.5": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
       }
     },
     "core:maven": {
@@ -1019,6 +1154,13 @@
       "3.10.2": {
         "first_failed": "2026-11-25T21:02:42.932109628Z",
         "last_attempt": "2026-11-25T21:02:42.932109628Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "3.10.3": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
@@ -1090,8 +1232,8 @@
       },
       "11.28.13": {
         "first_failed": "2026-11-25T21:02:42.932109628Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 1,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 2,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
       },
@@ -1132,7 +1274,14 @@
       },
       "11.29.0": {
         "first_failed": "2026-11-25T21:02:42.932109628Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 2,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "11.29.1": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
@@ -1141,15 +1290,15 @@
     "core:python": {
       "3.10.22": {
         "first_failed": "2026-10-22T14:01:51.717252603Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 4,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 5,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
       },
       "3.13.16": {
         "first_failed": "2026-10-22T14:01:51.717252603Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 4,
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 5,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
       },
@@ -1238,6 +1387,27 @@
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
+      },
+      "1.106.2": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "1.106.3": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "1.106.4": {
+        "first_failed": "2026-12-11T19:39:15.372550888Z",
+        "last_attempt": "2026-12-11T19:39:15.372550888Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
       }
     },
     "core:zig": {
