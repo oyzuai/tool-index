@@ -126,32 +126,28 @@ jobs:
           echo "${changed:-No plugin release changed.}"
           command=
           if [ -n "$changed" ]; then command=check; fi
-          # A change to the check itself is tried on every published plugin.
+          # A change to the check itself is tried on every plugin in the catalog.
           if ! git diff --quiet "$BASE...HEAD" -- .github/scripts/public-oyzu.py .github/samples; then
-            command="$command every"
+            command=every
           fi
-          echo "commands=$command" >> "$GITHUB_OUTPUT"
+          echo "command=$command" >> "$GITHUB_OUTPUT"
       - name: Install the public oyzu
-        if: steps.find.outputs.commands != ''
+        if: steps.find.outputs.command != ''
         env:
           GH_TOKEN: ${{ github.token }}   # for GitHub's API rate limit only
         run: |
           curl -fsSL --retry 3 https://docs.oyzu.ai/install.sh -o "$RUNNER_TEMP/install.sh"
           sh "$RUNNER_TEMP/install.sh" --no-modify-path --dir "$RUNNER_TEMP/oyzu"
       - name: Build with the public oyzu
-        if: steps.find.outputs.commands != ''
+        if: steps.find.outputs.command != ''
         env:
           BASE: origin/${{ github.event.pull_request.base.ref }}
-          COMMANDS: ${{ steps.find.outputs.commands }}
+          COMMAND: ${{ steps.find.outputs.command }}
         run: |
           # Ubuntu 24.04 can block the user namespaces oyzu's sandbox needs.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          status=0
-          for command in $COMMANDS; do
-            .github/scripts/public-oyzu.py "$command" --base "$BASE" \
-              --cli "$RUNNER_TEMP/oyzu/oyzu" --summary "$GITHUB_STEP_SUMMARY" || status=1
-          done
-          exit "$status"
+          .github/scripts/public-oyzu.py "$COMMAND" --base "$BASE" \
+            --cli "$RUNNER_TEMP/oyzu/oyzu" --summary "$GITHUB_STEP_SUMMARY"
 
   # Runs none of the pull request's code: it only reads reviews and sets the
   # `index-review` status, so the write permission never reaches the build.

@@ -213,10 +213,17 @@ class PublicOyzu(unittest.TestCase):
         new = catalog(release('0.1.0', support='deprecated'), release('0.1.1', ['new']), release('0.1.3'))
         self.assertEqual(self.run_check(old, new, command='list'), (0, 'oyzu/go 0.1.1 0.1.3 -0.1.2\n'))
 
-    def test_every_builds_what_the_published_catalog_gives(self):
+    def test_every_builds_packages_that_did_not_change(self):
         code, output = self.run_check(catalog(release('0.1.0')), catalog(release('0.1.0')), command='every')
         self.assertEqual(code, 0, output)
         self.assertEqual(self.built(), ['0.1.0'])
+
+    def test_every_uses_the_catalog_as_the_change_leaves_it(self):
+        both = release('0.1.0'), release('0.1.9')
+        code, output = self.run_check(catalog(*both), catalog(both[0], release('0.2.0'), withdrawn=['0.1.9']),
+                                      command='every')
+        self.assertEqual(code, 0, output)
+        self.assertEqual(self.built(), ['0.2.0 bound', '0.1.0 bound'])
 
     def test_every_supported_builder_has_a_sample(self):
         packages = tomllib.loads((ROOT / 'config/plugins.toml').read_text())['packages']
