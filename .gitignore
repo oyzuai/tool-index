@@ -4,3 +4,4 @@ target/
 /release/
 /tags.txt
 .oyzu/
+__pycache__/

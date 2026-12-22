@@ -1,0 +1,15 @@
+[project]
+name = "hello"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+hello = "hello:main"
+
+[build-system]
+requires = ["setuptools==84.1.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["hello"]
