@@ -1227,12 +1227,13 @@ impl Release {
             "must address the release root digest",
         )?;
         // The official repository holds the official publisher's packages only.
-        // GHCR's default port names the same repository. The contract also lets
+        // GHCR's default port names the same repository, also with leading
+        // zeros. The contract also lets
         // a company catalog route an official package through its own mirror;
         // this catalog is the official one, so it never does.
-        let normalized = match registry.strip_suffix(":443") {
-            Some(host) => format!("{host}/{repository}"),
-            None => location.to_owned(),
+        let normalized = match registry.split_once(':') {
+            Some((host, port)) if port.parse() == Ok(443_u16) => format!("{host}/{repository}"),
+            _ => location.to_owned(),
         };
         let ok = if package.publisher == OFFICIAL_PUBLISHER {
             location == format!("{OFFICIAL_REPOSITORY}{}", package.name)

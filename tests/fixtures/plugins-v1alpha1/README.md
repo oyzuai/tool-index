@@ -1,7 +1,7 @@
 # Vendored plugins-v1alpha1 contract files
 
 Copied unchanged from `oyzuai/oyzu` at commit
-`2434306bfc6e06cd9c2452b1c3e4213676d8f2e2`
+`7d3b6d8fe93e9a2b4af70b0f29338b2c25670c99`
 (`docs/contracts/plugins-v1alpha1/`). The canonical contract lives there; these
 copies let the release tool's tests run without access to private oyzu. To
 refresh, copy the same files from a newer oyzu commit and update this SHA; the
