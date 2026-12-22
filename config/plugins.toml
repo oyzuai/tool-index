@@ -321,6 +321,145 @@ status = "supported"
 
 [[packages]]
 publisher = "oyzu"
+name = "github-pages"
+maintainer = "Oyzu maintainers"
+
+[[packages.releases]]
+version = "0.1.0"
+major = 0
+preview = false
+protocol_generations = ["v1alpha1"]
+root_digest = "sha256:f233326b7e3f8c7e19c119f3399a404120ce1229f6ec3aaa0cb1a736064fc427"
+
+[[packages.releases.roles]]
+role = "deployer"
+features = []
+
+[[packages.releases.profiles]]
+name = "site"
+role = "deployer"
+
+[[packages.releases.platforms]]
+os = "linux"
+arch = "amd64"
+abi = "musl"
+manifest_digest = "sha256:bbdb49151299d30ee683d88c040cedaabcb57c126f599e850b1b1d1dedaa8e6e"
+payload_digest = "sha256:229a221f57fdee82055ed2a0b955507de852a0d74101c501baed55cf83ea95d9"
+size = 1349898
+
+[[packages.releases.platforms]]
+os = "windows"
+arch = "amd64"
+abi = "msvc"
+manifest_digest = "sha256:08dbd90751e13f4e4db83086ae749d57bbeab103fead3bba91f65b77393e5936"
+payload_digest = "sha256:3442376a4fe2128989aeaabcc4e5da07151960ed6e675bf7ffe664ae4a9be9a5"
+size = 1271250
+
+[[packages.releases.routes]]
+type = "oci"
+reference = "ghcr.io/oyzuai/plugins/github-pages@sha256:f233326b7e3f8c7e19c119f3399a404120ce1229f6ec3aaa0cb1a736064fc427"
+
+# No core or platform is recorded as tested: add them (--tested CORE=os/arch[/abi],...)
+# once they have run a build with this release.
+[packages.releases.qualification]
+tested = []
+
+[packages.releases.qualification.support]
+status = "supported"
+
+[[packages.releases]]
+version = "0.1.1"
+major = 0
+preview = false
+protocol_generations = ["v1alpha1"]
+root_digest = "sha256:62868319bafc58870168cbc9bb9eb1e58f2bfb2abf2f5e068ba027912efb4397"
+
+[[packages.releases.roles]]
+role = "deployer"
+features = []
+
+[[packages.releases.profiles]]
+name = "site"
+role = "deployer"
+
+[[packages.releases.platforms]]
+os = "linux"
+arch = "amd64"
+abi = "musl"
+manifest_digest = "sha256:676e2fddc25dbea468977929d8d3face4a8d6ea45d6917260871d6e4fb4b8753"
+payload_digest = "sha256:d63567ae240d723a4e8a10c889e0b3731da8a9f9d1b6c0916f3604eddf1e8725"
+size = 1342871
+
+[[packages.releases.platforms]]
+os = "windows"
+arch = "amd64"
+abi = "msvc"
+manifest_digest = "sha256:b3cd8a2eea1819db3c2f9cb42c14bd773d60f50b5bf4e12fec9e2ac43c43a996"
+payload_digest = "sha256:1cdf9cb14317dd28413c567872cf5cbb72d06a4dc43396ba8ba68f2f0f3c540e"
+size = 1269983
+
+[[packages.releases.routes]]
+type = "oci"
+reference = "ghcr.io/oyzuai/plugins/github-pages@sha256:62868319bafc58870168cbc9bb9eb1e58f2bfb2abf2f5e068ba027912efb4397"
+
+# No core or platform is recorded as tested: add them (--tested CORE=os/arch[/abi],...)
+# once they have run a build with this release.
+[packages.releases.qualification]
+tested = []
+
+[packages.releases.qualification.support]
+status = "supported"
+
+[[packages]]
+publisher = "oyzu"
+name = "github-release"
+maintainer = "Oyzu maintainers"
+
+[[packages.releases]]
+version = "0.1.0"
+major = 0
+preview = false
+protocol_generations = ["v1alpha1"]
+root_digest = "sha256:50a952c488ee3ada8f9d4210ffb59fb286b9eb3636bd974295496da0e93ba405"
+
+[[packages.releases.roles]]
+role = "publisher"
+features = []
+
+[[packages.releases.profiles]]
+name = "publish"
+role = "publisher"
+
+[[packages.releases.platforms]]
+os = "linux"
+arch = "amd64"
+abi = "musl"
+manifest_digest = "sha256:5529708e00cecdb0c2b807789ff62698e0215d267ad96303a6e55caf347b6db3"
+payload_digest = "sha256:6f0a2022b83485db7dc07093e646118296271c6ede89889baa1eb14175a38f25"
+size = 9238779
+
+[[packages.releases.platforms]]
+os = "linux"
+arch = "arm64"
+abi = "musl"
+manifest_digest = "sha256:7cbf73bc411e52118e5b1ecc2c444de30f0fd426a7d2e377269f51fb32dccd7e"
+payload_digest = "sha256:3e4e5d427bc205c6355dad89198c0070dbd2563f965e0ef652f72551f5b71562"
+size = 9131185
+
+[[packages.releases.routes]]
+type = "oci"
+reference = "ghcr.io/oyzuai/plugins/github-release@sha256:50a952c488ee3ada8f9d4210ffb59fb286b9eb3636bd974295496da0e93ba405"
+
+# No core or platform is recorded as tested: add them (--tested CORE=os/arch[/abi],...)
+# once they have run a build with this release.
+[packages.releases.qualification]
+tested = []
+
+[packages.releases.qualification.support]
+status = "supported"
+
+[[packages]]
+publisher = "oyzu"
 name = "go"
 maintainer = "Oyzu maintainers"
 
@@ -2468,6 +2607,20 @@ package = "oyzu/dotnet"
 profile = "sdk"
 role = "builder"
 description = "Build, test and publish .NET projects and solutions with the dotnet SDK."
+
+[[references]]
+reference = "github-pages/site"
+package = "oyzu/github-pages"
+profile = "site"
+role = "deployer"
+description = "Deploy a built static site to GitHub Pages."
+
+[[references]]
+reference = "github-release/publish"
+package = "oyzu/github-release"
+profile = "publish"
+role = "publisher"
+description = "Publish finished build artifacts to an existing GitHub release."
 
 [[references]]
 reference = "go/app"
