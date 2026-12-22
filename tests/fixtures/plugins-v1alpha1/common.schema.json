@@ -47,21 +47,31 @@
       "const": "v1alpha1"
     },
     "role": {
-      "description": "Core role contracts. The preview defines only the builder role.",
+      "description": "Core builder, publisher and deployer role contracts.",
       "enum": [
-        "builder"
+        "builder",
+        "publisher",
+        "deployer"
       ]
     },
     "operation": {
-      "description": "describe is common to every role; the rest are preview builder-role operations on the native host lane.",
+      "description": "describe is common to every role; target operations belong to deployers and native task/build operations to builders.",
       "enum": [
         "describe",
+        "target-plan",
+        "target-apply",
+        "target-read-back",
         "tasks",
         "requirements",
         "native-admission",
         "native-build",
+        "captured-plan",
         "native-test",
-        "task-command"
+        "task-command",
+        "destination-plan",
+        "destination-inspect",
+        "destination-publish",
+        "destination-read-back"
       ]
     },
     "feature": {
@@ -91,11 +101,6 @@
       "description": "A target, task, artifact or operation name, matching core's identifier rule.",
       "type": "string",
       "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
-    },
-    "stage": {
-      "description": "A build stage or conventional task name.",
-      "type": "string",
-      "pattern": "^[a-z][a-z0-9-]{0,63}$"
     },
     "relativePath": {
       "description": "A portable path relative to the target root using / separators. No absolute paths, empty, . or .. components, backslashes or spaces; . alone is the target root.",
@@ -147,12 +152,13 @@
     "platform": {
       "description": "An execution platform in OCI spelling.",
       "type": "object",
-      "additionalProperties": false,
+      "additionalProperties": true,
       "required": [
         "os",
         "arch"
       ],
       "properties": {
+        "continuation": false,
         "os": {
           "enum": [
             "linux",
@@ -177,6 +183,11 @@
         "version"
       ],
       "properties": {
+        "continuation": false,
+        "source_digest": {
+          "description": "Compiled source-closure digest for a local development plugin. Absence prevents local-development action reuse; package admission still binds the package release.",
+          "$ref": "#/$defs/digest"
+        },
         "publisher": {
           "$ref": "#/$defs/component"
         },
@@ -189,7 +200,7 @@
       }
     },
     "target": {
-      "description": "The target an operation applies to. root is an absolute, read-only source view supplied by core; it is not the live checkout.",
+      "description": "The target an operation applies to. root is the native context source view supplied by core; path selects the declared folder relative to it.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -200,6 +211,7 @@
         "version"
       ],
       "properties": {
+        "continuation": false,
         "name": {
           "$ref": "#/$defs/name"
         },
@@ -215,24 +227,36 @@
         "root": {
           "$ref": "#/$defs/absolutePath"
         },
+        "path": {
+          "description": "Declared target folder relative to the native context root, omitted when empty. Nonempty requires target-path.",
+          "type": "string",
+          "maxLength": 1024,
+          "anyOf": [{"const": ""}, {"allOf": [{"$ref": "#/$defs/relativePath"}, {"not": {"const": "."}}]}]
+        },
         "version": {
           "description": "The target's declared base version, before core resolves a build version.",
           "$ref": "#/$defs/version"
+        },
+        "options": {
+          "description": "Frozen build.yaml with values owned by the plugin (Rust accepts host-integration-tests: boolean, default false, omitted when false); omitted when empty. Nonempty requires the build-options feature. Never credentials or tool/executor policy.",
+          "type": "object",
+          "default": {}
         }
       }
     },
     "taskRef": {
       "description": "A task core selected, as it will run unless the plugin supplies a replacement.",
       "type": "object",
-      "additionalProperties": false,
+      "additionalProperties": true,
       "required": [
         "name",
         "provider",
         "argv"
       ],
       "properties": {
+        "continuation": false,
         "name": {
-          "$ref": "#/$defs/name"
+          "$ref": "#/$defs/taskName"
         },
         "provider": {
           "description": "Who supplied argv: the builder's manager name (go) for conventional tasks, or the configuration file for authored replacements.",
@@ -250,31 +274,93 @@
     },
     "command": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "argv"
-      ],
+      "additionalProperties": true,
       "properties": {
+        "continuation": false,
         "argv": {
-          "$ref": "#/$defs/argv"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/argv"
+            },
+            {
+              "type": "array",
+              "maxItems": 0
+            }
+          ]
         },
         "cwd": {
           "$ref": "#/$defs/relativePath"
         },
         "env": {
           "$ref": "#/$defs/env"
+        },
+        "native": {
+          "$ref": "#/$defs/nativeCommand"
+        },
+        "dependency_files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relativePath"
+          },
+          "maxItems": 65536
+        },
+        "excluded_default_env": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "OYZU_VERSION",
+              "CI"
+            ]
+          },
+          "uniqueItems": true,
+          "maxItems": 2
+        },
+        "private_workspace": {
+          "type": "boolean"
+        },
+        "private_output": {
+          "type": "boolean"
         }
-      }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "argv": {
+              "$ref": "#/$defs/argv"
+            }
+          },
+          "required": [
+            "argv"
+          ],
+          "not": {
+            "required": [
+              "native"
+            ]
+          }
+        },
+        {
+          "required": [
+            "native"
+          ],
+          "properties": {
+            "argv": {
+              "type": "array",
+              "maxItems": 0
+            }
+          }
+        }
+      ]
     },
     "report": {
       "type": "object",
-      "additionalProperties": false,
+      "additionalProperties": true,
       "required": [
         "format",
         "filename",
         "source"
       ],
       "properties": {
+        "continuation": false,
         "format": {
           "enum": [
             "junit",
@@ -288,18 +374,69 @@
           "$ref": "#/$defs/filename"
         },
         "source": {
-          "description": "file: the command writes <report_dir>/<filename>. go-test-events: core converts the command's go test -json stdout into <report_dir>/<filename>.",
+          "description": "file: native report file. go-test-events: stdout Go events become JUnit. jest-json: <filename>.jest.json becomes JUnit. jest-lcov: sibling lcov.info is collected as the selected LCOV filename; both Jest sources require engine feature jest-reports.",
           "enum": [
             "file",
-            "go-test-events"
+            "go-test-events",
+            "jest-json",
+            "jest-lcov"
           ]
+        },
+        "name": {
+          "pattern": "^[^/\\\\\\u0000]+$",
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "input": {
+          "pattern": "^[^\\\\:\\u0000]+$",
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
         }
       },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "enum": [
+                  "go-test-events",
+                  "jest-json"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "format": {
+                "const": "junit"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "jest-lcov"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "format": {
+                "const": "lcov"
+              }
+            }
+          }
+        }
+      ],
       "description": "A required report. Core resolves it as <report_dir>/<filename> in the request's fresh report directory and gates the task on it."
     },
     "reports": {
       "type": "array",
-      "maxItems": 64,
+      "maxItems": 2048,
       "items": {
         "$ref": "#/$defs/report"
       }
@@ -307,7 +444,7 @@
     "observationRequest": {
       "description": "An admitted native observation the plugin asks core to run. tool is a core tool identity (such as oyzu:go) that core has provisioned; argv[0] must resolve to one of its commands.",
       "type": "object",
-      "additionalProperties": false,
+      "additionalProperties": true,
       "required": [
         "id",
         "tool",
@@ -316,6 +453,7 @@
         "env"
       ],
       "properties": {
+        "continuation": false,
         "id": {
           "$ref": "#/$defs/component"
         },
@@ -336,7 +474,7 @@
     "observationResult": {
       "description": "The bounded outcome of one observation, attached by core when it re-invokes the operation.",
       "type": "object",
-      "additionalProperties": false,
+      "additionalProperties": true,
       "required": [
         "id",
         "exit_code",
@@ -344,6 +482,7 @@
         "stderr"
       ],
       "properties": {
+        "continuation": false,
         "id": {
           "$ref": "#/$defs/component"
         },
@@ -366,6 +505,4505 @@
       "description": "A core tool identity such as oyzu:go. Never a plugin reference.",
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9._-]{0,63}(:[a-z0-9][a-z0-9._/-]{0,127})?$"
+    },
+    "taskName": {
+      "description": "A native task or operation name with nonempty colon-separated segments. Qualified task ids use the target name and a colon before this name.",
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*(?::[A-Za-z0-9_][A-Za-z0-9_-]*)*$"
+    },
+    "cargoBackreference": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "continuation": false,
+        "id": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        }
+      }
+    },
+    "cargoPackage": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "name",
+        "version",
+        "registry_backreferences"
+      ],
+      "properties": {
+        "continuation": false,
+        "name": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "batch": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "registry_backreferences": {
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/cargoBackreference"
+          },
+          "type": "array"
+        }
+      }
+    },
+    "cargoCommand": {
+      "oneOf": [
+        {
+          "required": [
+            "operation"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "stage"
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "inventory",
+            "release",
+            "features",
+            "zigbuild"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "build"
+            },
+            "inventory": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            },
+            "host_cache": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": ["string", "null"]
+            },
+            "release": {
+              "type": "boolean"
+            },
+            "features": {
+              "items": {
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4096
+            },
+            "target": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": ["string", "null"]
+            },
+            "zigbuild": {
+              "type": "boolean"
+            },
+            "compilation_identity": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": ["string", "null"]
+            },
+            "final_projection": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cargoFinalProjection"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "packages": {
+              "items": {
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4096
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "mode",
+            "configuration",
+            "junit",
+            "coverage",
+            "packages",
+            "features"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "test_selection": {"anyOf": [{"enum": ["integration", "non-integration"]}, {"type": "null"}], "description": "Optional frozen Cargo test target selection; omitted or null for the full default scope."},
+            "continuation": false,
+            "operation": {
+              "const": "test"
+            },
+            "final_projection": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cargoFinalProjection"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "mode": {
+              "enum": [
+                "captured",
+                "host",
+                "host-build"
+              ]
+            },
+            "configuration": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 262144,
+              "type": "string"
+            },
+            "junit": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            },
+            "coverage": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            },
+            "doctest": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": ["string", "null"]
+            },
+            "packages": {
+              "items": {
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4096
+            },
+            "features": {
+              "items": {
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4096
+            },
+            "cache": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": ["string", "null"]
+            },
+            "inventory": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": ["string", "null"]
+            },
+            "selected": {
+              "items": {
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4096
+            }
+          },
+          "if": {
+            "properties": {
+              "mode": {"const": "captured"}
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {"maxLength": 4096}
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "inventory",
+            "registry",
+            "packages",
+            "features",
+            "host"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "package"
+            },
+            "inventory": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            },
+            "registry": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            },
+            "packages": {
+              "items": {
+                "$ref": "#/$defs/cargoPackage"
+              },
+              "type": "array",
+              "maxItems": 4096
+            },
+            "features": {
+              "items": {
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4096
+            },
+            "host": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "inventory",
+            "quality",
+            "features"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "quality"
+            },
+            "final_projection": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cargoFinalProjection"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "inventory": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            },
+            "quality": {
+              "enum": [
+                "clippy",
+                "format-check"
+              ]
+            },
+            "features": {
+              "items": {
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4096
+            },
+            "packages": {
+              "items": {
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4096
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "inventory",
+            "packages",
+            "features"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "archive"
+            },
+            "inventory": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            },
+            "packages": {
+              "items": {
+                "$ref": "#/$defs/cargoPackage"
+              },
+              "type": "array",
+              "maxItems": 4096
+            },
+            "features": {
+              "items": {
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4096
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "files"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "copy"
+            },
+            "files": {
+              "items": {
+                "$ref": "#/$defs/cargoCopy"
+              },
+              "type": "array",
+              "maxItems": 4096
+            }
+          }
+        }
+      ]
+    },
+    "dotnetCommand": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["operation", "entry", "version", "optimized", "destination"],
+          "properties": {
+            "continuation": false,
+            "operation": {"const": "publish"},
+            "entry": {"maxLength": 4096, "pattern": "^[^\\u0000]*$", "type": "string"},
+            "version": {"maxLength": 4096, "pattern": "^[^\\u0000]*$", "type": "string"},
+            "optimized": {"type": "boolean"},
+            "destination": {"maxLength": 4096, "pattern": "^[^\\u0000]*$", "type": "string"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "entry",
+            "version",
+            "optimized"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "build"
+            },
+            "entry": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "version": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "optimized": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "entry",
+            "version",
+            "locked"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "restore"
+            },
+            "entry": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "version": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "locked": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "entry",
+            "report",
+            "testing_platform",
+            "optimized"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "test"
+            },
+            "entry": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "report": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "testing_platform": {
+              "type": "boolean"
+            },
+            "optimized": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "entry",
+            "version",
+            "destination",
+            "optimized"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "pack"
+            },
+            "entry": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "version": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "destination": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "optimized": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "helmImageBinding": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "archive",
+        "repository"
+      ],
+      "properties": {
+        "continuation": false,
+        "archive": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "repository": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "reference_pointer": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "repository_pointer": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "digest_pointer": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        }
+      }
+    },
+    "helmCommand": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["operation", "chart", "values"],
+          "properties": {
+            "continuation": false,
+            "operation": {"const": "template"},
+            "chart": {"type": "string", "maxLength": 4096, "pattern": "^[^\\u0000]*$"},
+            "values": {"type": "array", "maxItems": 4096, "items": {"$ref": "#/$defs/helmValuesFile"}}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["operation", "chart", "strict", "values"],
+          "properties": {
+            "continuation": false,
+            "operation": {"const": "lint"},
+            "strict": {"type": "boolean"},
+            "chart": {"type": "string", "maxLength": 4096, "pattern": "^[^\\u0000]*$"},
+            "values": {"type": "array", "maxItems": 4096, "items": {"$ref": "#/$defs/helmValuesFile"}}
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "version"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "stage"
+            },
+            "version": {
+              "$ref": "#/$defs/version"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "chart"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "prepare"
+            },
+            "chart": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "chart",
+            "bindings"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "bind"
+            },
+            "chart": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "bindings": {
+              "maxItems": 4096,
+              "items": {
+                "$ref": "#/$defs/helmImageBinding"
+              },
+              "type": "array"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "archive",
+            "library",
+            "rendered"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "build"
+            },
+            "archive": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "library": {
+              "type": "boolean"
+            },
+            "values": { "type": "array", "maxItems": 4096, "items": { "$ref": "#/$defs/helmValuesFile" } },
+            "rendered": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "chart",
+            "library",
+            "report",
+            "rendered",
+            "unittest",
+            "host"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "test"
+            },
+            "chart": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "library": {
+              "type": "boolean"
+            },
+            "report": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "values": { "type": "array", "maxItems": 4096, "items": { "$ref": "#/$defs/helmValuesFile" } },
+            "rendered": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "unittest": {
+              "type": "boolean"
+            },
+            "host": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "root",
+            "check"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "format"
+            },
+            "root": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "check": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "archives"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "normalize"
+            },
+            "archives": {
+              "maxItems": 4096,
+              "items": {
+                "maxLength": 4096,
+                "pattern": "^[^\\u0000]*$",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "chart"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "unittest"
+            },
+            "chart": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "javaArtifactCopy": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "source",
+        "destination"
+      ],
+      "properties": {
+        "continuation": false,
+        "source": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "destination": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        }
+      }
+    },
+    "mavenTestModule": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "reports",
+        "directory"
+      ],
+      "properties": {
+        "continuation": false,
+        "id": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "reports": {
+          "maxItems": 4096,
+          "items": {
+            "maxLength": 4096,
+            "pattern": "^[^\\u0000]*$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "directory": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        }
+      }
+    },
+    "gradleTestModule": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "junit",
+        "coverage",
+        "build",
+        "task"
+      ],
+      "properties": {
+        "continuation": false,
+        "id": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "junit": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "coverage": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "build": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "task": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        }
+      }
+    },
+    "mavenCommand": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "operation",
+            "launcher",
+            "offline",
+            "coverage_directories"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "host-build"
+            },
+            "launcher": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "offline": {
+              "type": "boolean"
+            },
+            "coverage_directories": {
+              "type": "array",
+              "items": {
+                "maxLength": 4096,
+                "pattern": "^[^\\u0000]*$",
+                "type": "string"
+              }
+            },
+            "attempt_reports": {
+              "type": ["string", "null"],
+              "minLength": 1,
+              "maxLength": 4096,
+              "description": "Public test-unit report root for lifecycle wrapping; omitted for the plain native invocation."
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "launcher",
+            "model"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "describe"
+            },
+            "launcher": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "model": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "launcher",
+            "modules",
+            "report_dir"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "test"
+            },
+            "launcher": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "modules": {
+              "maxItems": 4096,
+              "items": {
+                "$ref": "#/$defs/mavenTestModule"
+              },
+              "type": "array"
+            },
+            "report_dir": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "install"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "build"
+            },
+            "phase": {
+              "enum": [
+                "compile",
+                "test",
+                "package",
+                null
+              ],
+              "description": "Step of the module lifecycle this action runs; omitted for the single coupled lifecycle. Requires the jvm-phase-reuse feature."
+            },
+            "attempt_reports": {
+              "type": ["string", "null"],
+              "minLength": 1,
+              "maxLength": 4096,
+              "description": "Public test-unit report root for lifecycle wrapping; omitted for the plain native invocation."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "artifacts"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "package"
+            },
+            "artifacts": {
+              "maxItems": 4096,
+              "items": {
+                "$ref": "#/$defs/javaArtifactCopy"
+              },
+              "type": "array"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "mode"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "quality"
+            },
+            "mode": {
+              "enum": [
+                "lint",
+                "format-check",
+                "format"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "gradleCommand": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "launcher",
+            "model_dir"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "describe"
+            },
+            "launcher": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "model_dir": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "launcher",
+            "modules",
+            "report_dir"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "test"
+            },
+            "launcher": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "modules": {
+              "maxItems": 4096,
+              "items": {
+                "$ref": "#/$defs/gradleTestModule"
+              },
+              "type": "array"
+            },
+            "report_dir": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "source_digest"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "build"
+            },
+            "source_digest": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "phase": {
+              "enum": [
+                "compile",
+                "test",
+                "package",
+                null
+              ],
+              "description": "Step of the module lifecycle this action runs; omitted for the single coupled lifecycle. Requires the jvm-phase-reuse feature."
+            },
+            "attempt_reports": {
+              "type": ["string", "null"],
+              "minLength": 1,
+              "maxLength": 4096,
+              "description": "Public test-unit report root for lifecycle wrapping; omitted for the plain native invocation."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "launcher",
+            "offline",
+            "arguments"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "host-build"
+            },
+            "launcher": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "offline": {
+              "type": "boolean"
+            },
+            "arguments": {
+              "maxItems": 4096,
+              "items": {
+                "maxLength": 4096,
+                "pattern": "^[^\\u0000]*$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "attempt_reports": {
+              "type": ["string", "null"],
+              "minLength": 1,
+              "maxLength": 4096,
+              "description": "Public test-unit report root for lifecycle wrapping; omitted for the plain native invocation."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "artifacts"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "package"
+            },
+            "artifacts": {
+              "maxItems": 4096,
+              "items": {
+                "$ref": "#/$defs/javaArtifactCopy"
+              },
+              "type": "array"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "mode"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "quality"
+            },
+            "mode": {
+              "enum": [
+                "lint",
+                "format-check",
+                "format"
+              ]
+            }
+          }
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "host-build"
+            },
+            "launcher": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            },
+            "offline": {
+              "type": "boolean"
+            },
+            "arguments": {
+              "items": {
+                "maxLength": 4096,
+                "type": "string",
+                "pattern": "^[^\\u0000]*$"
+              },
+              "type": "array",
+              "maxItems": 4096
+            },
+            "attempt_reports": {
+              "type": ["string", "null"],
+              "minLength": 1,
+              "maxLength": 4096,
+              "description": "Public test-unit report root for lifecycle wrapping; omitted for the plain native invocation."
+            }
+          },
+          "required": [
+            "operation",
+            "launcher",
+            "offline",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "antCommand": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["operation", "model"],
+          "properties": {
+            "continuation": false,
+            "operation": {"const": "describe"},
+            "model": {"type": "string", "maxLength": 4096, "pattern": "^[^\\u0000]*$"},
+            "version": {"type": ["string", "null"], "maxLength": 4096, "pattern": "^[^\\u0000]*$"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "mode",
+            "junit",
+            "coverage",
+            "version",
+            "target"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "test"
+            },
+            "mode": {
+              "enum": [
+                "host",
+                "captured"
+              ]
+            },
+            "junit": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "coverage": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "version": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "target": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "targets": {
+              "description": "Optional ordered captured lifecycle target set; omission runs only target.",
+              "type": "array",
+              "maxItems": 4096,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096,
+                "pattern": "^[^\\u0000]*$"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "version",
+            "artifacts"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "package"
+            },
+            "version": {
+              "maxLength": 4096,
+              "pattern": "^[^\\u0000]*$",
+              "type": "string"
+            },
+            "artifacts": {
+              "maxItems": 4096,
+              "items": {
+                "$ref": "#/$defs/javaArtifactCopy"
+              },
+              "type": "array"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "operation",
+            "mode"
+          ],
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "quality"
+            },
+            "mode": {
+              "enum": [
+                "lint",
+                "format-check",
+                "format"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nativeCommand": {
+      "description": "Typed selected-package worker invocation. Core binds the exact admitted execution member; no shell, PATH fallback, credentials or acquisition authority.",
+      "oneOf": [
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "command": {
+              "$ref": "#/$defs/goCommand"
+            },
+            "family": {
+              "const": "go"
+            }
+          },
+          "required": [
+            "family",
+            "command"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "command": {
+              "$ref": "#/$defs/nodeCommand"
+            },
+            "family": {
+              "const": "node"
+            }
+          },
+          "required": [
+            "family",
+            "command"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "command": {
+              "$ref": "#/$defs/cargoCommand"
+            },
+            "family": {
+              "const": "cargo"
+            }
+          },
+          "required": [
+            "family",
+            "command"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "command": {
+              "$ref": "#/$defs/dotnetCommand"
+            },
+            "family": {
+              "const": "dotnet"
+            }
+          },
+          "required": [
+            "family",
+            "command"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "command": {
+              "$ref": "#/$defs/helmCommand"
+            },
+            "family": {
+              "const": "helm"
+            }
+          },
+          "required": [
+            "family",
+            "command"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "command": {
+              "$ref": "#/$defs/mavenCommand"
+            },
+            "family": {
+              "const": "maven"
+            }
+          },
+          "required": [
+            "family",
+            "command"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "command": {
+              "$ref": "#/$defs/gradleCommand"
+            },
+            "family": {
+              "const": "gradle"
+            }
+          },
+          "required": [
+            "family",
+            "command"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "command": {
+              "$ref": "#/$defs/antCommand"
+            },
+            "family": {
+              "const": "ant"
+            }
+          },
+          "required": [
+            "family",
+            "command"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "command": {
+              "$ref": "#/$defs/pythonCommand"
+            },
+            "family": {
+              "const": "python"
+            }
+          },
+          "required": [
+            "family",
+            "command"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "command": {
+              "$ref": "#/$defs/zigCommand"
+            },
+            "family": {
+              "const": "zig"
+            }
+          },
+          "required": [
+            "family",
+            "command"
+          ]
+        }
+      ]
+    },
+    "zigCommand": {
+      "description": "Conventional Zig build worker with debug-preserving ELF builtin path normalization, or native test-step JUnit reporting. The build variant requires zig-debug-paths.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "build"
+            },
+            "argv": {
+              "$ref": "#/$defs/argv"
+            }
+          },
+          "required": [
+            "operation",
+            "argv"
+          ]
+        },
+        {
+          "description": "Conventional native zig build test step. One JUnit case represents its native outcome; coverage is unavailable.",
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "test"
+            },
+            "junit": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "prepared_packages": {
+              "description": "Captured tests use the build's read-only /dependencies/packages/p through --system with -j1; no fetch is permitted. Must be false or absent for native-test and true for captured-plan.",
+              "type": "boolean",
+              "default": false
+            }
+          },
+          "required": [
+            "operation",
+            "junit"
+          ]
+        }
+      ]
+    },
+    "cargoProjectionFile": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "source",
+        "digest"
+      ],
+      "properties": {
+        "continuation": false,
+        "source": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "cargoFinalProjection": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "inventory",
+        "compilation_identity",
+        "versions",
+        "files"
+      ],
+      "properties": {
+        "continuation": false,
+        "inventory": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "compilation_identity": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "versions": {
+          "type": "object",
+          "maxProperties": 4096,
+          "additionalProperties": {
+            "pattern": "^[^\\u0000]*$",
+            "maxLength": 4096,
+            "type": "string"
+          }
+        },
+        "files": {
+          "type": "object",
+          "maxProperties": 4096,
+          "additionalProperties": {
+            "$ref": "#/$defs/cargoProjectionFile"
+          }
+        }
+      }
+    },
+    "cargoPrepared": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "metadata",
+        "host",
+        "target",
+        "optimized",
+        "binaries_only",
+        "features"
+      ],
+      "properties": {
+        "continuation": false,
+        "metadata": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "host": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "optimized": {
+          "type": "boolean"
+        },
+        "development_compile": {
+          "type": "boolean"
+        },
+        "binaries_only": {
+          "type": "boolean"
+        },
+        "features": {
+          "maxItems": 4096,
+          "items": {
+            "maxLength": 4096,
+            "pattern": "^[^\\u0000]*$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "host_integration_tests": {"type": "boolean", "default": false, "description": "Omitted when false. Captured test stages exclude Cargo kind=test targets; native tests are unchanged. Requires cargo-test-selection."},
+        "native_test_kind": {"enum": ["test"], "description": "Optional frozen invocation selector for native integration targets only. Requires cargo-test-selection."},
+        "test_packages": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {"type": "string", "maxLength": 4096, "pattern": "^[^\\u0000]*$"}
+        },
+        "host_cache": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "inventory": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "compilation_identity": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "final_projection": {
+          "$ref": "#/$defs/cargoFinalProjection"
+        },
+        "captured_projection": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 4096,
+          "propertyNames": {
+            "$ref": "#/$defs/relativePath"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/cargoProjectionFile"
+          }
+        },
+        "host_nextest": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 262144,
+          "type": "string"
+        },
+        "packages": {
+          "items": {
+            "pattern": "^[^\\u0000]*$",
+            "maxLength": 4096,
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 4096
+        }
+      }
+    },
+    "dotnetPrepared": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "entry",
+        "sdk",
+        "locked",
+        "testing_platform",
+        "optimized"
+      ],
+      "properties": {
+        "continuation": false,
+        "complete_reads": {
+          "type": "boolean",
+          "default": false,
+          "description": "Core selected the enforced Linux complete-read executor and the plugin executable described dotnet-project-reads; omission retains conventional solution stages. This optional describe capability is not a package-wide engine requirement."
+        },
+        "development_compile": {
+          "type": "boolean",
+          "description": "Also publish the development compile stage beside optimized output."
+        },
+        "entry": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "sdk": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "testing_platform": {
+          "type": "boolean"
+        },
+        "optimized": {
+          "type": "boolean"
+        }
+      }
+    },
+    "helmValuesFile": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["path", "digest"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^[^\\u0000]*$" },
+        "digest": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "helmPrepared": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "chart",
+        "name",
+        "kind",
+        "version",
+        "unittest",
+        "bindings"
+      ],
+      "properties": {
+        "continuation": false,
+        "chart": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "unittest": {
+          "type": "boolean"
+        },
+        "values": { "type": "array", "maxItems": 4096, "items": { "$ref": "#/$defs/helmValuesFile" } },
+        "bindings": {
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/helmImageBinding"
+          },
+          "type": "array"
+        }
+      }
+    },
+    "dockerPrepared": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "metadata",
+        "fetches"
+      ],
+      "properties": {
+        "continuation": false,
+        "metadata": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "fetches": {
+          "items": {
+            "$ref": "#/$defs/fetchContext"
+          },
+          "type": "array",
+          "maxItems": 4096
+        }
+      }
+    },
+    "javaPackageVersion": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "identity",
+        "directory",
+        "native_version",
+        "version"
+      ],
+      "properties": {
+        "continuation": false,
+        "identity": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "directory": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "native_version": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 4096,
+          "pattern": "^[^\\u0000]*$",
+          "type": "string"
+        }
+      }
+    },
+    "javaPrepared": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "manager",
+        "api_digest",
+        "versions"
+      ],
+      "properties": {
+        "continuation": false,
+        "manager": {
+          "enum": [
+            "maven",
+            "gradle",
+            "ant"
+          ]
+        },
+        "api_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "versions": {
+          "maxItems": 4096,
+          "items": {
+            "$ref": "#/$defs/javaPackageVersion"
+          },
+          "type": "array"
+        }
+      }
+    },
+    "preparedInput": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "directory",
+        "digest",
+        "source_digest",
+        "native"
+      ],
+      "properties": {
+        "continuation": false,
+        "directory": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "source_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "native": {
+          "oneOf": [
+            {
+              "additionalProperties": true,
+              "type": "object",
+              "properties": {
+                "continuation": false,
+                "family": {
+                  "const": "go"
+                },
+                "facts": {
+                  "$ref": "#/$defs/goPrepared"
+                }
+              },
+              "required": [
+                "family",
+                "facts"
+              ]
+            },
+            {
+              "additionalProperties": true,
+              "type": "object",
+              "properties": {
+                "continuation": false,
+                "family": {
+                  "const": "node"
+                },
+                "facts": {
+                  "$ref": "#/$defs/nodePrepared"
+                }
+              },
+              "required": [
+                "family",
+                "facts"
+              ]
+            },
+            {
+              "additionalProperties": true,
+              "type": "object",
+              "properties": {
+                "continuation": false,
+                "family": {
+                  "const": "cargo"
+                },
+                "facts": {
+                  "$ref": "#/$defs/cargoPrepared"
+                }
+              },
+              "required": [
+                "family",
+                "facts"
+              ]
+            },
+            {
+              "additionalProperties": true,
+              "type": "object",
+              "properties": {
+                "continuation": false,
+                "family": {
+                  "const": "dotnet"
+                },
+                "facts": {
+                  "$ref": "#/$defs/dotnetPrepared"
+                }
+              },
+              "required": [
+                "family",
+                "facts"
+              ]
+            },
+            {
+              "additionalProperties": true,
+              "type": "object",
+              "properties": {
+                "continuation": false,
+                "family": {
+                  "const": "helm"
+                },
+                "facts": {
+                  "$ref": "#/$defs/helmPrepared"
+                }
+              },
+              "required": [
+                "family",
+                "facts"
+              ]
+            },
+            {
+              "additionalProperties": true,
+              "type": "object",
+              "properties": {
+                "continuation": false,
+                "family": {
+                  "const": "docker"
+                },
+                "facts": {
+                  "$ref": "#/$defs/dockerPrepared"
+                }
+              },
+              "required": [
+                "family",
+                "facts"
+              ]
+            },
+            {
+              "additionalProperties": true,
+              "type": "object",
+              "properties": {
+                "continuation": false,
+                "family": {
+                  "const": "java"
+                },
+                "facts": {
+                  "$ref": "#/$defs/javaPrepared"
+                }
+              },
+              "required": [
+                "family",
+                "facts"
+              ]
+            },
+            {
+              "additionalProperties": true,
+              "type": "object",
+              "properties": {
+                "continuation": false,
+                "family": {
+                  "const": "python"
+                },
+                "facts": {
+                  "$ref": "#/$defs/pythonPrepared"
+                }
+              },
+              "required": [
+                "family",
+                "facts"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "cargoCopy": {
+      "required": [
+        "source",
+        "destination"
+      ],
+      "additionalProperties": true,
+      "type": "object",
+      "properties": {
+        "continuation": false,
+        "source": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "destination": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        }
+      }
+    },
+    "pythonEntrypoint": {
+      "required": [
+        "name",
+        "value"
+      ],
+      "additionalProperties": true,
+      "type": "object",
+      "properties": {
+        "continuation": false,
+        "name": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "value": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        }
+      }
+    },
+    "pythonPrepared": {
+      "required": [
+        "manager",
+        "distribution",
+        "legacy",
+        "wheel_tag",
+        "version",
+        "api_digest"
+      ],
+      "allOf": [
+        {
+          "if": {"properties": {"legacy": {"const": true}}},
+          "then": {"required": ["version_digest"]}
+        }
+      ],
+      "additionalProperties": true,
+      "type": "object",
+      "properties": {
+        "continuation": false,
+        "version_digest": {
+          "description": "Runtime version source identity, projected from the current core decision; required for legacy Python actions and omitted from acquired facts.",
+          "$ref": "#/$defs/digest"
+        },
+        "manager": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "distribution": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "legacy": {
+          "type": "boolean"
+        },
+        "wheel_tag": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "api_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "compiler_command": {
+          "items": {
+            "pattern": "^[^\\u0000]*$",
+            "maxLength": 4096,
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 4096
+        },
+        "entrypoint": {
+          "$ref": "#/$defs/pythonEntrypoint"
+        }
+      }
+    },
+    "pythonCommand": {
+      "oneOf": [
+        {
+          "required": [
+            "operation",
+            "application",
+            "legacy"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "prepare"
+            },
+            "application": {
+              "type": "boolean"
+            },
+            "legacy": {
+              "type": "boolean"
+            },
+            "dependencies": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": ["string", "null"]
+            },
+            "project_version": {
+              "description": "Project the inferred version into pyproject.toml during preparation; set only for authored build tasks and legacy projects, and omitted when false.",
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "application",
+            "distribution"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "build"
+            },
+            "application": {
+              "type": "boolean"
+            },
+            "distribution": {
+              "type": "boolean"
+            },
+            "dependencies": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": ["string", "null"]
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "application",
+            "distribution"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "package"
+            },
+            "application": {
+              "type": "boolean"
+            },
+            "distribution": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "mode",
+            "interpreter",
+            "environment",
+            "junit",
+            "coverage"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "test"
+            },
+            "mode": {
+              "enum": [
+                "host",
+                "captured"
+              ]
+            },
+            "interpreter": {
+              "items": {
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4096
+            },
+            "environment": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            },
+            "junit": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            },
+            "coverage": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "junit",
+            "coverage"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "application-test"
+            },
+            "interpreter": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": ["string", "null"]
+            },
+            "junit": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            },
+            "coverage": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "output"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "poetry-build"
+            },
+            "output": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            },
+            "offline": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "junit",
+            "coverage"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "poetry-test"
+            },
+            "junit": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            },
+            "coverage": {
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096,
+              "type": "string"
+            }
+          }
+        },
+        {
+          "required": [
+            "operation",
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "quality"
+            },
+            "tool": {
+              "enum": [
+                "ruff",
+                "black",
+                "flake8"
+              ]
+            },
+            "arguments": {
+              "items": {
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4096
+            }
+          }
+        }
+      ]
+    },
+    "imageInput": {
+      "required": [
+        "reference",
+        "name",
+        "store",
+        "manifest",
+        "config",
+        "tree_digest"
+      ],
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "reference": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "name": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "store": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "manifest": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "config": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "tree_digest": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "platform": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "description": "Canonical platform identity: os/arch[/abi], with x86_64 and arm64 architecture names."
+        }
+      }
+    },
+    "osPackageSnapshot": {
+      "required": [
+        "store",
+        "tree_digest"
+      ],
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "store": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "tree_digest": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        }
+      }
+    },
+    "syntaxFrontend": {
+      "required": [
+        "entry",
+        "pinned"
+      ],
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "pinned": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "entry": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        }
+      }
+    },
+    "frontendInjection": {
+      "required": [
+        "store",
+        "tree_digest"
+      ],
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "apt_config": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "ssl_cert_file": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "tree_digest": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "store": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        }
+      }
+    },
+    "dependencyContext": {
+      "required": [
+        "store",
+        "tree_digest",
+        "platform"
+      ],
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "platform": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "description": "Canonical platform identity: os/arch[/abi], with x86_64 and arm64 architecture names."
+        },
+        "tree_digest": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "store": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        }
+      }
+    },
+    "fetchContext": {
+      "required": [
+        "name",
+        "store",
+        "tree_digest"
+      ],
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "store": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "tree_digest": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "name": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        }
+      }
+    },
+    "assemblyChange": {
+      "oneOf": [
+        {
+          "required": [
+            "kind",
+            "sources",
+            "destination"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "copy"
+            },
+            "sources": {
+              "items": {
+                "maxLength": 4096,
+                "type": "string",
+                "pattern": "^[^\\u0000]*$"
+              },
+              "maxItems": 4096,
+              "type": "array"
+            },
+            "destination": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            },
+            "owner": {
+              "maxLength": 4096,
+              "type": ["string", "null"],
+              "pattern": "^[^\\u0000]*$"
+            },
+            "mode": {
+              "type": ["integer", "null"],
+              "maximum": 4294967295,
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "required": [
+            "kind",
+            "path"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "workdir"
+            },
+            "path": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            }
+          }
+        },
+        {
+          "required": [
+            "kind",
+            "values"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "env"
+            },
+            "values": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "maxLength": 4096,
+                    "type": "string",
+                    "pattern": "^[^\\u0000]*$"
+                  },
+                  {
+                    "maxLength": 4096,
+                    "type": "string",
+                    "pattern": "^[^\\u0000]*$"
+                  }
+                ],
+                "minItems": 2,
+                "items": false,
+                "maxItems": 2,
+                "type": "array"
+              },
+              "maxItems": 4096,
+              "type": "array"
+            }
+          }
+        },
+        {
+          "required": [
+            "kind",
+            "values"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "label"
+            },
+            "values": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "maxLength": 4096,
+                    "type": "string",
+                    "pattern": "^[^\\u0000]*$"
+                  },
+                  {
+                    "maxLength": 4096,
+                    "type": "string",
+                    "pattern": "^[^\\u0000]*$"
+                  }
+                ],
+                "minItems": 2,
+                "items": false,
+                "maxItems": 2,
+                "type": "array"
+              },
+              "maxItems": 4096,
+              "type": "array"
+            }
+          }
+        },
+        {
+          "required": [
+            "kind",
+            "user"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "user"
+            },
+            "user": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            }
+          }
+        },
+        {
+          "required": [
+            "kind",
+            "ports"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "expose"
+            },
+            "ports": {
+              "items": {
+                "maxLength": 4096,
+                "type": "string",
+                "pattern": "^[^\\u0000]*$"
+              },
+              "maxItems": 4096,
+              "type": "array"
+            }
+          }
+        },
+        {
+          "required": [
+            "kind",
+            "argv"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "cmd"
+            },
+            "argv": {
+              "items": {
+                "maxLength": 4096,
+                "type": "string",
+                "pattern": "^[^\\u0000]*$"
+              },
+              "maxItems": 4096,
+              "type": "array"
+            }
+          }
+        },
+        {
+          "required": [
+            "kind",
+            "argv"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "entrypoint"
+            },
+            "argv": {
+              "items": {
+                "maxLength": 4096,
+                "type": "string",
+                "pattern": "^[^\\u0000]*$"
+              },
+              "maxItems": 4096,
+              "type": "array"
+            }
+          }
+        },
+        {
+          "required": [
+            "kind",
+            "signal"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "stop-signal"
+            },
+            "signal": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            }
+          }
+        }
+      ]
+    },
+    "ociOperation": {
+      "oneOf": [
+        {
+          "required": [
+            "kind",
+            "output",
+            "image_name",
+            "context_files",
+            "dockerfile_digest",
+            "images"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "buildkit"
+            },
+            "output": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            },
+            "image_name": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            },
+            "context_files": {
+              "items": {
+                "maxLength": 4096,
+                "type": "string",
+                "pattern": "^[^\\u0000]*$"
+              },
+              "maxItems": 4096,
+              "type": "array"
+            },
+            "dockerfile_digest": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            },
+            "images": {
+              "items": {
+                "$ref": "#/$defs/imageInput"
+              },
+              "maxItems": 4096,
+              "type": "array"
+            },
+            "dependency_context": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/dependencyContext"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "os_packages": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/osPackageSnapshot"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "frontend": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/frontend"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fetches": {
+              "items": {
+                "$ref": "#/$defs/fetchContext"
+              },
+              "maxItems": 4096,
+              "type": "array"
+            }
+          }
+        },
+        {
+          "required": [
+            "kind",
+            "output",
+            "image_name",
+            "context_files",
+            "dockerfile_digest",
+            "images",
+            "recipe"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "oci-assembly"
+            },
+            "output": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            },
+            "image_name": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            },
+            "context_files": {
+              "items": {
+                "maxLength": 4096,
+                "type": "string",
+                "pattern": "^[^\\u0000]*$"
+              },
+              "maxItems": 4096,
+              "type": "array"
+            },
+            "dockerfile_digest": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            },
+            "images": {
+              "items": {
+                "$ref": "#/$defs/imageInput"
+              },
+              "maxItems": 4096,
+              "type": "array"
+            },
+            "recipe": {
+              "$ref": "#/$defs/imageAssembly"
+            }
+          }
+        },
+        {
+          "required": [
+            "kind",
+            "input",
+            "report"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "oci-validation"
+            },
+            "input": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            },
+            "report": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            }
+          }
+        },
+        {
+          "required": [
+            "kind",
+            "output",
+            "input"
+          ],
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "output-copy"
+            },
+            "output": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            },
+            "input": {
+              "maxLength": 4096,
+              "type": "string",
+              "pattern": "^[^\\u0000]*$"
+            }
+          }
+        }
+      ]
+    },
+    "frontend": {
+      "required": [
+        "manifest"
+      ],
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "injection": {
+          "$ref": "#/$defs/frontendInjection"
+        },
+        "syntax": {
+          "$ref": "#/$defs/syntaxFrontend"
+        },
+        "manifest": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        }
+      }
+    },
+    "assemblyStep": {
+      "required": [
+        "instruction",
+        "change"
+      ],
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "change": {
+          "$ref": "#/$defs/assemblyChange"
+        },
+        "instruction": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        }
+      }
+    },
+    "imageAssembly": {
+      "required": [
+        "steps"
+      ],
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "base": {
+          "maxLength": 4096,
+          "type": "string",
+          "pattern": "^[^\\u0000]*$"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/assemblyStep"
+          },
+          "maxItems": 4096,
+          "type": "array"
+        }
+      }
+    },
+    "goCopy": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "continuation": false,
+        "destination": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "source",
+        "destination"
+      ]
+    },
+    "goModuleArtifact": {
+      "additionalProperties": true,
+      "type": "object",
+      "properties": {
+        "continuation": false,
+        "zip": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "mod": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "info": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "sum": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "goModSum": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "directory": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "path",
+        "directory",
+        "version",
+        "zip",
+        "mod",
+        "info",
+        "sum",
+        "goModSum"
+      ]
+    },
+    "goPrepared": {
+      "additionalProperties": true,
+      "type": "object",
+      "properties": {
+        "continuation": false,
+        "module_artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/goModuleArtifact"
+          },
+          "maxItems": 65536
+        },
+        "metadata": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "module_versions": {
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[^\\u0000]*$",
+            "maxLength": 4096
+          },
+          "type": "object"
+        },
+        "materialized_inputs": {
+          "type": "boolean"
+        },
+        "library": {
+          "type": "boolean"
+        },
+        "host_reads": {
+          "$ref": "#/$defs/goHostReads"
+        }
+      },
+      "required": [
+        "metadata",
+        "library",
+        "materialized_inputs",
+        "module_versions",
+        "module_artifacts"
+      ]
+    },
+
+    "goCommand": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "continuation": false,
+            "operation": {"const": "test"},
+            "packages": {"type": "array", "minItems": 1, "maxItems": 16384, "items": {"type": "string", "minLength": 1, "maxLength": 4096}},
+            "report_dir": {"type": "string", "minLength": 1, "maxLength": 4096},
+            "prepared_manifest": {"type": ["string", "null"], "minLength": 1, "maxLength": 4096}
+          },
+          "required": ["operation", "packages", "report_dir"]
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "continuation": false,
+            "operation": {"const": "prepare-tests"},
+            "packages": {"type": "array", "minItems": 1, "maxItems": 16384, "items": {"type": "string", "minLength": 1, "maxLength": 4096}},
+            "directory": {"type": "string", "minLength": 1, "maxLength": 4096}
+          },
+          "required": ["operation", "packages", "directory"]
+        },
+        {
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "directories"
+            },
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096
+              },
+              "maxItems": 65536
+            }
+          },
+          "required": [
+            "operation",
+            "paths"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "copy"
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/goCopy"
+              },
+              "maxItems": 65536
+            }
+          },
+          "required": [
+            "operation",
+            "files"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "build"
+            },
+            "package": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "output": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "operation",
+            "package",
+            "output"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "vet"
+            }
+          },
+          "required": [
+            "operation"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "vet-packages"
+            },
+            "packages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16384,
+              "items": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^[^\\u0000]*$"}
+            }
+          },
+          "required": [
+            "operation",
+            "packages"
+          ]
+        }
+      ]
+    },
+
+    "nodeSourceEntry": {
+      "additionalProperties": true,
+      "type": "object",
+      "properties": {
+        "continuation": false,
+        "kind": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "path",
+        "kind"
+      ]
+    },
+    "nodePackageVersion": {
+      "additionalProperties": true,
+      "type": "object",
+      "properties": {
+        "continuation": false,
+        "version": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "identity": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "directory": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "native_version": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "identity",
+        "directory",
+        "native_version",
+        "version"
+      ]
+    },
+    "nodePrepared": {
+      "additionalProperties": true,
+      "type": "object",
+      "properties": {
+        "continuation": false,
+        "source_entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nodeSourceEntry"
+          },
+          "maxItems": 65536
+        },
+        "workspace": {
+          "$ref": "request.schema.json#/$defs/nodeWorkspaceInput"
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nodePackageVersion"
+          },
+          "maxItems": 65536
+        },
+        "package_local_builds": {
+          "type": "boolean"
+        },
+        "observation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "source_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "manager": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "native_lock_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "build_dispatch": {
+          "type": "array",
+          "maxItems": 65536,
+          "items": {
+            "$ref": "#/$defs/nodeBuildDispatch"
+          }
+        },
+        "test_adapters": {
+          "type": "array",
+          "maxItems": 65536,
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "continuation": false,
+              "directory": {
+                "$ref": "#/$defs/relativePath"
+              },
+              "via_vp": {
+                "type": "boolean"
+              },
+              "format_check": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "directory",
+              "via_vp",
+              "format_check"
+            ]
+          }
+        }
+      },
+      "required": [
+        "manager",
+        "source_digest",
+        "versions",
+        "source_entries",
+        "package_local_builds"
+      ]
+    },
+    "nodeCommand": {
+      "oneOf": [
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "prepared": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "manager": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "operation": {
+              "const": "install"
+            }
+          },
+          "required": [
+            "operation",
+            "manager",
+            "prepared"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "project-version"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "operation",
+            "version"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "output_dir": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "operation": {
+              "const": "pack"
+            },
+            "native": {
+              "type": "boolean"
+            },
+            "scratch": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "manager": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "operation",
+            "scratch",
+            "native",
+            "source",
+            "name",
+            "output_dir",
+            "path",
+            "version",
+            "manager"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "native_lock_digest": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/digest"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "operation": {
+              "const": "project-workspace"
+            },
+            "workspace": {
+              "$ref": "request.schema.json#/$defs/nodeWorkspaceInput"
+            },
+            "observation_digest": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/digest"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "operation",
+            "workspace"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "manager": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "operation": {
+              "const": "pack-workspace"
+            },
+            "native": {
+              "type": "boolean"
+            },
+            "scratch": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "package": {
+              "$ref": "request.schema.json#/$defs/nodeWorkspaceInput/properties/packages/items"
+            },
+            "workspace": {
+              "$ref": "request.schema.json#/$defs/nodeWorkspaceInput"
+            }
+          },
+          "required": [
+            "operation",
+            "manager",
+            "native",
+            "workspace",
+            "package",
+            "scratch"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "sources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nodeSourceEntry"
+              },
+              "maxItems": 65536
+            },
+            "operation": {
+              "const": "vite-run"
+            },
+            "argv": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096
+              },
+              "maxItems": 65536
+            },
+            "primary": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "script": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "metadata": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "operation",
+            "primary",
+            "script",
+            "argv",
+            "sources",
+            "metadata",
+            "version"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "vite-build"
+            },
+            "assignment_file": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "operation",
+            "assignment_file"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "mode": {
+              "enum": [
+                "lint",
+                "format-check",
+                "format",
+                "biome-lint",
+                "biome-format-check",
+                "biome-format"
+              ]
+            },
+            "operation": {
+              "const": "quality"
+            },
+            "arguments": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[^\\u0000]*$",
+                "maxLength": 4096
+              },
+              "maxItems": 65536
+            }
+          },
+          "required": [
+            "operation",
+            "mode",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "verify-entries"
+            },
+            "package": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "packed": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[^\\u0000]*$",
+                  "maxLength": 4096
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "operation",
+            "package"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "workspace-test"
+            },
+            "manager": {
+              "type": "string",
+              "pattern": "^[^\\u0000]*$",
+              "maxLength": 4096
+            },
+            "owners": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1024,
+              "items": {
+                "$ref": "#/$defs/nodeTestSuite"
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "manager",
+            "owners"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "continuation": false,
+            "operation": {
+              "const": "workspace-task"
+            },
+            "manager": {
+              "const": "npm"
+            },
+            "stage": {
+              "enum": [
+                "build",
+                "lint",
+                "format-check",
+                "format"
+              ]
+            },
+            "steps": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1024,
+              "items": {
+                "$ref": "#/$defs/nodeWorkspaceStep"
+              }
+            }
+          },
+          "required": [
+            "operation",
+            "manager",
+            "stage",
+            "steps"
+          ]
+        }
+      ]
+    },
+    "outputRef": {
+      "additionalProperties": true,
+      "type": "object",
+      "properties": {
+        "continuation": false,
+        "output": {
+          "$ref": "#/$defs/taskName"
+        },
+        "action": {
+          "$ref": "#/$defs/taskName"
+        }
+      },
+      "required": [
+        "action",
+        "output"
+      ]
+    },
+    "actionRelation": {
+      "oneOf": [
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "produced"
+            },
+            "action": {
+              "$ref": "#/$defs/taskName"
+            },
+            "output": {
+              "$ref": "#/$defs/taskName"
+            }
+          },
+          "required": [
+            "kind",
+            "action",
+            "output"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "sequence"
+            },
+            "action": {
+              "$ref": "#/$defs/taskName"
+            }
+          },
+          "required": [
+            "kind",
+            "action"
+          ]
+        },
+        {
+          "additionalProperties": true,
+          "type": "object",
+          "properties": {
+            "continuation": false,
+            "kind": {
+              "const": "order-only"
+            },
+            "action": {
+              "$ref": "#/$defs/taskName"
+            }
+          },
+          "required": [
+            "kind",
+            "action"
+          ]
+        }
+      ]
+    },
+    "sourceSelector": {
+      "additionalProperties": true,
+      "type": "object",
+      "properties": {
+        "continuation": false,
+        "source": {"type": "string", "minLength": 1, "maxLength": 4096, "description": "Provenance; build-script-record marks learned-only selectors, still retained for admission."},
+        "kind": {
+          "enum": [
+            "path",
+            "glob",
+            "listing"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "exact",
+            "over-approximate"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "kind",
+        "value",
+        "confidence"
+      ]
+    },
+    "externalInput": {
+      "description": "Core-resolved external read. A locked-tool names an admitted oyzu.lock tool. An ancestor-file names a file above the native target (../ segments, then one portable file name); core, never the plugin, reads and digests it or records its absence. Must-understand: a reader that does not know a kind refuses the contract. Case is significant; NuGet.Config and nuget.config are distinct inputs. Windows reserved device names (NUL, CON, PRN, AUX, COM1-9, LPT1-9, with any extension) and file names over 255 UTF-8 bytes are refused by the protocol crate beyond this pattern.",
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": true,
+          "required": ["kind", "tool"],
+          "properties": {
+            "continuation": false,
+            "digest": false,
+            "kind": {"const": "locked-tool"},
+              "path": false,
+            "tool": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "\\S"}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": true,
+          "required": ["kind", "path"],
+          "properties": {
+            "continuation": false,
+            "digest": false,
+            "kind": {"const": "ancestor-file"},
+              "tool": false,
+            "path": {
+              "type": "string", "maxLength": 512,
+              "pattern": "^(\\.\\./){1,32}[^\\u0000-\\u001f\\u007f-\\u009f/\\\\:<>\"|?*]*[^\\u0000-\\u001f\\u007f-\\u009f/\\\\:<>\"|?* .]$"
+            }
+          }
+        }
+      ]
+    },
+    "reasonCode": {
+      "description": "Closed reason a stage's reads are unknown. Core matches the code, never the detail text. policy-refused is set only by core.",
+      "type": "string",
+      "enum": ["not-analyzed", "program-input", "dynamic-config", "unvetted-tool", "runtime-reads", "host-effects", "ignored-intent", "undeclared", "policy-refused"]
+    },
+    "readBasis": {
+      "description": "How a stage's reads relate to what its command really reads. unknown retains the whole-target source key; upstream-only reads no source; declared is a predicted over-approximation; observed and fixed are native admission bases that still need core qualification.",
+      "oneOf": [
+        { "type": "object", "additionalProperties": true, "required": ["kind", "code", "detail"], "properties": {"continuation": false, "kind": { "const": "unknown" }, "code": { "$ref": "#/$defs/reasonCode" }, "detail": { "type": "string", "minLength": 1, "maxLength": 4000, "pattern": "\\S" }, "rule": false } },
+        { "type": "object", "additionalProperties": true, "required": ["kind"], "properties": {"continuation": false, "kind": { "enum": ["upstream-only", "declared", "observed"] }, "code": false, "detail": false, "rule": false } },
+        { "type": "object", "additionalProperties": true, "required": ["kind", "rule"], "properties": {"continuation": false, "kind": { "const": "fixed" }, "code": false, "detail": false, "rule": { "type": "string", "minLength": 1, "maxLength": 4096, "pattern": "\\S" } } }
+      ]
+    },
+    "sourceContract": {
+      "description": "SDK and conformance require non-empty reads, or an unknown or upstream-only read basis. Core treats an operation without a contract as undeclared and keys it by the whole target. Replies written against an earlier contract shape lack the required basis, outputs, confine and dependencies members and are refused.",
+      "additionalProperties": true,
+      "type": "object",
+      "properties": {
+        "continuation": false,
+        "reads": {
+          "description": "Target-relative source selectors. Parent traversal is refused for both reads and writes; a source projection only narrows the target folder.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceSelector"
+          },
+          "maxItems": 65536
+        },
+        "writes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceSelector"
+          },
+          "maxItems": 65536
+        },
+        "basis": { "$ref": "#/$defs/readBasis" },
+        "outputs": {
+          "description": "bounded: every output is declared and cache-restorable.",
+          "type": "string", "enum": ["bounded", "open"]
+        },
+        "confine": {
+          "description": "The plugin's consent to running confined to reads. Core still decides.",
+          "type": "string", "enum": ["allow", "never"]
+        },
+        "dependencies": {
+          "description": "bound: a bound in reads relies on installed packages, so a narrow key needs the prepared dependencies that key them.",
+          "type": "string", "enum": ["bound", "whole"]
+        },
+        "env": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "maxLength": 256
+          },
+          "maxItems": 4096
+        },
+        "learned_env": {"type": "array", "default": [], "maxItems": 4096, "items": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[A-Za-z0-9_-]+$"}, "description": "Learned-only names, a subset of env; base/configured names remain keyed."},
+        "home": false,
+        "envHomePolicy": {
+          "description": "Required private-home policy. Core resolves names and stages declared configuration; no ambient-home opt-out.",
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "keyedNames": {"type":"array","uniqueItems":true,"maxItems":4096,"items":{"type":"string","minLength":1,"maxLength":256,"pattern":"^[A-Za-z0-9_-]+$"}},
+            "layout": {"type":"string","enum":["empty","rust","go","node","java","python","zig","dotnet","docker","helm","pending"]},
+            "configInputs": {"type":"array","uniqueItems":true,"maxItems":256,"items":{"$ref":"#/$defs/relativePath"}}
+          },
+          "required": ["keyedNames", "layout", "configInputs"]
+        },
+        "external_inputs": {
+          "description": "External inputs independently bound by core: admitted oyzu.lock tool identities, or files above the target named relative to it and read by core. No absolute host path or plugin-provided digest authority.",
+          "type": "array", "maxItems": 256, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/externalInput"}
+        },
+        "tools": {
+          "description": "Complete locked command set, including indirect commands. Omission keeps whole-lock keys; an empty array explicitly declares no locked commands.",
+          "type": "array", "maxItems": 256, "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "\\S" }
+        }
+      },
+      "required": [
+        "reads",
+        "writes",
+        "basis",
+        "outputs",
+        "confine",
+        "dependencies",
+        "envHomePolicy"
+      ],
+      "anyOf": [
+        {
+          "properties": {
+            "reads": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "properties": { "basis": { "properties": { "kind": { "enum": ["unknown", "upstream-only"] } } } }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": { "basis": { "properties": { "kind": { "const": "upstream-only" } }, "required": ["kind"] } },
+            "required": ["basis"]
+          },
+          "then": {
+            "properties": {
+              "reads": { "maxItems": 0 },
+              "outputs": { "const": "bounded" }
+            }
+          }
+        }
+      ]
+    },
+    "nodeBuildDispatch": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "coarse": {
+          "type": "boolean"
+        },
+        "rejected_effect": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "paths": {
+          "type": "array",
+          "maxItems": 65536,
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\u0000]*$",
+            "maxLength": 4096
+          }
+        },
+        "directory": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "directory",
+        "paths",
+        "coarse"
+      ]
+    },
+    "nodeTestSuite": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "name": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "framework": {
+          "enum": [
+            "node-test",
+            "jest",
+            "vitest",
+            "mocha",
+            "custom"
+          ]
+        },
+        "argv": {
+          "type": "array",
+          "maxItems": 65536,
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\u0000]*$",
+            "maxLength": 4096
+          }
+        },
+        "report_dir": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "test_files": {
+          "type": "array",
+          "maxItems": 65536,
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\u0000]*$",
+            "maxLength": 4096
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "maxItems": 65536,
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\u0000]*$",
+            "maxLength": 4096
+          }
+        },
+        "via_vp": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "path",
+        "framework",
+        "argv",
+        "report_dir",
+        "test_files",
+        "exclusions"
+      ]
+    },
+    "testUnitPlan": {
+      "description": "Optional per-executable test reuse. Names and selectors are unique; each unit declares runtime reads or an unknown read basis. Core alone chooses reuse and owns cache keys.",
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["units", "manifest"],
+      "properties": {
+        "host_integration_tests": {"type": "array", "maxItems": 16384, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 4096}, "description": "Excluded Cargo integration target identities: not-run: host-integration-tests. Omitted when empty."},
+        "continuation": false,
+        "manifest": {"$ref": "#/$defs/relativePath"},
+        "units": {
+          "type": "array",
+          "maxItems": 16384,
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["name", "selector", "contract"],
+            "properties": {
+              "continuation": false,
+              "name": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^[^\\u0000-\\u001f\\u007f]+$"},
+              "selector": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^[^\\u0000-\\u001f\\u007f]+$"},
+              "contract": {"$ref": "#/$defs/sourceContract"}
+            }
+          }
+        }
+      }
+    },
+    "compiledTestUnit": {
+      "description": "Post-compilation facts in the allocated unit manifest array. The executable digests include Cargo-provided executables the unit can run.",
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name", "artifact_digest", "executable_digests"],
+      "properties": {
+        "continuation": false,
+        "native_retries": {
+          "type": "object", "additionalProperties": true,
+          "required": ["mechanism", "max_attempts", "attempts_visible"],
+          "properties": {
+            "continuation": false,
+            "mechanism": {"type": "string", "minLength": 1},
+            "max_attempts": {"type": "integer", "minimum": 1},
+            "attempts_visible": {"type": "boolean"}
+          }
+        },
+        "name": {"type": "string", "minLength": 1, "maxLength": 4096},
+        "artifact_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "cargo_package_digest": {"description": "Full Cargo package-file closure including resolved local dependencies and workspace lockfile. Identity only: core may use this for native Rust unit reuse solely under cache.trustNativeTestReads; it never establishes enforced runtime reads.", "type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "executable_digests": {"type": "object", "maxProperties": 16384, "propertyNames": {"type": "string", "minLength": 1}, "additionalProperties": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}},
+        "test_failure_exit_code": {"description": "Native runner assertion-failure exit code. Other nonzero codes remain process/setup failures. When absent, validated attempt completion and failure-kind facts apply.", "type": "integer", "minimum": 1, "maximum": 123},
+        "test_failure_report": {"description": "Additional native JUnit failure classification required when the declared runner exit also covers abnormal child failures. nextest-junit accepts only ordinary nonzero test exits; it does not classify successful termination.", "enum": ["nextest-junit"]},
+        "artifact_files": {"description": "Generated runtime files relative to the target. Core independently validates containment, hashes actual bytes and constructs the captured unit view. This list grants no filesystem authority. Absent or empty cannot establish a bounded view.", "type": "array", "maxItems": 65536, "uniqueItems": true, "items": {"$ref": "#/$defs/relativePath"}},
+        "dependency_seed": {
+          "description": "Requires test-unit-dependency-seed. Core binds the complete producer inputs before narrowing and admits only verified files in an enforced read-only unit view. This admission contract does not supply a native Cargo seed producer or consumer.",
+          "type": "object", "additionalProperties": false,
+          "required": ["producer_inputs", "consumption", "files"],
+          "properties": {
+            "producer_inputs": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+            "consumption": {"enum": ["read-only-private-compiler-state"]},
+            "files": {
+              "type": "array", "minItems": 1, "maxItems": 65536,
+              "description": "Sorted by path, unique, regular files also listed in artifact_files. Core hashes the actual exposed bytes.",
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["path", "digest"],
+                "properties": {
+                  "path": {"$ref": "#/$defs/relativePath"},
+                  "digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "nodeWorkspaceStep": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "name": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "operation": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": true,
+              "properties": {
+                "continuation": false,
+                "kind": {
+                  "const": "script"
+                },
+                "script": {
+                  "type": "string",
+                  "pattern": "^[^\\u0000]*$",
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "kind",
+                "script"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": true,
+              "properties": {
+                "continuation": false,
+                "kind": {
+                  "const": "no-compilation"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": true,
+              "properties": {
+                "continuation": false,
+                "kind": {
+                  "const": "quality"
+                },
+                "mode": {
+                  "enum": [
+                    "lint",
+                    "format-check",
+                    "format",
+                    "biome-lint",
+                    "biome-format-check",
+                    "biome-format"
+                  ]
+                },
+                "framework": {
+                  "type": "string",
+                  "pattern": "^[^\\u0000]*$",
+                  "maxLength": 4096
+                },
+                "exclusions": {
+                  "type": "array",
+                  "maxItems": 65536,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000]*$",
+                    "maxLength": 4096
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "mode",
+                "framework",
+                "exclusions"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "path",
+        "operation"
+      ]
+    },
+    "goHostReads": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "continuation": false,
+        "environment": { "description": "Effective output-affecting Go settings, compared before/after native execution. Excludes GOENV and routing/cache locations; values do not override Go's configuration file.", "type": "object", "additionalProperties": { "type": "string", "maxLength": 4096 } },
+        "package": {
+          "type": "string",
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "build": {
+          "$ref": "observed-reads.schema.json#/$defs/facts"
+        },
+        "vet": {
+          "$ref": "observed-reads.schema.json#/$defs/facts"
+        },
+        "workspace": {
+          "description": "The source-owned go.work Go selected at the target root, as a portable root-relative name. Absent means GOWORK=off.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000]*$",
+          "maxLength": 4096
+        },
+        "vet_packages": {
+          "description": "Ordered workspace-member vet patterns replacing the workspace-root ./... pattern. Absent means conventional ./....",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16384,
+          "items": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^[^\\u0000]*$"}
+        }
+      },
+      "required": [
+        "environment",
+        "package",
+        "build",
+        "vet"
+      ]
     }
   }
 }
