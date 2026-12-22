@@ -11,7 +11,8 @@ config/plugins-newer-oyzu.toml for a newer oyzu must be refused instead. When a
 release is refused, withdrawn or removed, the release people get in its place
 must build too. Nothing is published.
 
-`list` prints the releases to check, and nothing when there are none.
+`list` prints the releases to check, and nothing when there are none. `every`
+checks them and also builds with every other package in the catalog.
 """
 import argparse
 import json
@@ -232,8 +233,12 @@ def builder(package, releases):
     return name, f'{name}/{profiles[-1] if "app" not in profiles else "app"}'
 
 
-def check(oyzu, planned, known, first):
-    """Rows of (release, status, detail). Every status outside PASSED needs a reader."""
+def check(oyzu, planned, known, first, everything=False):
+    """Rows of (release, status, detail). Every status outside PASSED needs a reader.
+
+    `everything` also builds with what people get for each package that has no
+    refused, withdrawn or removed release.
+    """
     rows = []
 
     def attempt(label, action):
@@ -263,7 +268,7 @@ def check(oyzu, planned, known, first):
             key = package, release['version']
             if attempt(label, lambda: try_release(oyzu, name, reference, package, release, first.get(key))) == 'refused':
                 moved.add(release['version'])
-        if moved:
+        if moved or everything:
             attempt(f'{package} for today\'s oyzu', lambda: fallback(oyzu, name, reference, moved))
     return rows
 
@@ -281,11 +286,6 @@ def fallback(oyzu, name, reference, moved):
     if locked != release:
         raise Problem(f'expected {version} ({release}), but oyzu picked {locked}')
     return 'built', f'uses {version}'
-
-
-def every(oyzu, known):
-    """Build every sample with the release the published catalog gives."""
-    return check(oyzu, {package: ([], {''}) for package in sorted({owner for owner, _ in known})}, known, {})
 
 
 def report(version, rows):
@@ -328,7 +328,9 @@ def main():
     known = {**releases(at(args.base, CATALOG)), **releases(new)}
     with tempfile.TemporaryDirectory(prefix='public-oyzu-', ignore_cleanup_errors=True) as work:
         oyzu = Oyzu(str(Path(args.cli).resolve(strict=True)), work, args.timeout)
-        rows = every(oyzu, known) if args.command == 'every' else check(oyzu, planned, known, first)
+        if args.command == 'every':
+            planned = {package: planned.get(package, ([], set())) for package in sorted({owner for owner, _ in known})}
+        rows = check(oyzu, planned, known, first, everything=args.command == 'every')
         text = report(oyzu.version, rows)
     print(text)
     if args.summary:
