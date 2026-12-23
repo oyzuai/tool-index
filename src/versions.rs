@@ -316,22 +316,35 @@ pub async fn list_git(
 }
 
 /// Java (Eclipse Temurin) GA releases from the Adoptium API.
-pub async fn list_adoptium(base: &str, max: usize) -> Result<ToolListing> {
+///
+/// The API lists 50 at a time, newest first, so one page never reaches the
+/// older LTS lines (8 and 11).
+pub async fn list_adoptium(base: &str) -> Result<ToolListing> {
+    const PAGE: usize = 50;
+    const MAX_PAGES: usize = 40;
     let client = reqwest::Client::builder()
         .user_agent("oyzu-tool-index")
         .build()?;
-    let url = format!(
-        "{base}/v3/info/release_versions?release_type=ga&vendor=eclipse&image_type=jdk&page=0&page_size={}&sort_order=DESC",
-        max.clamp(1, 50)
-    );
-    let body: Value = client
-        .get(&url)
-        .send()
-        .await?
-        .error_for_status()?
-        .json()
-        .await?;
-    Ok(parse_adoptium(&body))
+    let mut found = Vec::new();
+    for page in 0..MAX_PAGES {
+        let url = format!(
+            "{base}/v3/info/release_versions?release_type=ga&vendor=eclipse&image_type=jdk&page={page}&page_size={PAGE}&sort_order=DESC"
+        );
+        let response = client.get(&url).send().await?;
+        // The API answers 404 for the page after the last one.
+        if page > 0 && response.status() == reqwest::StatusCode::NOT_FOUND {
+            return Ok(parse_adoptium(&json!({ "versions": found })));
+        }
+        let body: Value = response.error_for_status()?.json().await?;
+        let listed = body["versions"]
+            .as_array()
+            .context("missing Temurin release versions")?;
+        found.extend(listed.iter().cloned());
+        if listed.len() < PAGE {
+            return Ok(parse_adoptium(&json!({ "versions": found })));
+        }
+    }
+    anyhow::bail!("the Temurin release list has more than {MAX_PAGES} pages")
 }
 
 pub fn parse_adoptium(body: &Value) -> ToolListing {

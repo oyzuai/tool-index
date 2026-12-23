@@ -96,10 +96,19 @@ pub struct CoreProvider {
     /// The newest release lines kept (every listed line when unset). Needs `line`.
     #[serde(default)]
     pub lines: Option<usize>,
+    /// The oldest release line kept, such as `18` (Node). Unlike `lines`, a new
+    /// line upstream never pushes a listed one out. Needs `line`.
+    #[serde(default)]
+    pub oldest: Option<String>,
     /// Versions per line whose records the index keeps (default
     /// `verified.keep_records`). Needs `line`.
     #[serde(default)]
     pub keep_records: Option<usize>,
+    /// Newest versions per line that get records (default
+    /// `verified.backfill`). Raise it for a provider whose older releases
+    /// clients can install only from a record. Needs `line`.
+    #[serde(default)]
+    pub backfill: Option<usize>,
     /// Exact releases retained and verified regardless of version or record limits.
     #[serde(default)]
     pub pin: Vec<String>,
@@ -323,14 +332,25 @@ impl Config {
                 "core.{name}.line must be 1, 2 or 3"
             );
             ensure!(
-                core.line.is_some() || (core.lines.is_none() && core.keep_records.is_none()),
-                "core.{name}: lines and keep_records need line"
+                core.line.is_some()
+                    || (core.lines.is_none()
+                        && core.oldest.is_none()
+                        && core.keep_records.is_none()
+                        && core.backfill.is_none()),
+                "core.{name}: lines, oldest, keep_records and backfill need line"
+            );
+            ensure!(
+                core.oldest.as_deref().is_none_or(|oldest| {
+                    let parts: Vec<&str> = oldest.split('.').collect();
+                    Some(parts.len()) == core.line && parts.iter().all(|p| p.parse::<u64>().is_ok())
+                }),
+                "core.{name}.oldest must name a release line, as many numbers as line says"
             );
             ensure!(
                 core.keep_records
                     .unwrap_or(self.index.verified.keep_records)
-                    >= self.index.verified.backfill,
-                "core.{name}.keep_records must be at least verified.backfill"
+                    >= core.backfill.unwrap_or(self.index.verified.backfill),
+                "core.{name}.keep_records must be at least its backfill"
             );
         }
         let mut seen = BTreeSet::new();
@@ -404,12 +424,48 @@ mod tests {
     #[test]
     fn pins_require_verified() {
         let mut config = config();
-        config.index.core.get_mut("dotnet").unwrap().verified = false;
+        let dotnet = config.index.core.get_mut("dotnet").unwrap();
+        dotnet.pin = vec!["10.0.401".into()];
+        dotnet.verified = false;
         assert!(config
             .check()
             .unwrap_err()
             .to_string()
             .contains("pin requires verified = true"));
+    }
+
+    #[test]
+    fn a_providers_backfill_needs_a_line_and_fits_its_records() {
+        let mut config = config();
+        let dotnet = config.index.core.get_mut("dotnet").unwrap();
+        dotnet.backfill = Some(dotnet.keep_records.unwrap() + 1);
+        assert!(config
+            .check()
+            .unwrap_err()
+            .to_string()
+            .contains("keep_records must be at least its backfill"));
+        let dotnet = config.index.core.get_mut("dotnet").unwrap();
+        dotnet.line = None;
+        dotnet.lines = None;
+        dotnet.oldest = None;
+        dotnet.keep_records = None;
+        assert!(config
+            .check()
+            .unwrap_err()
+            .to_string()
+            .contains("backfill need line"));
+    }
+
+    #[test]
+    fn the_oldest_line_is_numbers_as_long_as_a_line() {
+        for oldest in ["", "8", "8.0.100", "8.x", "v8.0"] {
+            let mut config = config();
+            config.index.core.get_mut("dotnet").unwrap().oldest = Some(oldest.into());
+            assert!(
+                config.check().unwrap_err().to_string().contains("oldest"),
+                "{oldest:?}"
+            );
+        }
     }
 
     #[test]

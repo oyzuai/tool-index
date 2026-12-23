@@ -184,16 +184,13 @@ async fn main() -> Result<()> {
                 "git" => versions::list_git(&packages, 16).await?,
                 other => bail!("unknown source {other}"),
             };
-            for (provider, core) in &cfg.index.core {
+            for provider in cfg.index.core.keys() {
                 let id = format!("core:{provider}");
                 if !only.is_empty() && !only.contains(&id) {
                     continue;
                 }
                 let (source, listed) = match provider.as_str() {
-                    "java" => (
-                        "adoptium",
-                        versions::list_adoptium(&adoptium, core.max_versions).await,
-                    ),
+                    "java" => ("adoptium", versions::list_adoptium(&adoptium).await),
                     "node" => (
                         "nodejs.org",
                         versions::list_node(versions::NODE_CATALOG).await,
