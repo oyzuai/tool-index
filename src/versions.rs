@@ -15,6 +15,7 @@
 //!   k3d, Liquibase, Tailscale and Rust, whose CLI installs ask the publisher
 //!   only for one exact version.
 //! - Zig's download catalog for stable native Zig releases.
+use crate::python::{self, Earlier};
 use crate::registry::Package;
 use anyhow::{bail, Context, Result};
 use serde::{Deserialize, Serialize};
@@ -29,6 +30,10 @@ pub struct Listing {
     pub listed_at: String,
     /// Keyed by tool id.
     pub tools: BTreeMap<String, ToolListing>,
+    /// Python versions the publisher's current release no longer ships, and
+    /// the earlier release that has each.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub earlier_python: BTreeMap<String, Earlier>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -563,19 +568,75 @@ const PYTHON_TRIPLES: [&str; 4] = [
     "x86_64-pc-windows-msvc",
 ];
 
-/// CPython versions in python-build-standalone's current release: the
-/// release pointer names a tag, whose `SHA256SUMS` lists the distributions.
-pub async fn list_python(pointer: &str) -> Result<ToolListing> {
+/// CPython versions in python-build-standalone's releases: the release pointer
+/// names the current tag, whose `SHA256SUMS` lists the distributions. Versions
+/// only an earlier release ships come with that release.
+pub async fn list_python(pointer: &str) -> Result<(ToolListing, BTreeMap<String, Earlier>)> {
     let index: Value = serde_json::from_slice(&get(pointer, 64 << 10).await?)?;
     let tag = index["tag"]
         .as_str()
-        .filter(|t| t.len() == 8 && t.bytes().all(|b| b.is_ascii_digit()))
+        .filter(|t| python::valid_tag(t))
         .context("the python-build-standalone release pointer names no tag")?;
     let prefix = index["asset_url_prefix"]
         .as_str()
         .context("the python-build-standalone release pointer names no asset location")?;
     let sums = get(&format!("{prefix}/SHA256SUMS"), 8 << 20).await?;
-    Ok(parse_python(tag, &String::from_utf8_lossy(&sums)))
+    let mut listed = parse_python(tag, &String::from_utf8_lossy(&sums));
+    let mut earlier = BTreeMap::new();
+    for (tag, sums) in earlier_python_sums(tag).await? {
+        python::add(&tag, &sums, &mut earlier);
+    }
+    earlier.retain(|version, _| !listed.versions.iter().any(|l| l.version == *version));
+    listed
+        .versions
+        .extend(earlier.iter().map(|(version, release)| Listed {
+            version: version.clone(),
+            published_at: Some(release.date()),
+            prerelease: false,
+        }));
+    listed
+        .versions
+        .sort_by_key(|l| std::cmp::Reverse(sort_key(&l.version)));
+    Ok((listed, earlier))
+}
+
+/// `SHA256SUMS` of every python-build-standalone release before `current`,
+/// newest first. A few tags have no such file.
+async fn earlier_python_sums(current: &str) -> Result<Vec<(String, String)>> {
+    let output = tokio::process::Command::new("git")
+        .args([
+            "ls-remote",
+            "--tags",
+            "--refs",
+            &format!("https://github.com/{}", python::REPOSITORY),
+        ])
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .output()
+        .await?;
+    if !output.status.success() {
+        bail!("{}", String::from_utf8_lossy(&output.stderr).trim());
+    }
+    let client = reqwest::Client::builder()
+        .user_agent("oyzu-tool-index")
+        .build()?;
+    let limit = Arc::new(Semaphore::new(8));
+    let mut tasks = Vec::new();
+    for tag in python::earlier_tags(&String::from_utf8_lossy(&output.stdout), current) {
+        let (client, limit) = (client.clone(), limit.clone());
+        tasks.push(tokio::spawn(async move {
+            let _permit = limit.acquire_owned().await.expect("semaphore open");
+            let response = client.get(python::checksums_url(&tag)).send().await?;
+            if response.status() == reqwest::StatusCode::NOT_FOUND {
+                return anyhow::Ok(None);
+            }
+            Ok(Some((tag, response.error_for_status()?.text().await?)))
+        }));
+    }
+    let mut out = Vec::new();
+    for task in tasks {
+        out.extend(task.await??);
+    }
+    Ok(out)
 }
 
 pub fn parse_python(tag: &str, sums: &str) -> ToolListing {

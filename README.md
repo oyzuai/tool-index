@@ -80,7 +80,7 @@ breaks, and the index cannot expire for that reason.
 - **Core providers**: Oyzu's own providers, built into the job rather than
   read from the registry, indexed as `oyzu:<name>` with origin `core:<name>`:
   Java (Eclipse Temurin, listed from Adoptium), Node (nodejs.org/dist), Go
-  (go.dev/dl), .NET SDKs (Microsoft's release metadata), Python (python-build-standalone's current release), Zig
+  (go.dev/dl), .NET SDKs (Microsoft's release metadata), Python (python-build-standalone), Zig
   (ziglang.org's stable download catalog), Maven, Ant
   (archive.apache.org), Gradle (services.gradle.org), npm and pnpm (the npm
   registry), the same feeds the CLI installs from, and Helm, kubectl, k3d,
@@ -106,9 +106,15 @@ breaks, and the index cannot expire for that reason.
   major; Go, .NET, Python, Zig, Maven, Ant, Helm and kubectl by minor), so `node@lts` or `java@21` finds verified
   records even when newer lines release more often. Managed clients resolve
   these providers only from their records; standalone clients prefer them.
+  A python-build-standalone release carries one patch of each Python minor, and
+  `oyzu tools evidence --provider python` reads the current one. For every older
+  patch since 3.8 the job finds the newest earlier release that ships it, writes
+  the record itself and has `oyzu tools evidence --set` download and check the
+  archives. Releases before August 2024 have no Windows archive under the name
+  the CLI installs, so those versions get an `unsupported` Windows record.
   `lines` keeps the newest lines; `oldest` keeps every line back to the one it
   names, so a new major never pushes one out (Java since 8, Node since 18, .NET
-  since 8.0, npm since 9 and pnpm since 8).
+  since 8.0, Python since 3.8, npm since 9 and pnpm since 8).
   A provider with `line` can set its own `backfill`: .NET sets it so every
   stable SDK since 8.0.100 has records, because the CLI installs an SDK only
   from a record and a project's `global.json` often names an old one.

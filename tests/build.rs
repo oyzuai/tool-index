@@ -95,7 +95,7 @@ fi
 if [ "$3" = "evidence" ]; then
   # A `fail` file beside this script keeps every record at the discovery tier.
   if [ -f "$(dirname "$0")/fail" ]; then cat "$5"; exit 3; fi
-  sed 's/"tier":"discovery"/"tier":"verified","verified":{"status":"ok"}/g' "$5"
+  sed -e 's/"verified":null,//g' -e 's/"tier":"discovery"/"tier":"verified","verified":{"status":"ok"}/g' "$5"
   exit 0
 fi
 sets=""
@@ -228,6 +228,7 @@ fn listing(tool: &[Listed], other: &[Listed]) -> Listing {
     Listing {
         listed_at: "2026-10-10T00:00:00Z".into(),
         tools,
+        earlier_python: BTreeMap::new(),
     }
 }
 
@@ -515,6 +516,49 @@ fn zig_provider_backfills_retained_minor_lines_without_replacing_aqua() {
         .reasons
         .iter()
         .any(|r| r == "oyzu:zig is a new tool"));
+}
+
+/// The publisher's current release has one patch per Python minor. An older
+/// patch is verified from the earlier release that ships it, beside the
+/// current ones, and dated by that release.
+#[test]
+fn older_python_patches_are_verified_from_their_own_release() {
+    let f = fixture_with(
+        true,
+        "[core.python]\nnames = [\"python\"]\nmax_versions = 5\nverified = true\n",
+        "",
+    );
+    let release = oyzu_tool_index::python::Earlier {
+        tag: "20240814".into(),
+        platforms: ["linux/amd64/gnu".to_owned()].into(),
+        snapshot: format!("sha256:{}", "a".repeat(64)),
+    };
+    let mut l = listing(&[], &[]);
+    l.tools.insert(
+        "core:python".into(),
+        ToolListing {
+            source: "python-build-standalone".into(),
+            versions: vec![
+                listed("3.12.16", None),
+                listed("3.12.5", Some(&release.date())),
+            ],
+            error: None,
+        },
+    );
+    l.earlier_python.insert("3.12.5".into(), release);
+    let index = run(&f, l, None, "2026-10-01T00:00:00Z");
+    index.check().unwrap();
+    assert_eq!(index.engine["name"], "oyzu", "never this job");
+    let python = index.tool("oyzu:python").unwrap();
+    let [current, older] = &python.versions[..] else {
+        panic!("two versions: {:?}", python.versions)
+    };
+    assert!(verified(current) && verified(older));
+    assert_eq!(older.released.time, "2024-08-14T00:00:00Z");
+    assert!(older.sets[0]["urls"][0]["url"]
+        .as_str()
+        .unwrap()
+        .contains("/20240814/cpython-3.12.5+20240814-x86_64-unknown-linux-gnu"));
 }
 
 /// Java is indexed as `oyzu:java` with origin `core:java`, and its records

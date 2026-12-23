@@ -614,7 +614,16 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
     wants.truncate(cfg.verified.max_versions_per_run);
     let mut pending: Vec<Pending> = Vec::new();
     for w in wants {
-        match pending.iter_mut().find(|p| p.tool == w.tool) {
+        // Python's earlier releases are verified another way, so they are
+        // pending on their own.
+        let earlier = |tag: &str| {
+            matches!(&sources[&w.tool], PendingSource::Provider(p) if p == "python")
+                && inputs.listing.earlier_python.contains_key(tag)
+        };
+        match pending
+            .iter_mut()
+            .find(|p| p.tool == w.tool && earlier(&p.tags[0]) == earlier(&w.tag))
+        {
             Some(p) => {
                 p.tags.push(w.tag);
                 p.versions.push(w.version);
@@ -646,6 +655,19 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
                     &cfg.platforms,
                     &inputs.work,
                 ),
+                // Versions only an earlier publisher release ships.
+                PendingSource::Provider(provider)
+                    if provider == "python"
+                        && inputs.listing.earlier_python.contains_key(&p.tags[0]) =>
+                {
+                    resolve::earlier_python_evidence(
+                        oyzu,
+                        &p.tags,
+                        &inputs.listing.earlier_python,
+                        &cfg.platforms,
+                        &inputs.work,
+                    )
+                }
                 PendingSource::Provider(provider) => resolve::provider_evidence(
                     oyzu,
                     provider,
@@ -667,7 +689,10 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
                     continue;
                 }
             };
-            engine.get_or_insert_with(|| doc["engine"].clone());
+            // A set this job wrote itself names this job, not the engine.
+            if doc["engine"]["name"] != env!("CARGO_PKG_NAME") {
+                engine.get_or_insert_with(|| doc["engine"].clone());
+            }
             let mut by_version: BTreeMap<String, Vec<Value>> = BTreeMap::new();
             for record in doc["sets"].as_array().into_iter().flatten() {
                 let normalized = record["version"]["normalized"]
