@@ -1764,6 +1764,139 @@
       }
     },
     "core:java": {
+      "11.0.12": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "11.0.13": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "11.0.14": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "11.0.15": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "11.0.16": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "11.0.17": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "11.0.18": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.19": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.20": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.21": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.22": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.23": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.24": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.25": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.26": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.27": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.28": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.29": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "11.0.30": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
       "11.0.31": {
         "first_failed": "2026-12-23T09:12:34.560154928Z",
         "last_attempt": "2026-12-23T09:12:34.560154928Z",
@@ -1793,78 +1926,78 @@
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.0": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
       },
       "17.0.1": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
       },
       "17.0.10": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.11": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.12": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.13": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.14": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.15": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.16": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.17": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.18": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
@@ -1877,8 +2010,8 @@
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.2": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
@@ -1898,50 +2031,50 @@
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.3": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
       },
       "17.0.4": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
       },
       "17.0.5": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
       },
       "17.0.6": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.7": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.8": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "17.0.9": {
-        "first_failed": "2026-12-23T09:12:34.560154928Z",
-        "last_attempt": "2026-12-23T09:12:34.560154928Z",
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
@@ -2009,11 +2142,25 @@
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
-      "21.0.10": {
-        "first_failed": "2026-10-22T14:01:51.717252603Z",
-        "last_attempt": "2026-10-22T14:01:51.717252603Z",
+      "21.0.0": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
         "attempts": 1,
-        "engine": "b394857b632be050cd69beedb868a17bf0e27ea9",
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "21.0.1": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "21.0.10": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
       "21.0.11": {
@@ -2034,6 +2181,62 @@
         "first_failed": "2026-10-22T14:01:51.717252603Z",
         "last_attempt": "2026-11-15T23:03:05.347556261Z",
         "attempts": 3,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "21.0.2": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "21.0.3": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "21.0.4": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "21.0.5": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "21.0.6": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "21.0.7": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "21.0.8": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "21.0.9": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
@@ -2100,6 +2303,27 @@
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
       },
+      "25.0.0": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "25.0.1": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "25.0.2": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
       "25.0.3": {
         "first_failed": "2026-10-22T14:01:51.717252603Z",
         "last_attempt": "2026-11-15T23:03:05.347556261Z",
@@ -2155,6 +2379,160 @@
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "8.0.302": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.312": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.322": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.332": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.342": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.345": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.352": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.362": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.372": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.382": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.392": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.402": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.412": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.422": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "this oyzu does not install it on a rechecked platform"
+      },
+      "8.0.432": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.442": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.452": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.462": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.472": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.482": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.492": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
+      },
+      "8.0.502": {
+        "first_failed": "2026-12-23T15:36:44.321205499Z",
+        "last_attempt": "2026-12-23T15:36:44.321205499Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
       },
       "8.0.504": {
         "first_failed": "2026-12-23T09:12:34.560154928Z",
