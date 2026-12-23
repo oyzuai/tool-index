@@ -20,7 +20,7 @@ base64 = "0.22"
 clap = { version = "4.5", features = ["derive"] }
 flate2 = "1.1"
 hex = "0.4"
-jiff = { version = "0.2", features = ["serde"] }
+jiff = { version = "1.1", features = ["serde"] }
 # Checks the release's index.json.zst (decoder only; the workflow compresses
 # with the zstd CLI). Pure Rust, MIT; the oyzu CLI uses the same crate.
 ruzstd = { version = "0.9", default-features = false, features = ["std"] }
