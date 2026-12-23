@@ -40,15 +40,6 @@ pub struct Earlier {
     pub snapshot: String,
 }
 
-impl Earlier {
-    /// The release day; its tag is the date.
-    pub fn date(&self) -> String {
-        let (year, rest) = self.tag.split_at(4);
-        let (month, day) = rest.split_at(2);
-        format!("{year}-{month}-{day}T00:00:00Z")
-    }
-}
-
 pub fn valid_tag(tag: &str) -> bool {
     tag.len() == 8 && tag.bytes().all(|b| b.is_ascii_digit())
 }
@@ -283,7 +274,6 @@ mod tests {
         add("20240814", &sums("20240814", "3.12.6", &all), &mut out);
         assert_eq!(out["3.12.8"].tag, "20250115");
         assert_eq!(out["3.12.6"].tag, "20240814", "it has every platform");
-        assert_eq!(out["3.12.6"].date(), "2024-08-14T00:00:00Z");
         assert!(!out.contains_key("3.9.1"), "no Linux x86-64 archive");
     }
 

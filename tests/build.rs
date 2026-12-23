@@ -520,7 +520,8 @@ fn zig_provider_backfills_retained_minor_lines_without_replacing_aqua() {
 
 /// The publisher's current release has one patch per Python minor. An older
 /// patch is verified from the earlier release that ships it, beside the
-/// current ones, and dated by that release.
+/// current ones. Its date is when it was first seen, however old the release's
+/// tag looks, and stays the same afterwards.
 #[test]
 fn older_python_patches_are_verified_from_their_own_release() {
     let f = fixture_with(
@@ -538,15 +539,12 @@ fn older_python_patches_are_verified_from_their_own_release() {
         "core:python".into(),
         ToolListing {
             source: "python-build-standalone".into(),
-            versions: vec![
-                listed("3.12.16", None),
-                listed("3.12.5", Some(&release.date())),
-            ],
+            versions: vec![listed("3.12.16", None), listed("3.12.5", None)],
             error: None,
         },
     );
     l.earlier_python.insert("3.12.5".into(), release);
-    let index = run(&f, l, None, "2026-10-01T00:00:00Z");
+    let index = run(&f, l.clone(), None, "2026-10-01T00:00:00Z");
     index.check().unwrap();
     assert_eq!(index.engine["name"], "oyzu", "never this job");
     let python = index.tool("oyzu:python").unwrap();
@@ -554,11 +552,15 @@ fn older_python_patches_are_verified_from_their_own_release() {
         panic!("two versions: {:?}", python.versions)
     };
     assert!(verified(current) && verified(older));
-    assert_eq!(older.released.time, "2024-08-14T00:00:00Z");
+    assert_eq!(older.released.time, "2026-10-01T00:00:00Z");
+    assert_eq!(older.released.source, DateSource::FirstSeen);
     assert!(older.sets[0]["urls"][0]["url"]
         .as_str()
         .unwrap()
         .contains("/20240814/cpython-3.12.5+20240814-x86_64-unknown-linux-gnu"));
+    let again = run(&f, l, Some(index), "2026-10-10T00:00:00Z");
+    let older = &again.tool("oyzu:python").unwrap().versions[1];
+    assert_eq!(older.released.time, "2026-10-01T00:00:00Z");
 }
 
 /// Java is indexed as `oyzu:java` with origin `core:java`, and its records

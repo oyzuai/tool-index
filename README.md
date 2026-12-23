@@ -112,6 +112,7 @@ breaks, and the index cannot expire for that reason.
   the record itself and has `oyzu tools evidence --set` download and check the
   archives. Releases before August 2024 have no Windows archive under the name
   the CLI installs, so those versions get an `unsupported` Windows record.
+  A newly found version is dated when first seen, not by the release's tag.
   `lines` keeps the newest lines; `oldest` keeps every line back to the one it
   names, so a new major never pushes one out (Java since 8, Node since 18, .NET
   since 8.0, Python since 3.8, npm since 9 and pnpm since 8).
