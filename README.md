@@ -112,6 +112,8 @@ breaks, and the index cannot expire for that reason.
   A provider with `line` can set its own `backfill`: .NET sets it so every
   stable SDK since 8.0.100 has records, because the CLI installs an SDK only
   from a record and a project's `global.json` often names an old one.
+  Java does the same for its newest 50 releases per line, because without a
+  record the CLI installs only the newest build of a line.
   Core providers with `verified = true` can `pin` exact `MAJOR.MINOR.PATCH` releases for backfill and retention beyond version, line and record limits.
   Zig currently admits Intel macOS and Linux amd64 GNU only; the remaining
   configured targets keep explicit unsupported records. Its newest three

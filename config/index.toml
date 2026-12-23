@@ -73,13 +73,16 @@ expires_days = 14
 [core.java]
 # Eclipse Temurin JDK. oyzu installs it for linux/amd64/gnu,
 # linux/arm64/gnu, darwin/arm64/native and windows/amd64/msvc; other
-# platforms get `unsupported` records.
+# platforms get `unsupported` records. Without a record the CLI installs only
+# the newest build of a line, so every listed patch keeps its records and a
+# project that pins 17.0.9 still works.
 names = ["java"]
 max_versions = 50
 verified = true
 line = 1
 oldest = "8"
-keep_records = 3
+backfill = 50
+keep_records = 50
 
 # Node.js from nodejs.org/dist, the archives `oyzu install node` uses,
 # verified against each release's SHASUMS256.txt. Lines are majors; 22.x and
