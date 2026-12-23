@@ -15,6 +15,7 @@
 //!   k3d, Liquibase, Tailscale and Rust, whose CLI installs ask the publisher
 //!   only for one exact version.
 //! - Zig's download catalog for stable native Zig releases.
+use crate::python::{self, Earlier};
 use crate::registry::Package;
 use anyhow::{bail, Context, Result};
 use serde::{Deserialize, Serialize};
@@ -29,6 +30,10 @@ pub struct Listing {
     pub listed_at: String,
     /// Keyed by tool id.
     pub tools: BTreeMap<String, ToolListing>,
+    /// Python versions the publisher's current release no longer ships, and
+    /// the earlier release that has each.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub earlier_python: BTreeMap<String, Earlier>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -554,6 +559,9 @@ pub fn parse_go(body: &Value) -> ToolListing {
     listing("go.dev", versions)
 }
 
+/// The most a release's `SHA256SUMS` may hold.
+const PYTHON_SUMS_MAX: usize = 8 << 20;
+
 /// The python-build-standalone release triples the CLI installs; a version
 /// is listed only when the release ships it for all of them.
 const PYTHON_TRIPLES: [&str; 4] = [
@@ -563,19 +571,104 @@ const PYTHON_TRIPLES: [&str; 4] = [
     "x86_64-pc-windows-msvc",
 ];
 
-/// CPython versions in python-build-standalone's current release: the
-/// release pointer names a tag, whose `SHA256SUMS` lists the distributions.
-pub async fn list_python(pointer: &str) -> Result<ToolListing> {
+/// CPython versions in python-build-standalone's releases: the release pointer
+/// names the current tag, whose `SHA256SUMS` lists the distributions. Versions
+/// only an earlier release ships come with that release.
+pub async fn list_python(pointer: &str) -> Result<(ToolListing, BTreeMap<String, Earlier>)> {
     let index: Value = serde_json::from_slice(&get(pointer, 64 << 10).await?)?;
     let tag = index["tag"]
         .as_str()
-        .filter(|t| t.len() == 8 && t.bytes().all(|b| b.is_ascii_digit()))
+        .filter(|t| python::valid_tag(t))
         .context("the python-build-standalone release pointer names no tag")?;
     let prefix = index["asset_url_prefix"]
         .as_str()
         .context("the python-build-standalone release pointer names no asset location")?;
-    let sums = get(&format!("{prefix}/SHA256SUMS"), 8 << 20).await?;
-    Ok(parse_python(tag, &String::from_utf8_lossy(&sums)))
+    let sums = get(&format!("{prefix}/SHA256SUMS"), PYTHON_SUMS_MAX).await?;
+    let mut listed = parse_python(tag, &String::from_utf8_lossy(&sums));
+    let mut earlier = BTreeMap::new();
+    for (tag, sums) in earlier_python_sums(tag).await? {
+        python::add(&tag, &sums, &mut earlier);
+    }
+    add_earlier_python(&mut listed, &mut earlier);
+    Ok((listed, earlier))
+}
+
+/// Adds the versions only an earlier release ships. They carry no publisher
+/// date, so a new one is dated when first seen: a release is named by its tag,
+/// and an old-looking tag must not let a new version skip the client's wait.
+fn add_earlier_python(listed: &mut ToolListing, earlier: &mut BTreeMap<String, Earlier>) {
+    earlier.retain(|version, _| !listed.versions.iter().any(|l| l.version == *version));
+    listed.versions.extend(earlier.keys().map(|version| Listed {
+        version: version.clone(),
+        published_at: None,
+        prerelease: false,
+    }));
+    listed
+        .versions
+        .sort_by_key(|l| std::cmp::Reverse(sort_key(&l.version)));
+}
+
+/// `SHA256SUMS` of every python-build-standalone release before `current`,
+/// newest first. A few tags have no such file. Any other failure, after three
+/// tries, fails the listing: leaving a release out could pick a worse one.
+async fn earlier_python_sums(current: &str) -> Result<Vec<(String, String)>> {
+    let output = tokio::process::Command::new("git")
+        .args([
+            "ls-remote",
+            "--tags",
+            "--refs",
+            &format!("https://github.com/{}", python::REPOSITORY),
+        ])
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .output()
+        .await?;
+    if !output.status.success() {
+        bail!("{}", String::from_utf8_lossy(&output.stderr).trim());
+    }
+    let client = reqwest::Client::builder()
+        .user_agent("oyzu-tool-index")
+        .build()?;
+    let limit = Arc::new(Semaphore::new(8));
+    let mut tasks = Vec::new();
+    for tag in python::earlier_tags(&String::from_utf8_lossy(&output.stdout), current) {
+        let (client, limit) = (client.clone(), limit.clone());
+        tasks.push(tokio::spawn(async move {
+            let _permit = limit.acquire_owned().await.expect("semaphore open");
+            let mut attempt = 1;
+            loop {
+                match earlier_sums(&client, &tag).await {
+                    Ok(sums) => return anyhow::Ok(sums.map(|s| (tag, s))),
+                    Err(e) if attempt == 3 => return Err(e),
+                    Err(_) => tokio::time::sleep(std::time::Duration::from_secs(2 * attempt)).await,
+                }
+                attempt += 1;
+            }
+        }));
+    }
+    let mut out = Vec::new();
+    for task in tasks {
+        out.extend(task.await??);
+    }
+    Ok(out)
+}
+
+/// The `SHA256SUMS` of release `tag`, or `None` when it has no such file.
+async fn earlier_sums(client: &reqwest::Client, tag: &str) -> Result<Option<String>> {
+    let url = python::checksums_url(tag);
+    let mut response = client.get(&url).send().await?;
+    if response.status() == reqwest::StatusCode::NOT_FOUND {
+        return Ok(None);
+    }
+    response.error_for_status_ref()?;
+    let mut body = Vec::new();
+    while let Some(chunk) = response.chunk().await? {
+        body.extend_from_slice(&chunk);
+        anyhow::ensure!(
+            body.len() <= PYTHON_SUMS_MAX,
+            "{url} is larger than {PYTHON_SUMS_MAX} bytes"
+        );
+    }
+    Ok(Some(String::from_utf8(body)?))
 }
 
 pub fn parse_python(tag: &str, sums: &str) -> ToolListing {
@@ -904,6 +997,18 @@ mod tests {
                 .collect::<Vec<_>>(),
             ["21.0.8", "17.0.16"]
         );
+    }
+
+    #[test]
+    fn earlier_python_versions_have_no_publisher_date() {
+        let mut listed = listing("python-build-standalone", vec![]);
+        let mut earlier = BTreeMap::new();
+        let name = "cpython-3.9.99+20240815-x86_64-unknown-linux-gnu-install_only.tar.gz";
+        let sums = format!("{}  {name}\n", "a".repeat(64));
+        python::add("20240815", &sums, &mut earlier);
+        add_earlier_python(&mut listed, &mut earlier);
+        assert_eq!(listed.versions[0].version, "3.9.99");
+        assert_eq!(listed.versions[0].published_at, None);
     }
 
     #[test]

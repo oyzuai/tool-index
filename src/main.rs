@@ -184,6 +184,7 @@ async fn main() -> Result<()> {
                 "git" => versions::list_git(&packages, 16).await?,
                 other => bail!("unknown source {other}"),
             };
+            let mut earlier_python = std::collections::BTreeMap::new();
             for provider in cfg.index.core.keys() {
                 let id = format!("core:{provider}");
                 if !only.is_empty() && !only.contains(&id) {
@@ -199,7 +200,12 @@ async fn main() -> Result<()> {
                     "dotnet" => ("builds.dotnet.microsoft.com", versions::list_dotnet().await),
                     "python" => (
                         "python-build-standalone",
-                        versions::list_python(versions::PYTHON_RELEASE).await,
+                        versions::list_python(versions::PYTHON_RELEASE).await.map(
+                            |(listing, earlier)| {
+                                earlier_python = earlier;
+                                listing
+                            },
+                        ),
                     ),
                     "zig" => (
                         "ziglang.org",
@@ -241,6 +247,7 @@ async fn main() -> Result<()> {
             let listing = versions::Listing {
                 listed_at: Timestamp::now().to_string(),
                 tools,
+                earlier_python,
             };
             let path = work.join(out);
             write_json(&path, &listing)?;

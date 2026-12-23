@@ -1138,36 +1138,6 @@
         "reason": "no record reached the verified tier"
       }
     },
-    "core:python": {
-      "3.10.22": {
-        "first_failed": "2026-10-22T14:01:51.717252603Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 4,
-        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
-        "reason": "no record reached the verified tier"
-      },
-      "3.13.16": {
-        "first_failed": "2026-10-22T14:01:51.717252603Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 4,
-        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
-        "reason": "no record reached the verified tier"
-      },
-      "3.14.8": {
-        "first_failed": "2026-10-22T14:01:51.717252603Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 4,
-        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
-        "reason": "no record reached the verified tier"
-      },
-      "3.15.0": {
-        "first_failed": "2026-10-22T14:01:51.717252603Z",
-        "last_attempt": "2026-11-25T21:02:42.932109628Z",
-        "attempts": 4,
-        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
-        "reason": "no record reached the verified tier"
-      }
-    },
     "core:tailscale": {
       "1.102.5": {
         "first_failed": "2026-10-22T14:01:51.717252603Z",

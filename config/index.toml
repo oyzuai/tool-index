@@ -118,17 +118,19 @@ oldest = "8.0"
 backfill = 120
 keep_records = 120
 
-# CPython from python-build-standalone's current release (install_only
-# builds), verified against the release's SHA256SUMS. Lines are minors (3.13).
-# The publisher's current release carries one patch per minor; earlier
-# patches keep the records they were verified with.
+# CPython from python-build-standalone (install_only builds), verified against
+# each release's SHA256SUMS. Lines are minors (3.13). A publisher release
+# carries one patch per minor, and the CLI reads only the current one, so an
+# exact older patch such as 3.12.5 installs only from a record here. Every patch
+# since 3.8 that an earlier release still offers for Linux x86-64 gets one.
 [core.python]
 names = ["python"]
-max_versions = 30
+max_versions = 40
 verified = true
 line = 2
-lines = 6
-keep_records = 3
+oldest = "3.8"
+backfill = 40
+keep_records = 40
 
 # Oyzu's other archive providers, Maven through Rust below: each record names
 # the archive the CLI installs, from the same publisher, checked against the
