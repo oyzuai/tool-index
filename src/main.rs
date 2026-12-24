@@ -325,7 +325,7 @@ async fn main() -> Result<()> {
                 bail!("the index under review carries serial or expires; only release copies are stamped");
             }
             let withdrawals = config::Withdrawals::read(&config.join("withdrawn.toml"))?;
-            let r = review::review_with(previous.as_ref(), &next, &withdrawals);
+            let r = review::review_with(previous.as_ref(), &next, &withdrawals.not_indexed(&next));
             if let Some(path) = markdown {
                 std::fs::write(path, review::markdown(&r))?;
             }

@@ -1,0 +1,117 @@
+# Sets the `index-review` status that main requires: green when a pull request
+# leaves the index alone or only adds routine versions, pending until a person
+# approves the current commit otherwise.
+#
+# It runs from main (`pull_request_target`, `workflow_run`), so the rules in
+# force are the published ones. The pull request is only read, never built, run
+# or checked out; see .github/scripts/index-review.sh.
+name: Index review
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  # A submitted or dismissed review decides again.
+  workflow_run:
+    workflows: [Approval]
+    types: [completed]
+
+permissions: {}
+
+env:
+  SHA: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+
+concurrency:
+  group: index-review-${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+  cancel-in-progress: true
+
+jobs:
+  # First, so an earlier green status never outlives a run that fails.
+  reset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # Limited to main, like `release`.
+    environment: index-review
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/heads/main
+          sparse-checkout: .github/actions
+          persist-credentials: false
+      - uses: ./.github/actions/index-review-status
+        with:
+          app-id: ${{ vars.INDEX_REVIEW_APP_ID }}
+          private-key: ${{ secrets.INDEX_REVIEW_PRIVATE_KEY }}
+          sha: ${{ env.SHA }}
+          state: pending
+          description: Deciding whether this needs a person
+
+  decide:
+    needs: reset
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      state: ${{ steps.decide.outputs.state }}
+      description: ${{ steps.decide.outputs.description }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/heads/main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Find the pull request
+        id: pull
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$NUMBER" ]; then
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" \
+              --jq ".[] | select(.head.sha == \"$SHA\") | .number" > "$RUNNER_TEMP/numbers"
+            NUMBER=$(sed -n 1p "$RUNNER_TEMP/numbers")
+          fi
+          echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
+          [ -n "$NUMBER" ] || echo "no open pull request into main has $SHA"
+      - name: Build the gate
+        if: steps.pull.outputs.number != ''
+        run: cargo build --release --locked --manifest-path gate/Cargo.toml
+      - name: Decide
+        id: decide
+        if: steps.pull.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.pull.outputs.number }}
+          HEAD_SHA: ${{ env.SHA }}
+          GATE: gate/target/release/tool-index-gate
+        run: .github/scripts/index-review.sh
+
+  status:
+    needs: decide
+    if: needs.decide.outputs.state != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # Limited to main, like `release`.
+    environment: index-review
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/heads/main
+          sparse-checkout: .github/actions
+          persist-credentials: false
+      - uses: ./.github/actions/index-review-status
+        with:
+          app-id: ${{ vars.INDEX_REVIEW_APP_ID }}
+          private-key: ${{ secrets.INDEX_REVIEW_PRIVATE_KEY }}
+          sha: ${{ env.SHA }}
+          state: ${{ needs.decide.outputs.state }}
+          description: ${{ needs.decide.outputs.description }}
