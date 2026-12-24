@@ -398,6 +398,40 @@ fn recheck(versions: &[Version], platforms: &[String]) -> Vec<String> {
         .collect()
 }
 
+/// The repair number in a Temurin record's download address: 1 for
+/// `jdk-21.0.13.1+2`, 0 for `jdk-21.0.13+9`. None for any other record.
+fn repair_of(record: &Value) -> Option<u64> {
+    let urls = record["urls"].as_array()?;
+    urls.iter().filter_map(|u| u["url"].as_str()).find_map(|u| {
+        let (_, rest) = u.split_once("-binaries/releases/download/jdk-")?;
+        let numbers = rest.split_once('/')?.0.split_once('+')?.0;
+        match numbers.split('.').nth(3) {
+            Some(n) => n.parse().ok(),
+            None => Some(0),
+        }
+    })
+}
+
+/// Whether the publisher repaired this version after a record was made, so
+/// the record names an older download.
+fn repaired_since(v: &Version, repairs: &BTreeMap<String, u64>) -> bool {
+    let Some(newest) = repairs.get(&v.version) else {
+        return false;
+    };
+    v.withdrawn.is_none()
+        && v.sets
+            .iter()
+            .filter(|r| index::record_verified(r))
+            .any(|r| repair_of(r).is_some_and(|n| n < *newest))
+}
+
+/// Whether a published verified record stays in place of a new one. Only a
+/// verified record of a later repair replaces it.
+fn keeps_published(old: &Value, new: &Value) -> bool {
+    !(index::record_verified(new)
+        && matches!((repair_of(old), repair_of(new)), (Some(o), Some(n)) if n > o))
+}
+
 pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
     let cfg = &inputs.config.index;
     let registry_bytes = std::fs::read(&inputs.registry_path)
@@ -449,6 +483,8 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
     let rank_of = |origin: &str| ranks.get(origin).copied().unwrap_or(usize::MAX);
     let mut wants: Vec<Want> = Vec::new();
     let mut sources: BTreeMap<usize, PendingSource> = BTreeMap::new();
+    // Versions whose publisher made a repair release, by tool origin.
+    let mut repairs: BTreeMap<String, BTreeMap<String, u64>> = BTreeMap::new();
 
     // Core providers first, so they own their short names (`java`).
     for (provider, core) in &cfg.core {
@@ -503,6 +539,24 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
                     });
                 }
             }
+            // Settled versions the publisher has repaired since.
+            let newest: BTreeMap<String, u64> = listed
+                .iter()
+                .filter_map(|(v, l)| Some((v.clone(), l.repair?)))
+                .collect();
+            for v in versions.iter().filter(|v| repaired_since(v, &newest)) {
+                if !chosen.contains(&v.version) {
+                    chosen.push(v.version.clone());
+                    wants.push(Want {
+                        due: due(&origin, &v.version),
+                        rank: rank_of(&origin),
+                        tool: tools.len(),
+                        tag: v.version.clone(),
+                        version: v.version.clone(),
+                    });
+                }
+            }
+            repairs.insert(origin.clone(), newest);
             sources.insert(tools.len(), PendingSource::Provider(provider.clone()));
         } else {
             for v in &mut versions {
@@ -676,12 +730,15 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
                 if let Some(mut records) = by_version.remove(&v.version) {
                     updated.insert(v.version.clone());
                     // A platform that verified before keeps its published
-                    // record; a retry only fills in the ones that did not.
+                    // record; a retry only fills in the ones that did not. A
+                    // later repair release replaces it, which review stops
+                    // for a person.
                     for r in &mut records {
                         if let Some(old) = v
                             .sets
                             .iter()
                             .find(|o| o["platform"] == r["platform"] && index::record_verified(o))
+                            .filter(|o| keeps_published(o, r))
                         {
                             *r = old.clone();
                         }
@@ -697,6 +754,17 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
                             inputs.now,
                             engine_rev,
                             "this oyzu does not install it on a rechecked platform".into(),
+                        );
+                    } else if repairs
+                        .get(&tool.origin)
+                        .is_some_and(|n| repaired_since(v, n))
+                    {
+                        attempts.failed(
+                            &tool.origin,
+                            &v.version,
+                            inputs.now,
+                            engine_rev,
+                            "a platform has no verified record of the newest repair release".into(),
                         );
                     } else if index::complete(v) {
                         attempts.clear(&tool.origin, &v.version);
@@ -759,7 +827,9 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
                 t.versions.iter().any(|v| {
                     v.version == version
                         && v.withdrawn.is_none()
-                        && (!index::complete(v) || recheckable(origin, v))
+                        && (!index::complete(v)
+                            || recheckable(origin, v)
+                            || repairs.get(origin).is_some_and(|n| repaired_since(v, n)))
                 })
             }) || inputs.only.as_ref().is_some_and(|o| !o.contains(origin))
         });
