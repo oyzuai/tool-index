@@ -11,7 +11,7 @@ use crate::index::{self, DateSource, Index, Released, ServingClass, Snapshot, To
 use crate::registry;
 use crate::resolve;
 use crate::serving::serving_for_tool;
-use crate::versions::{aqua_id, Listed, Listing};
+use crate::versions::{aqua_id, sort_key, Listed, Listing};
 use anyhow::{Context, Result};
 use jiff::Timestamp;
 use serde_json::{json, Value};
@@ -299,6 +299,7 @@ fn candidates(
     versions: &[Version],
     previous: Option<&Tool>,
     cfg: &crate::config::Verified,
+    backfill: usize,
     pins: &[String],
 ) -> Vec<String> {
     let first_run = previous.is_none_or(|p| p.versions.iter().all(|v| v.sets.is_empty()));
@@ -317,7 +318,7 @@ fn candidates(
         .filter(|(i, v)| {
             !index::complete(v)
                 && (pins.contains(&v.version)
-                    || *i < cfg.backfill
+                    || *i < backfill
                     || (!first_run && !known.contains(v.version.as_str())))
         })
         .map(|(_, v)| v.version.clone())
@@ -325,7 +326,8 @@ fn candidates(
 }
 
 /// A core provider's versions, newest first, cut to `max_versions`: overall,
-/// or per release line for the newest `lines` lines when it counts by line.
+/// or per release line for the newest `lines` lines, back to the `oldest` one,
+/// when it counts by line.
 fn keep_lines(versions: &mut Vec<Version>, core: &CoreProvider) {
     let mut lines: Vec<String> = Vec::new();
     let mut counts: BTreeMap<String, usize> = BTreeMap::new();
@@ -339,8 +341,13 @@ fn keep_lines(versions: &mut Vec<Version>, core: &CoreProvider) {
         }
         let n = counts.entry(line.clone()).or_default();
         *n += 1;
-        core.lines
-            .is_none_or(|max| lines.iter().position(|l| *l == line).unwrap_or(0) < max)
+        // Releases are digits only (`exact_release`), so lines compare as numbers.
+        core.oldest
+            .as_deref()
+            .is_none_or(|oldest| sort_key(&line).1 >= sort_key(oldest).1)
+            && core
+                .lines
+                .is_none_or(|max| lines.iter().position(|l| *l == line).unwrap_or(0) < max)
             && *n <= core.max_versions
     });
 }
@@ -354,8 +361,9 @@ fn core_candidates(
     core: &CoreProvider,
     cfg: &crate::config::Verified,
 ) -> Vec<String> {
+    let backfill = core.backfill.unwrap_or(cfg.backfill);
     if core.line.is_none() {
-        return candidates(versions, previous, cfg, &core.pin);
+        return candidates(versions, previous, cfg, backfill, &core.pin);
     }
     let mut lines: Vec<(&str, Vec<Version>)> = Vec::new();
     for v in versions {
@@ -377,7 +385,7 @@ fn core_candidates(
                     .collect(),
                 ..p.clone()
             });
-            candidates(group, previous.as_ref(), cfg, &core.pin)
+            candidates(group, previous.as_ref(), cfg, backfill, &core.pin)
         })
         .collect();
     let longest = per_line.iter().map(Vec::len).max().unwrap_or(0);
@@ -623,7 +631,7 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
         } else {
             // Verify versions with no verified records yet: on a tool's first
             // run only the newest few, afterwards every new version.
-            for v in candidates(&versions, prev, &cfg.verified, &[]) {
+            for v in candidates(&versions, prev, &cfg.verified, cfg.verified.backfill, &[]) {
                 if let Some(tag) = tag_of.get(&v) {
                     wants.push(Want {
                         due: due(&origin, &v),
@@ -911,6 +919,8 @@ mod tests {
             line: Some(1),
             lines,
             keep_records: Some(2),
+            oldest: None,
+            backfill: None,
             pin: Vec::new(),
         }
     }
@@ -933,6 +943,14 @@ mod tests {
         let mut versions: Vec<Version> = listed.iter().map(|v| version(v, false)).collect();
         keep_lines(&mut versions, &node(Some(2)));
         assert_eq!(names(&versions), ["24.9.0", "24.8.0", "22.20.0", "22.19.0"]);
+
+        // `oldest` keeps every line back to that one, compared as numbers.
+        let listed = ["24.9.0", "22.20.0", "20.19.5", "9.11.2"];
+        let mut versions: Vec<Version> = listed.iter().map(|v| version(v, false)).collect();
+        let mut since = node(None);
+        since.oldest = Some("20".into());
+        keep_lines(&mut versions, &since);
+        assert_eq!(names(&versions), ["24.9.0", "22.20.0", "20.19.5"]);
 
         // Line 24 has records; line 22 was listed before but never got any.
         // By line, 22 gets its backfill while 24 verifies only its new release.
@@ -957,6 +975,15 @@ mod tests {
             core_candidates(&versions, Some(&previous), &node(None), &VERIFIED),
             ["24.9.0", "22.20.0"]
         );
+        // A provider's own backfill reaches older releases, also in a line
+        // that already has records.
+        let mut deep = node(None);
+        deep.backfill = Some(2);
+        assert_eq!(
+            core_candidates(&versions, Some(&previous), &deep, &VERIFIED),
+            // The helper's records for 24.8.0 aren't settled, so it is retried.
+            ["24.9.0", "22.20.0", "24.8.0", "22.19.0"]
+        );
         // Counted overall, the newer line's records leave 22 without any.
         let mut flat = node(None);
         flat.line = None;
@@ -977,6 +1004,8 @@ mod tests {
                 line,
                 lines: line.map(|_| 3),
                 keep_records: None,
+                oldest: None,
+                backfill: None,
                 pin: vec!["10.0.400".into(), "10.0.401".into()],
             };
             let mut versions: Vec<_> = [
