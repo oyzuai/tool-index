@@ -194,23 +194,29 @@ the exact revision, bounded retention and remaining qualification gates.
 ### Review rules
 
 Routine pull requests merge automatically: new versions of indexed tools from
-hosts already in the index. Everything else waits for a person: a new tool (a
-renamed id counts as a removed and a new tool), a new download host, a new
-registry snapshot or resolve engine, a changed origin or serving class, a
-removed tool or verified version, a changed release date, a version withdrawn,
+places already in the index. A place is a download host. On hosts that many
+publishers share it is a repository's GitHub releases or an npm package; any
+other download from such a host waits. Everything else waits for a person: a new tool (a
+renamed id counts as a removed and a new tool), a new download place, a new
+registry snapshot or resolve engine, a changed origin or serving class,
+another `NOTICE`, versions in another order, records gone from the newest version, a removed
+tool or verified version, a changed release date, a version withdrawn,
 no longer withdrawn or with a changed withdrawal reason (each listed in the
 pull request body), a withdrawn version leaving the index, and any change to a
 published verified record. A retry keeps a platform's verified record as it
 was and replaces only the others, whose new records count as added records, so
-a retry that succeeds merges as routine unless it brings a new host. `serial` and `expires` are ignored, so a re-stamp
+a retry that succeeds merges as routine unless it brings a new place. `serial` and `expires` are ignored, so a re-stamp
 never needs review.
 
-The `verify` workflow recomputes the decision on every pull request and every
-review. Its `verify` check fails only on a real problem: a broken build or
-test, or a pull request labeled `routine` that is not routine. The needs-review
-gate, which rulesets cannot express, is the separate `index-review` commit
-status: success when the decision needs no review or someone with write access
-has approved the current head commit, pending ("Needs review") otherwise. A
+The `verify` check fails only on a real problem: a broken build or test, or a
+pull request labeled `routine` that is not routine. The needs-review gate, which
+rulesets cannot express, is the separate `index-review` commit status, set by
+the `Index review` workflow for every pull request and every review: success
+when nothing needs a person or someone with write access has approved the
+current head commit, pending ("Needs review") otherwise. It judges what main
+would hold after the merge, by main's rules (`gate/`, which shares
+`src/review.rs` and `src/index.rs`), and only reads the pull request. A pull
+request that changes the index together with any other file always waits. A
 valid `needs-review` update therefore shows `verify` green and `index-review`
 pending until it is approved, and the approval's run turns the status green.
 The build workflow opens and auto-merges pull requests as the
@@ -467,13 +473,21 @@ repository.
   after, so no step that runs `oyzu` sees it. Fork pull requests get no
   secrets and cannot build. `release.yml` does not use it. Drop all of this
   once oyzu is public.
-- The `release` environment is limited to `main`.
+- The `release`, `index-bot` and `index-review` environments are limited to
+  `main`. `index-bot` holds the bot's secrets above. `index-review` holds the
+  variable `INDEX_REVIEW_APP_ID` and the secret `INDEX_REVIEW_PRIVATE_KEY` of
+  the GitHub App that sets the `index-review` status, installed on this
+  repository only (commit statuses read and write). Without the variable the
+  workflow's own token sets it.
 - A ruleset on `main` requires pull requests (no required approvals; the
   `index-review` status gates index changes), the `verify` check, the
-  `index-review` status (source: GitHub Actions) and code-owner review, blocks
+  `index-review` status (source: the review App) and code-owner review, blocks
   force-push and deletion, and gives the bot no bypass.
-  `CODEOWNERS` covers `.github/`, so the signing workflow cannot change
-  without a maintainer.
+  `CODEOWNERS` covers `.github/`, the review rules and everything built for the
+  release, so neither what gets signed nor what counts as routine can change
+  without a maintainer. `release-tool/` updates don't merge by themselves.
+  Pull requests must be up to date with `main`, so what was reviewed is what
+  merges, and `verify` counts only from GitHub Actions.
 - Auto-merge is allowed. Runners are GitHub-hosted only.
 
 Later: serve the same release files from `index.oyzu.dev`.

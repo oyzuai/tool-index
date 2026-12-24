@@ -5,6 +5,19 @@
 /config/plugins.toml @micahlmartin
 # Separate local Preview authority and its finite publisher helper/port.
 /config/plugins-preview.toml @micahlmartin
-/release-tool/src/preview*.rs @micahlmartin
-/release-tool/src/main.rs @micahlmartin
 /src/plugins.rs @micahlmartin
+# Decides which index updates need a person.
+/gate/ @micahlmartin
+/src/index.rs @micahlmartin
+/src/review.rs @micahlmartin
+# Runs where the index is signed, with the modules it shares.
+/release-tool/ @micahlmartin
+/src/config.rs @micahlmartin
+/src/release.rs @micahlmartin
+/src/serial.rs @micahlmartin
+/src/stamp.rs @micahlmartin
+# Changes how all of the above are built or merged.
+/.cargo/ @micahlmartin
+/rust-toolchain @micahlmartin
+/rust-toolchain.toml @micahlmartin
+.gitattributes @micahlmartin

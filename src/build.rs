@@ -428,6 +428,25 @@ fn keeps_published(old: &Value, new: &Value) -> bool {
         && matches!((repair_of(old), repair_of(new)), (Some(o), Some(n)) if n > o))
 }
 
+/// Keep the newest records overall or per release line. Withdrawals and pins
+/// retain their records without counting toward the limit.
+fn keep_records(tool: &mut Tool, keep: usize, core: Option<&crate::config::CoreProvider>) {
+    let mut kept = BTreeMap::new();
+    for v in tool.versions.iter_mut().filter(|v| {
+        !v.sets.is_empty()
+            && v.withdrawn.is_none()
+            && core.is_none_or(|c| !c.pin.contains(&v.version))
+    }) {
+        let line = core.and_then(|c| c.line_of(&v.version)).unwrap_or("");
+        let n = kept.entry(line.to_owned()).or_insert(0);
+        if *n < keep {
+            *n += 1;
+        } else {
+            v.sets.clear();
+        }
+    }
+}
+
 pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
     let cfg = &inputs.config.index;
     let registry_bytes = std::fs::read(&inputs.registry_path)
@@ -804,7 +823,7 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
         let keep = core
             .and_then(|c| c.keep_records)
             .unwrap_or(cfg.verified.keep_records);
-        tool.keep_records(keep, core);
+        keep_records(tool, keep, core);
         // A source archive goes with the records it backs, and only for a
         // tool that still needs one.
         for v in &mut tool.versions {
@@ -880,7 +899,8 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
 #[cfg(test)]
 mod tests {
     use super::{
-        canonical_id, core_candidates, failure_reason, keep_lines, keep_newest, looks_like_version,
+        canonical_id, core_candidates, failure_reason, keep_lines, keep_newest, keep_records,
+        looks_like_version,
     };
     use crate::config::{CoreProvider, Verified};
     use crate::index::{DateSource, Released, ServingClass, Tool, Version};
@@ -1074,5 +1094,35 @@ mod tests {
             canonical_id("BurntSushi/ripgrep", None),
             "oyzu:burntsushi/ripgrep"
         );
+    }
+
+    #[test]
+    fn pins_keep_records_without_using_the_retention_budget() {
+        for line in [None, Some(2)] {
+            let core: crate::config::CoreProvider = toml::from_str(
+                "names = ['dotnet']\nmax_versions = 1\nverified = true\npin = ['10.0.403', '10.0.400']"
+            ).unwrap();
+            let core = crate::config::CoreProvider { line, ..core };
+            let versions = ["10.0.403", "10.0.402", "10.0.401", "10.0.400"].map(|version| {
+                serde_json::json!({
+                    "version": version,
+                    "released": {"time": "2026-11-01T00:00:00Z", "source": "publisher"},
+                    "sets": [{"tier": "verified", "verified": {"status": "ok"}}]
+                })
+            });
+            let mut tool: Tool = serde_json::from_value(serde_json::json!({
+                "id": "oyzu:dotnet", "origin": "core:dotnet", "serving_class": "direct",
+                "versions": versions
+            }))
+            .unwrap();
+            keep_records(&mut tool, 1, Some(&core));
+            let retained: Vec<_> = tool
+                .versions
+                .iter()
+                .filter(|v| !v.sets.is_empty())
+                .map(|v| v.version.as_str())
+                .collect();
+            assert_eq!(retained, ["10.0.403", "10.0.402", "10.0.400"]);
+        }
     }
 }

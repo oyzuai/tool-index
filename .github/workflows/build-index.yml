@@ -27,13 +27,15 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    outputs:
+      decision: ${{ steps.review.outputs.decision }}
     timeout-minutes: 180
     steps:
       # v4.4.0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          # The bot token is minted only for the last step; the build and the
-          # oyzu runs before it never see it.
+          # The bot token is minted in the `propose` job; the build and the
+          # oyzu runs here never see it.
           persist-credentials: false
 
       - uses: ./.github/actions/oyzu-read
@@ -88,9 +90,46 @@ jobs:
             --next index/index.json --markdown work/pr-body.md > work/review.json
           echo "decision=$(jq -r .decision work/review.json)" >> "$GITHUB_OUTPUT"
 
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.review.outputs.decision != 'no-change'
+        with:
+          name: index-update
+          path: |
+            index/index.json
+            index/NOTICE
+            index/attempts.json
+            work/pr-body.md
+          if-no-files-found: error
+          retention-days: 3
+
+  # Apart from the build, so nothing the build runs can reach the bot's key.
+  propose:
+    needs: build
+    if: needs.build.outputs.decision != 'no-change'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Holds the bot's key; limited to main, like `release`.
+    environment: index-bot
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: index-update
+          path: ${{ runner.temp }}/update
+
+      - name: Take the index files
+        run: |
+          for file in index.json NOTICE attempts.json; do
+            cp --no-dereference "$RUNNER_TEMP/update/index/$file" "index/$file"
+          done
+          mkdir -p work && cp "$RUNNER_TEMP/update/work/pr-body.md" work/pr-body.md
+
       - name: Mint the index bot token
         id: bot
-        if: steps.review.outputs.decision != 'no-change'
         # v3.2.0
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510
         with:
@@ -99,10 +138,9 @@ jobs:
           repositories: tool-index
 
       - name: Open the pull request
-        if: steps.review.outputs.decision != 'no-change'
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
-          DECISION: ${{ steps.review.outputs.decision }}
+          DECISION: ${{ needs.build.outputs.decision }}
         run: |
           branch="index/$(date -u +%Y-%m-%d)"
           git config user.name "${{ steps.bot.outputs.app-slug }}[bot]"
@@ -125,7 +163,6 @@ jobs:
           fi
 
       - name: Close superseded index pull requests
-        if: steps.review.outputs.decision != 'no-change'
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
         run: |

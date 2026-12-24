@@ -39,6 +39,8 @@ jobs:
     steps:
       # v4.4.0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
       # release-tool/ builds from crates.io only. It needs nothing from
       # private oyzuai/oyzu, so a broken oyzu read App cannot stop the daily
@@ -70,7 +72,14 @@ jobs:
           published=$([ -f published/index.json ] && echo "--published published/index.json" || true)
           ./release-tool/target/release/tool-index-release stamp $published --tags tags.txt \
             --index index/index.json --out release/index.json
-          cp index/NOTICE release/NOTICE
+          # A plain file only: what is copied here is published.
+          [ -f index/NOTICE ] && [ ! -L index/NOTICE ] && [ ! -L index ]
+          cp --no-dereference index/NOTICE release/NOTICE
+
+      - name: Compare the stamped index with the committed one
+        run: |
+          latest=$(sed -n 's#^index-v\([0-9][0-9]*\)$#\1#p' tags.txt | sort -n | tail -n 1)
+          .github/scripts/stamped-index.sh index/index.json release/index.json "$(( ${latest:-0} + 1 ))"
 
       - name: Install cosign
         # v4.1.2

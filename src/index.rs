@@ -61,27 +61,6 @@ pub struct Tool {
     pub versions: Vec<Version>,
 }
 
-impl Tool {
-    /// Keep the newest records overall or per release line. Withdrawals and
-    /// pins retain their records without counting toward the limit.
-    pub fn keep_records(&mut self, keep: usize, core: Option<&crate::config::CoreProvider>) {
-        let mut kept = std::collections::BTreeMap::new();
-        for v in self.versions.iter_mut().filter(|v| {
-            !v.sets.is_empty()
-                && v.withdrawn.is_none()
-                && core.is_none_or(|c| !c.pin.contains(&v.version))
-        }) {
-            let line = core.and_then(|c| c.line_of(&v.version)).unwrap_or("");
-            let n = kept.entry(line.to_owned()).or_insert(0);
-            if *n < keep {
-                *n += 1;
-            } else {
-                v.sets.clear();
-            }
-        }
-    }
-}
-
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
 #[serde(rename_all = "kebab-case")]
 pub enum ServingClass {
@@ -363,15 +342,77 @@ pub fn engine_unsupported(v: &Version, platforms: &[String]) -> bool {
     })
 }
 
-/// Every https host a record names, for the review rule on new download hosts.
-pub fn record_hosts(record: &Value) -> BTreeSet<String> {
+/// Hosts that many publishers share and that no rule below reads. A download
+/// from one of them never counts as a known place.
+const UNREAD_HOSTS: [&str; 8] = [
+    "bitbucket.org",
+    "codeberg.org",
+    "codeload.github.com",
+    "ghcr.io",
+    "gitlab.com",
+    "raw.githubusercontent.com",
+    "s3.amazonaws.com",
+    "storage.googleapis.com",
+];
+
+/// Where a download comes from: its host, or the publisher's own part of a
+/// host that many share. On github.com that is a repository's release files,
+/// or its tagged source, never a commit or an attachment: anyone can put those
+/// under another's repository. An address no rule reads is its own place, so
+/// it never matches a known one.
+pub fn place(address: &str) -> String {
+    let odd = || format!("{address:?}");
+    let Ok(url) = url::Url::parse(address) else {
+        return odd();
+    };
+    let plain = url.scheme() == "https"
+        && url.port().is_none()
+        && url.username().is_empty()
+        && url.password().is_none();
+    let Some(host) = url.host_str().filter(|_| plain) else {
+        return odd();
+    };
+    let path: Vec<&str> = url.path().split('/').skip(1).collect();
+    match (host, path.as_slice()) {
+        // A tag may hold slashes: `@biomejs/biome@2.6.10`.
+        ("github.com", [owner, repo, "releases", "download", rest @ ..])
+            if rest.len() >= 2 && ![owner, repo].iter().any(|s| s.is_empty()) =>
+        {
+            format!("github.com/{owner}/{repo}").to_ascii_lowercase()
+        }
+        ("github.com", [owner, repo, "archive", "refs", "tags", tag, ..])
+            if ![owner, repo, tag].iter().any(|s| s.is_empty()) =>
+        {
+            format!("github.com/{owner}/{repo}{TAGGED_SOURCE}").to_ascii_lowercase()
+        }
+        ("api.github.com", ["repos", owner, repo, "releases", ..])
+            if ![owner, repo].iter().any(|s| s.is_empty()) =>
+        {
+            format!("api.github.com/repos/{owner}/{repo}").to_ascii_lowercase()
+        }
+        // npm tells names apart by case.
+        ("registry.npmjs.org", [scope, name, "-", _]) if scope.starts_with('@') => {
+            format!("registry.npmjs.org/{scope}/{name}")
+        }
+        ("registry.npmjs.org", [name, "-", _]) if !name.is_empty() => {
+            format!("registry.npmjs.org/{name}")
+        }
+        ("github.com" | "api.github.com" | "registry.npmjs.org", _) => odd(),
+        _ if UNREAD_HOSTS.contains(&host) => odd(),
+        _ => host.to_owned(),
+    }
+}
+
+/// Ends the [`place`] of a repository's tagged source archives.
+pub const TAGGED_SOURCE: &str = "/archive/refs/tags";
+
+/// Every place a record downloads from, for the review rule on new ones.
+pub fn record_places(record: &Value) -> BTreeSet<String> {
     record["urls"]
         .as_array()
         .into_iter()
         .flatten()
-        .filter_map(|u| u["url"].as_str())
-        .filter_map(|u| url::Url::parse(u).ok())
-        .filter_map(|u| u.host_str().map(str::to_owned))
+        .map(|u| place(u["url"].as_str().unwrap_or_default()))
         .collect()
 }
 
@@ -392,33 +433,63 @@ mod tests {
     use super::*;
 
     #[test]
-    fn pins_keep_records_without_using_the_retention_budget() {
-        for line in [None, Some(2)] {
-            let core: crate::config::CoreProvider = toml::from_str(
-                "names = ['dotnet']\nmax_versions = 1\nverified = true\npin = ['10.0.403', '10.0.400']"
-            ).unwrap();
-            let core = crate::config::CoreProvider { line, ..core };
-            let versions = ["10.0.403", "10.0.402", "10.0.401", "10.0.400"].map(|version| {
-                serde_json::json!({
-                    "version": version,
-                    "released": {"time": "2026-11-01T00:00:00Z", "source": "publisher"},
-                    "sets": [{"tier": "verified", "verified": {"status": "ok"}}]
-                })
-            });
-            let mut tool: Tool = serde_json::from_value(serde_json::json!({
-                "id": "oyzu:dotnet", "origin": "core:dotnet", "serving_class": "direct",
-                "versions": versions
-            }))
-            .unwrap();
-            tool.keep_records(1, Some(&core));
-            let retained: Vec<_> = tool
-                .versions
-                .iter()
-                .filter(|v| !v.sets.is_empty())
-                .map(|v| v.version.as_str())
-                .collect();
-            assert_eq!(retained, ["10.0.403", "10.0.402", "10.0.400"]);
+    fn places() {
+        let known = place("https://github.com/acme/tool/releases/download/v1/t.tar.gz");
+        assert_eq!(known, "github.com/acme/tool");
+        for (address, expected) in [
+            (
+                "https://GitHub.com/Acme/Tool/releases/download/v2/x",
+                "github.com/acme/tool",
+            ),
+            (
+                "https://github.com/acme/tool/releases/download/@acme/tool@1/x",
+                "github.com/acme/tool",
+            ),
+            (
+                "https://github.com/acme/tool/archive/refs/tags/v1.tar.gz",
+                "github.com/acme/tool/archive/refs/tags",
+            ),
+            (
+                "https://api.github.com/repos/acme/tool/releases/tags/v1",
+                "api.github.com/repos/acme/tool",
+            ),
+            ("https://nodejs.org/dist/v1/n.zip", "nodejs.org"),
+            (
+                "https://registry.npmjs.org/npm/-/npm-11.21.1.tgz",
+                "registry.npmjs.org/npm",
+            ),
+            (
+                "https://registry.npmjs.org/@acme/tool/-/tool-1.tgz",
+                "registry.npmjs.org/@acme/tool",
+            ),
+        ] {
+            assert_eq!(place(address), expected);
         }
+        for other in [
+            "https://github.com/evil/tool/releases/download/v1/t.tar.gz",
+            "https://github.com/acme/tool/releases/download/../../../../evil/tool/releases/download/v1/x",
+            "https://github.com/acme/tool/archive/0123456789abcdef0123456789abcdef01234567.tar.gz",
+            "https://github.com/acme/tool/files/1/x.zip",
+            "https://github.com//acme/tool/releases/download/v1/x",
+            "https://github.com/acme/tool%2fx/releases/download/v1/x",
+            "https://github.com:444/acme/tool/releases/download/v1/x",
+            "https://github.com@evil.example/acme/tool/releases/download/v1/x",
+            "https://acme@github.com/acme/tool/releases/download/v1/x",
+            "http://github.com/acme/tool/releases/download/v1/x",
+            "github.com/acme/tool",
+            "",
+        ] {
+            assert_ne!(place(other), known, "{other}");
+        }
+        // Never the same place twice.
+        for host in ["raw.githubusercontent.com", "gitlab.com", "ghcr.io"] {
+            let at = |file: &str| place(&format!("https://{host}/acme/tool/{file}"));
+            assert_ne!(at("a"), at("b"));
+        }
+        assert_ne!(
+            place("https://registry.npmjs.org/Tool/-/t-1.tgz"),
+            place("https://registry.npmjs.org/tool/-/t-1.tgz")
+        );
     }
 
     #[test]
