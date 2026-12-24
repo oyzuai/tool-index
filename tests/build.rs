@@ -208,7 +208,7 @@ fn listed(v: &str, date: Option<&str>) -> Listed {
         version: v.into(),
         published_at: date.map(str::to_owned),
         prerelease: v.contains("-rc"),
-        repair: None,
+        repair: Vec::new(),
     }
 }
 
@@ -1311,9 +1311,9 @@ fn a_repair_release_replaces_the_records_it_repairs() {
     let offers = |arch: &str, release: &str| {
         std::fs::write(f.root.join(format!("temurin-{arch}")), release).unwrap()
     };
-    let java = |repair: Option<u64>| {
+    let java = |repair: &[u64]| {
         let mut l = with_java(listing(&[], &[]), &["21.0.13"]);
-        l.tools.get_mut("core:java").unwrap().versions[0].repair = repair;
+        l.tools.get_mut("core:java").unwrap().versions[0].repair = repair.to_vec();
         l
     };
     let urls = |i: &Index| -> Vec<String> {
@@ -1330,18 +1330,13 @@ fn a_repair_release_replaces_the_records_it_repairs() {
 
     offers("amd64", "jdk-21.0.13+9");
     offers("arm64", "jdk-21.0.13+9");
-    let (first, _, attempts) = step(
-        java(None),
-        None,
-        "2026-10-22T00:00:00Z",
-        Attempts::default(),
-    );
+    let (first, _, attempts) = step(java(&[]), None, "2026-10-22T00:00:00Z", Attempts::default());
     assert_eq!(urls(&first), ["jdk-21.0.13+9", "jdk-21.0.13+9"]);
 
     // Another build without a repair number changes nothing.
     offers("amd64", "jdk-21.0.13+10");
     let (same, report, attempts) = step(
-        java(None),
+        java(&[]),
         Some(first.clone()),
         "2026-10-23T00:00:00Z",
         attempts,
@@ -1352,7 +1347,7 @@ fn a_repair_release_replaces_the_records_it_repairs() {
     // The repair is out for one platform only.
     offers("amd64", "jdk-21.0.13.1+2");
     let (half, report, attempts) = step(
-        java(Some(1)),
+        java(&[1]),
         Some(first.clone()),
         "2026-11-18T00:00:00Z",
         attempts,
@@ -1364,16 +1359,15 @@ fn a_repair_release_replaces_the_records_it_repairs() {
 
     // The other platform is tried again after the retry days, not daily.
     offers("arm64", "jdk-21.0.13.1+2");
-    let (wait, report, attempts) =
-        step(java(Some(1)), Some(half), "2026-11-19T00:00:00Z", attempts);
+    let (wait, report, attempts) = step(java(&[1]), Some(half), "2026-11-19T00:00:00Z", attempts);
     assert_eq!(report.verified_this_run, 0);
-    let (done, _, attempts) = step(java(Some(1)), Some(wait), "2026-11-26T00:00:00Z", attempts);
+    let (done, _, attempts) = step(java(&[1]), Some(wait), "2026-11-26T00:00:00Z", attempts);
     assert_eq!(urls(&done), ["jdk-21.0.13.1+2", "jdk-21.0.13.1+2"]);
     assert!(attempts.get("core:java", "21.0.13").is_none());
 
     // Settled: nothing more to check, and an older build never comes back.
     offers("amd64", "jdk-21.0.13+9");
-    let (last, report, _) = step(java(Some(1)), Some(done), "2026-12-24T00:00:00Z", attempts);
+    let (last, report, _) = step(java(&[1]), Some(done), "2026-12-24T00:00:00Z", attempts);
     assert_eq!(report.verified_this_run, 0);
     assert_eq!(urls(&last), ["jdk-21.0.13.1+2", "jdk-21.0.13.1+2"]);
 }

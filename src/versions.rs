@@ -47,10 +47,11 @@ pub struct Listed {
     pub version: String,
     pub published_at: Option<String>,
     pub prerelease: bool,
-    /// The number of the publisher's newest repair release of this version:
-    /// 1 for Java 21.0.13.1, which oyzu names 21.0.13.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub repair: Option<u64>,
+    /// What follows the first three numbers in the publisher's newest repair
+    /// release of this version: `[1]` for Java 21.0.13.1, which oyzu names
+    /// 21.0.13, and `[0, 2]` for 27.0.1.0.2.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub repair: Vec<u64>,
 }
 
 pub fn aqua_id(package: &str) -> String {
@@ -132,7 +133,7 @@ fn parse_batch_node(node: &Value, mode: Mode) -> Vec<Listed> {
                     version: r["tagName"].as_str()?.to_owned(),
                     published_at: r["publishedAt"].as_str().map(str::to_owned),
                     prerelease: r["isPrerelease"].as_bool().unwrap_or(false),
-                    repair: None,
+                    repair: Vec::new(),
                 })
             })
             .collect(),
@@ -145,7 +146,7 @@ fn parse_batch_node(node: &Value, mode: Mode) -> Vec<Listed> {
                 version: t.to_owned(),
                 published_at: None,
                 prerelease: looks_prerelease(t),
-                repair: None,
+                repair: Vec::new(),
             })
             .collect(),
     }
@@ -241,7 +242,7 @@ pub fn parse_ls_remote(output: &str) -> Vec<Listed> {
             version: t.to_owned(),
             published_at: None,
             prerelease: looks_prerelease(t),
-            repair: None,
+            repair: Vec::new(),
         })
         .collect();
     // No dates: order by version, newest first, so `max_versions` keeps the
@@ -341,6 +342,25 @@ pub async fn list_adoptium(base: &str, max: usize) -> Result<ToolListing> {
     Ok(parse_adoptium(&body))
 }
 
+/// The numbers after the first three in a Java version such as
+/// `21.0.13.1+2-LTS`. None when it is not a version.
+pub fn java_repair(version: &str) -> Option<Vec<u64>> {
+    let numbers = version.split(['+', '-']).next()?;
+    let numbers: Vec<u64> = numbers
+        .split('.')
+        .map(|n| n.parse().ok())
+        .collect::<Option<_>>()?;
+    Some(numbers.get(3..).unwrap_or_default().to_vec())
+}
+
+/// The repair numbers of one release in Adoptium's list. `patch` holds only
+/// the fourth number; the version text also has a fifth.
+fn adoptium_repair(release: &Value) -> Vec<u64> {
+    let patch = release["patch"].as_u64().filter(|n| *n > 0);
+    let text = release["openjdk_version"].as_str().and_then(java_repair);
+    text.unwrap_or_default().max(patch.into_iter().collect())
+}
+
 pub fn parse_adoptium(body: &Value) -> ToolListing {
     let mut versions: Vec<Listed> = Vec::new();
     for v in body["versions"].as_array().into_iter().flatten() {
@@ -354,9 +374,9 @@ pub fn parse_adoptium(body: &Value) -> ToolListing {
         let version = format!("{major}.{minor}.{security}");
         // Oyzu names a release by its first three numbers, so 21.0.13 and its
         // repair 21.0.13.1 are one version here: keep the highest repair.
-        let repair = v["patch"].as_u64().filter(|n| *n > 0);
+        let repair = adoptium_repair(v);
         match versions.iter_mut().find(|l| l.version == version) {
-            Some(l) => l.repair = l.repair.max(repair),
+            Some(l) => l.repair = std::mem::take(&mut l.repair).max(repair),
             None => versions.push(Listed {
                 version,
                 published_at: None,
@@ -460,7 +480,7 @@ pub fn parse_dotnet(feed: &Value) -> Result<ToolListing> {
                     version: version.into(),
                     published_at: date.clone(),
                     prerelease: false,
-                    repair: None,
+                    repair: Vec::new(),
                 });
             }
         }
@@ -497,7 +517,7 @@ pub fn parse_zig(body: &Value) -> ToolListing {
                 .filter(|d| d.parse::<jiff::civil::Date>().is_ok())
                 .map(|d| format!("{d}T00:00:00Z")),
             prerelease: false,
-            repair: None,
+            repair: Vec::new(),
         })
         .collect();
     versions.sort_by_key(|l| std::cmp::Reverse(sort_key(&l.version)));
@@ -524,7 +544,7 @@ pub fn parse_node(body: &Value) -> ToolListing {
                     .filter(|d| d.parse::<jiff::civil::Date>().is_ok())
                     .map(|d| format!("{d}T00:00:00Z")),
                 prerelease: false,
-                repair: None,
+                repair: Vec::new(),
             })
         })
         .collect();
@@ -550,7 +570,7 @@ pub fn parse_go(body: &Value) -> ToolListing {
                 version: version.to_owned(),
                 published_at: None,
                 prerelease: false,
-                repair: None,
+                repair: Vec::new(),
             })
         })
         .collect();
@@ -608,7 +628,7 @@ pub fn parse_python(tag: &str, sums: &str) -> ToolListing {
             version,
             published_at: None,
             prerelease: false,
-            repair: None,
+            repair: Vec::new(),
         })
         .collect();
     versions.sort_by_key(|l| std::cmp::Reverse(sort_key(&l.version)));
@@ -644,7 +664,7 @@ pub fn parse_maven(pages: &[String]) -> ToolListing {
                     version: version.to_owned(),
                     published_at: None,
                     prerelease: false,
-                    repair: None,
+                    repair: Vec::new(),
                 });
             }
         }
@@ -677,7 +697,7 @@ pub fn parse_ant(page: &str) -> ToolListing {
                 version: version.to_owned(),
                 published_at: None,
                 prerelease: false,
-                repair: None,
+                repair: Vec::new(),
             });
         }
     }
@@ -726,7 +746,7 @@ pub fn parse_gradle(body: &Value) -> ToolListing {
                     })
                     .map(|d| format!("{d}T00:00:00Z")),
                 prerelease: false,
-                repair: None,
+                repair: Vec::new(),
             })
         })
         .collect();
@@ -774,7 +794,7 @@ pub fn parse_npm(body: &Value) -> ToolListing {
             version: version.to_owned(),
             published_at: None,
             prerelease: false,
-            repair: None,
+            repair: Vec::new(),
         })
         .collect();
     versions.sort_by_key(|l| std::cmp::Reverse(sort_key(&l.version)));
@@ -833,7 +853,7 @@ pub fn parse_tags(provider: &str, output: &str) -> ToolListing {
                 version: version.to_owned(),
                 published_at: None,
                 prerelease: false,
-                repair: None,
+                repair: Vec::new(),
             })
         })
         .collect();
@@ -920,7 +940,10 @@ mod tests {
         let body = json!({"versions": [
             {"major": 21, "minor": 0, "security": 13, "patch": 1, "build": 2},
             {"major": 21, "minor": 0, "security": 13, "build": 9},
-            {"major": 21, "minor": 0, "security": 12, "patch": null, "build": 8}
+            {"major": 21, "minor": 0, "security": 12, "patch": null, "build": 8},
+            {"major": 27, "minor": 0, "security": 1, "openjdk_version": "27.0.1+9"},
+            {"major": 27, "minor": 0, "security": 1, "patch": 0,
+             "openjdk_version": "27.0.1.0.2+1-LTS"}
         ]});
         let listed: Vec<_> = parse_adoptium(&body)
             .versions
@@ -929,7 +952,11 @@ mod tests {
             .collect();
         assert_eq!(
             listed,
-            [("21.0.13".into(), Some(1)), ("21.0.12".into(), None)]
+            [
+                ("21.0.13".into(), vec![1]),
+                ("21.0.12".into(), vec![]),
+                ("27.0.1".into(), vec![0, 2])
+            ]
         );
     }
 
