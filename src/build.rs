@@ -398,23 +398,19 @@ fn recheck(versions: &[Version], platforms: &[String]) -> Vec<String> {
         .collect()
 }
 
-/// The repair number in a Temurin record's download address: 1 for
-/// `jdk-21.0.13.1+2`, 0 for `jdk-21.0.13+9`. None for any other record.
-fn repair_of(record: &Value) -> Option<u64> {
+/// The repair numbers in a Temurin record's download address: `[1]` for
+/// `jdk-21.0.13.1+2`, none for `jdk-21.0.13+9`. None for any other record.
+fn repair_of(record: &Value) -> Option<Vec<u64>> {
     let urls = record["urls"].as_array()?;
     urls.iter().filter_map(|u| u["url"].as_str()).find_map(|u| {
         let (_, rest) = u.split_once("-binaries/releases/download/jdk-")?;
-        let numbers = rest.split_once('/')?.0.split_once('+')?.0;
-        match numbers.split('.').nth(3) {
-            Some(n) => n.parse().ok(),
-            None => Some(0),
-        }
+        crate::versions::java_repair(rest.split_once('/')?.0)
     })
 }
 
 /// Whether the publisher repaired this version after a record was made, so
 /// the record names an older download.
-fn repaired_since(v: &Version, repairs: &BTreeMap<String, u64>) -> bool {
+fn repaired_since(v: &Version, repairs: &BTreeMap<String, Vec<u64>>) -> bool {
     let Some(newest) = repairs.get(&v.version) else {
         return false;
     };
@@ -484,7 +480,7 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
     let mut wants: Vec<Want> = Vec::new();
     let mut sources: BTreeMap<usize, PendingSource> = BTreeMap::new();
     // Versions whose publisher made a repair release, by tool origin.
-    let mut repairs: BTreeMap<String, BTreeMap<String, u64>> = BTreeMap::new();
+    let mut repairs: BTreeMap<String, BTreeMap<String, Vec<u64>>> = BTreeMap::new();
 
     // Core providers first, so they own their short names (`java`).
     for (provider, core) in &cfg.core {
@@ -540,9 +536,10 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
                 }
             }
             // Settled versions the publisher has repaired since.
-            let newest: BTreeMap<String, u64> = listed
+            let newest: BTreeMap<String, Vec<u64>> = listed
                 .iter()
-                .filter_map(|(v, l)| Some((v.clone(), l.repair?)))
+                .filter(|(_, l)| !l.repair.is_empty())
+                .map(|(v, l)| (v.clone(), l.repair.clone()))
                 .collect();
             for v in versions.iter().filter(|v| repaired_since(v, &newest)) {
                 if !chosen.contains(&v.version) {
