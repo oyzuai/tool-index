@@ -86,6 +86,10 @@ if [ "$3" = "evidence" ] && [ "$4" = "--provider" ]; then
       if [ "$p" = "linux/arm64/gnu" ] && [ -f "$(dirname "$0")/arm64-unsupported" ]; then
         r="{\"tool\":{\"id\":\"core:$5\"},\"version\":{\"requested\":\"$v\",\"normalized\":\"$v\"},\"platform\":\"$p\",\"status\":\"unsupported\",\"tier\":\"discovery\",\"reason\":{\"code\":\"PLATFORM_UNSUPPORTED\",\"detail\":\"this oyzu build does not install it\"},\"urls\":[]}"
       fi
+      # A `temurin-<arch>` file holds the release a Temurin publisher offers
+      # there now, such as `jdk-21.0.8.1+2`.
+      t="$(dirname "$0")/temurin-$(echo "$p" | cut -d/ -f2)"
+      if [ -f "$t" ]; then r="$(echo "$r" | sed "s#download/$v/#download/$(cat "$t")/#")"; fi
       if [ -z "$sets" ]; then sets="$r"; else sets="$sets,$r"; fi
     done
   done
@@ -204,6 +208,7 @@ fn listed(v: &str, date: Option<&str>) -> Listed {
         version: v.into(),
         published_at: date.map(str::to_owned),
         prerelease: v.contains("-rc"),
+        repair: None,
     }
 }
 
@@ -1286,4 +1291,89 @@ fn records_an_older_oyzu_could_not_install_are_rechecked_once() {
     assert_eq!(arm64(&new, "21.0.8"), "resolved");
     assert_eq!(arm64(&new, "21.0.7"), "resolved");
     assert!(attempts.get("core:java", "21.0.8").is_none());
+}
+
+/// Java 21.0.13.1 repairs 21.0.13, and oyzu calls both 21.0.13. The index
+/// moves to the repair, a person reviews it, and a platform the publisher has
+/// not repaired yet keeps its record until it has one.
+#[test]
+fn a_repair_release_replaces_the_records_it_repairs() {
+    let mut f = fixture_with(true, JAVA, TEMURIN);
+    let cfg = f.root.join("config");
+    let text = std::fs::read_to_string(cfg.join("index.toml"))
+        .unwrap()
+        .replace(
+            r#"platforms = ["linux/amd64/gnu"]"#,
+            r#"platforms = ["linux/amd64/gnu", "linux/arm64/gnu"]"#,
+        );
+    std::fs::write(cfg.join("index.toml"), text).unwrap();
+    f.config = Config::load(&cfg).unwrap();
+    let offers = |arch: &str, release: &str| {
+        std::fs::write(f.root.join(format!("temurin-{arch}")), release).unwrap()
+    };
+    let java = |repair: Option<u64>| {
+        let mut l = with_java(listing(&[], &[]), &["21.0.13"]);
+        l.tools.get_mut("core:java").unwrap().versions[0].repair = repair;
+        l
+    };
+    let urls = |i: &Index| -> Vec<String> {
+        i.tool("oyzu:java").unwrap().versions[0]
+            .sets
+            .iter()
+            .map(|r| {
+                let url = r["urls"][0]["url"].as_str().unwrap();
+                url.split('/').nth(7).unwrap().to_owned()
+            })
+            .collect()
+    };
+    let step = |l, previous, now, attempts| run_with(&f, l, previous, now, attempts, Some("a"));
+
+    offers("amd64", "jdk-21.0.13+9");
+    offers("arm64", "jdk-21.0.13+9");
+    let (first, _, attempts) = step(
+        java(None),
+        None,
+        "2026-10-22T00:00:00Z",
+        Attempts::default(),
+    );
+    assert_eq!(urls(&first), ["jdk-21.0.13+9", "jdk-21.0.13+9"]);
+
+    // Another build without a repair number changes nothing.
+    offers("amd64", "jdk-21.0.13+10");
+    let (same, report, attempts) = step(
+        java(None),
+        Some(first.clone()),
+        "2026-10-23T00:00:00Z",
+        attempts,
+    );
+    assert_eq!(report.verified_this_run, 0);
+    assert_eq!(urls(&same), urls(&first));
+
+    // The repair is out for one platform only.
+    offers("amd64", "jdk-21.0.13.1+2");
+    let (half, report, attempts) = step(
+        java(Some(1)),
+        Some(first.clone()),
+        "2026-11-18T00:00:00Z",
+        attempts,
+    );
+    assert_eq!(report.verified_this_run, 1);
+    assert_eq!(urls(&half), ["jdk-21.0.13.1+2", "jdk-21.0.13+9"]);
+    let r = review(Some(&first), &half);
+    assert_eq!(r.decision, Decision::Review, "{:?}", r.reasons);
+
+    // The other platform is tried again after the retry days, not daily.
+    offers("arm64", "jdk-21.0.13.1+2");
+    let (wait, report, attempts) =
+        step(java(Some(1)), Some(half), "2026-11-19T00:00:00Z", attempts);
+    assert_eq!(report.verified_this_run, 0);
+    let (done, _, attempts) = step(java(Some(1)), Some(wait), "2026-11-26T00:00:00Z", attempts);
+    assert_eq!(urls(&done), ["jdk-21.0.13.1+2", "jdk-21.0.13.1+2"]);
+    assert!(attempts.get("core:java", "21.0.13").is_none());
+
+    // Settled: nothing more to check, and an older build never comes back.
+    offers("amd64", "jdk-21.0.13+9");
+    let (last, report, _) = step(java(Some(1)), Some(done), "2026-12-24T00:00:00Z", attempts);
+    assert_eq!(report.verified_this_run, 0);
+    assert_eq!(urls(&last), ["jdk-21.0.13.1+2", "jdk-21.0.13.1+2"]);
 }

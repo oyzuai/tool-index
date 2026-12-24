@@ -47,6 +47,10 @@ pub struct Listed {
     pub version: String,
     pub published_at: Option<String>,
     pub prerelease: bool,
+    /// The number of the publisher's newest repair release of this version:
+    /// 1 for Java 21.0.13.1, which oyzu names 21.0.13.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repair: Option<u64>,
 }
 
 pub fn aqua_id(package: &str) -> String {
@@ -128,6 +132,7 @@ fn parse_batch_node(node: &Value, mode: Mode) -> Vec<Listed> {
                     version: r["tagName"].as_str()?.to_owned(),
                     published_at: r["publishedAt"].as_str().map(str::to_owned),
                     prerelease: r["isPrerelease"].as_bool().unwrap_or(false),
+                    repair: None,
                 })
             })
             .collect(),
@@ -140,6 +145,7 @@ fn parse_batch_node(node: &Value, mode: Mode) -> Vec<Listed> {
                 version: t.to_owned(),
                 published_at: None,
                 prerelease: looks_prerelease(t),
+                repair: None,
             })
             .collect(),
     }
@@ -235,6 +241,7 @@ pub fn parse_ls_remote(output: &str) -> Vec<Listed> {
             version: t.to_owned(),
             published_at: None,
             prerelease: looks_prerelease(t),
+            repair: None,
         })
         .collect();
     // No dates: order by version, newest first, so `max_versions` keeps the
@@ -358,12 +365,17 @@ pub fn parse_adoptium(body: &Value) -> ToolListing {
             continue;
         };
         let version = format!("{major}.{minor}.{security}");
-        if !versions.iter().any(|l| l.version == version) {
-            versions.push(Listed {
+        // Oyzu names a release by its first three numbers, so 21.0.13 and its
+        // repair 21.0.13.1 are one version here: keep the highest repair.
+        let repair = v["patch"].as_u64().filter(|n| *n > 0);
+        match versions.iter_mut().find(|l| l.version == version) {
+            Some(l) => l.repair = l.repair.max(repair),
+            None => versions.push(Listed {
                 version,
                 published_at: None,
                 prerelease: false,
-            });
+                repair,
+            }),
         }
     }
     ToolListing {
@@ -461,6 +473,7 @@ pub fn parse_dotnet(feed: &Value) -> Result<ToolListing> {
                     version: version.into(),
                     published_at: date.clone(),
                     prerelease: false,
+                    repair: None,
                 });
             }
         }
@@ -497,6 +510,7 @@ pub fn parse_zig(body: &Value) -> ToolListing {
                 .filter(|d| d.parse::<jiff::civil::Date>().is_ok())
                 .map(|d| format!("{d}T00:00:00Z")),
             prerelease: false,
+            repair: None,
         })
         .collect();
     versions.sort_by_key(|l| std::cmp::Reverse(sort_key(&l.version)));
@@ -523,6 +537,7 @@ pub fn parse_node(body: &Value) -> ToolListing {
                     .filter(|d| d.parse::<jiff::civil::Date>().is_ok())
                     .map(|d| format!("{d}T00:00:00Z")),
                 prerelease: false,
+                repair: None,
             })
         })
         .collect();
@@ -548,6 +563,7 @@ pub fn parse_go(body: &Value) -> ToolListing {
                 version: version.to_owned(),
                 published_at: None,
                 prerelease: false,
+                repair: None,
             })
         })
         .collect();
@@ -605,6 +621,7 @@ pub fn parse_python(tag: &str, sums: &str) -> ToolListing {
             version,
             published_at: None,
             prerelease: false,
+            repair: None,
         })
         .collect();
     versions.sort_by_key(|l| std::cmp::Reverse(sort_key(&l.version)));
@@ -640,6 +657,7 @@ pub fn parse_maven(pages: &[String]) -> ToolListing {
                     version: version.to_owned(),
                     published_at: None,
                     prerelease: false,
+                    repair: None,
                 });
             }
         }
@@ -672,6 +690,7 @@ pub fn parse_ant(page: &str) -> ToolListing {
                 version: version.to_owned(),
                 published_at: None,
                 prerelease: false,
+                repair: None,
             });
         }
     }
@@ -720,6 +739,7 @@ pub fn parse_gradle(body: &Value) -> ToolListing {
                     })
                     .map(|d| format!("{d}T00:00:00Z")),
                 prerelease: false,
+                repair: None,
             })
         })
         .collect();
@@ -767,6 +787,7 @@ pub fn parse_npm(body: &Value) -> ToolListing {
             version: version.to_owned(),
             published_at: None,
             prerelease: false,
+            repair: None,
         })
         .collect();
     versions.sort_by_key(|l| std::cmp::Reverse(sort_key(&l.version)));
@@ -825,6 +846,7 @@ pub fn parse_tags(provider: &str, output: &str) -> ToolListing {
                 version: version.to_owned(),
                 published_at: None,
                 prerelease: false,
+                repair: None,
             })
         })
         .collect();
@@ -903,6 +925,24 @@ mod tests {
                 .map(|v| v.version.as_str())
                 .collect::<Vec<_>>(),
             ["21.0.8", "17.0.16"]
+        );
+    }
+
+    #[test]
+    fn adoptium_repair_releases_are_noted_on_their_version() {
+        let body = json!({"versions": [
+            {"major": 21, "minor": 0, "security": 13, "patch": 1, "build": 2},
+            {"major": 21, "minor": 0, "security": 13, "build": 9},
+            {"major": 21, "minor": 0, "security": 12, "patch": null, "build": 8}
+        ]});
+        let listed: Vec<_> = parse_adoptium(&body)
+            .versions
+            .into_iter()
+            .map(|v| (v.version, v.repair))
+            .collect();
+        assert_eq!(
+            listed,
+            [("21.0.13".into(), Some(1)), ("21.0.12".into(), None)]
         );
     }
 

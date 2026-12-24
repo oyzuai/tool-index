@@ -67,7 +67,11 @@ breaks, and the index cannot expire for that reason.
   is retried at once when the job's oyzu pin changes. A core-provider
   version whose record says oyzu does not install it on one of
   `recheck_platforms` (`linux/arm64/gnu` and `darwin/amd64/native`) is verified
-  again once per oyzu pin; `index/attempts.json` remembers the check. The Intel
+  again once per oyzu pin; `index/attempts.json` remembers the check. A Java
+  version is also verified again when the publisher repairs it: 21.0.13.1 is
+  the same version to oyzu as 21.0.13, so its records move to the repair and a
+  person reviews the change. A platform without the repair keeps its record
+  and is tried again after `retry_after_days`. The Intel
   entry revisits the older engine's unsupported Rust, Go and Node-family
   records for [Intel Mac onboarding](https://github.com/oyzuai/oyzu/issues/832).
   Changing the engine pin alone does not revisit settled unsupported records. Records are the exact
