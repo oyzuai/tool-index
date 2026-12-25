@@ -532,7 +532,7 @@ client-owned.
 
 The [Dependabot configuration](.github/dependabot.yml) maintains the root Cargo crate, the independent `release-tool` crate, workflows, and the local `oyzu-read` action. The two Cargo jobs are separate so a private-source access failure in the root job does not stop release-helper updates.
 
-Routine version checks run on weekdays around 06:40 America/New_York. Minor and patch updates are grouped; major upgrades remain individual proposals. Security updates use a separate group and do not wait for the version-update schedule. Each update block allows three open routine PRs and assigns proposals to `micahlmartin`; GitHub applies a separate limit to security-update PRs. Review, applicable verification and existing merge requirements still apply.
+Routine version checks run on Mondays around 06:40 America/New_York and skip releases less than a week old. Minor and patch updates are grouped; major upgrades remain individual proposals. Security updates use a separate group and do not wait for the version-update schedule. Each update block allows two open routine PRs and assigns proposals to `micahlmartin`; GitHub applies a separate limit to security-update PRs. Review, applicable verification and existing merge requirements still apply.
 
 Dependabot alerts and security updates must also be enabled in repository settings; the YAML does not enable those switches. Use the standard GitHub runner for update jobs. The configuration becomes active after it reaches the default branch.
 

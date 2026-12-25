@@ -91,8 +91,8 @@ jobs:
       - name: Mint the index bot token
         id: bot
         if: steps.review.outputs.decision != 'no-change'
-        # v3.2.0
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510
+        # v3.5.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
           app-id: ${{ secrets.INDEX_BOT_APP_ID }}
           private-key: ${{ secrets.INDEX_BOT_PRIVATE_KEY }}

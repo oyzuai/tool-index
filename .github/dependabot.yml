@@ -6,10 +6,13 @@ updates:
 - package-ecosystem: cargo
   directory: /
   schedule:
-    interval: daily
+    interval: weekly
+    day: monday
     time: "06:40"
     timezone: America/New_York
-  open-pull-requests-limit: 3
+  open-pull-requests-limit: 2
+  cooldown:
+    default-days: 7
   assignees:
   - micahlmartin
   groups:
@@ -29,10 +32,13 @@ updates:
 - package-ecosystem: cargo
   directory: /release-tool
   schedule:
-    interval: daily
+    interval: weekly
+    day: monday
     time: "06:40"
     timezone: America/New_York
-  open-pull-requests-limit: 3
+  open-pull-requests-limit: 2
+  cooldown:
+    default-days: 7
   assignees:
   - micahlmartin
   groups:
@@ -52,10 +58,13 @@ updates:
   - /
   - /.github/actions/oyzu-read
   schedule:
-    interval: daily
+    interval: weekly
+    day: monday
     time: "06:40"
     timezone: America/New_York
-  open-pull-requests-limit: 3
+  open-pull-requests-limit: 2
+  cooldown:
+    default-days: 7
   assignees:
   - micahlmartin
   groups:
