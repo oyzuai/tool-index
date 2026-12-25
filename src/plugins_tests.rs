@@ -51,6 +51,87 @@ fn canonical_examples_decode_and_their_content_digests_match() {
     }
 }
 
+/// A publisher and a deployer release beside the Go builder, as
+/// `oyzu tooling/plugin-oci.py catalog-entry` writes them.
+fn with_roles() -> Value {
+    let mut content = serde_json::from_str::<Value>(PREVIEW).unwrap()["content"].clone();
+    let go = content["packages"][0].clone();
+    for (at, (name, role, profile)) in [
+        ("github-pages", "deployer", "site"),
+        ("github-release", "publisher", "publish"),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let mut package = go.clone();
+        let root = format!("sha256:{}", hex::encode(Sha256::digest(name)));
+        package["name"] = json!(name);
+        let release = &mut package["releases"][0];
+        release["roles"] = json!([{"role": role, "features": []}]);
+        release["profiles"] = json!([{"name": profile, "role": role}]);
+        release["root_digest"] = json!(root);
+        release["routes"] = json!([{
+            "type": "oci",
+            "reference": format!("ghcr.io/oyzuai/plugins/{name}@{root}"),
+        }]);
+        package["releases"] = json!([release.clone()]);
+        content["packages"]
+            .as_array_mut()
+            .unwrap()
+            .insert(at, package);
+        content["references"].as_array_mut().unwrap().insert(
+            at,
+            json!({
+                "reference": format!("{name}/{profile}"),
+                "package": format!("oyzu/{name}"),
+                "profile": profile,
+                "role": role,
+                "description": "Not a builder.",
+            }),
+        );
+    }
+    content
+}
+
+#[test]
+fn publisher_and_deployer_packages_are_listed() {
+    let content: CatalogContent = serde_json::from_value(with_roles()).unwrap();
+    content.check().unwrap();
+    let source = toml::to_string(&content).unwrap();
+    let changes = review(None, &source).unwrap();
+    for package in ["oyzu/github-pages", "oyzu/github-release"] {
+        assert!(
+            changes
+                .iter()
+                .any(|c| c.section == "packages" && c.key == package && c.sensitive),
+            "{package} is not marked for review"
+        );
+    }
+    let mut verified = Vec::new();
+    for c in candidates(&content) {
+        verified.push(
+            json!({"package": c.package, "version": c.version, "root_digest": c.root_digest}),
+        );
+    }
+    let verified = serde_json::to_vec(&json!({ "releases": verified })).unwrap();
+    let made = generate(&source, Some(&verified), 1, now(), expires()).unwrap();
+    let made: Value = serde_json::from_slice(&made.bytes).unwrap();
+    assert_eq!(made["content"]["references"][0]["role"], "deployer");
+    assert_eq!(made["content"]["references"][1]["role"], "publisher");
+}
+
+#[test]
+fn a_reference_names_the_role_its_package_registers() {
+    let mut content = with_roles();
+    content["references"][0]["role"] = json!("builder");
+    let content: CatalogContent = serde_json::from_value(content).unwrap();
+    let error = content.check().unwrap_err().to_string();
+    assert!(error.contains("registers this profile and role"), "{error}");
+    let mut content = with_roles();
+    content["references"][0]["role"] = json!("installer");
+    assert!(serde_json::from_value::<CatalogContent>(content).is_err());
+}
+
 fn pointer_parent<'a>(doc: &'a mut Value, pointer: &str) -> (&'a mut Value, String) {
     let (parent, last) = pointer.rsplit_once('/').unwrap();
     (doc.pointer_mut(parent).unwrap(), last.to_owned())
@@ -132,6 +213,7 @@ fn restamp(doc: &mut Value, case: &Value) {
 fn every_canonical_valid_catalog_mutation_is_accepted() {
     let cases: Vec<Value> = serde_json::from_str(VALID).unwrap();
     let mut ran = 0;
+    let mut mirrors = 0;
     for case in cases {
         let base = case["base"].as_str().unwrap();
         if !base.starts_with("catalog.") {
@@ -146,10 +228,19 @@ fn every_canonical_valid_catalog_mutation_is_accepted() {
         mutate(&mut doc, &case);
         restamp(&mut doc, &case);
         let bytes = serde_json::to_vec(&doc).unwrap();
+        // The one rule stricter than the contract: company catalogs may mirror
+        // an official package, the official catalog never does.
+        if case["name"] == "catalog official package routed through a company mirror" {
+            let error = Catalog::decode(&bytes).unwrap_err().to_string();
+            assert!(error.contains("routes.reference"), "{error}");
+            mirrors += 1;
+            continue;
+        }
         Catalog::decode(&bytes).unwrap_or_else(|e| panic!("{}: {e:#}", case["name"]));
         ran += 1;
     }
     assert!(ran >= 8, "only {ran} catalog cases ran");
+    assert_eq!(mirrors, 1);
 }
 
 #[test]

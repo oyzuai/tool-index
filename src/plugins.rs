@@ -103,6 +103,8 @@ pub struct Release {
 #[serde(rename_all = "kebab-case")]
 pub enum Role {
     Builder,
+    Publisher,
+    Deployer,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -1225,10 +1227,17 @@ impl Release {
             "must address the release root digest",
         )?;
         // The official repository holds the official publisher's packages only.
+        // GHCR's default port names the same repository. The contract also lets
+        // a company catalog route an official package through its own mirror;
+        // this catalog is the official one, so it never does.
+        let normalized = match registry.strip_suffix(":443") {
+            Some(host) => format!("{host}/{repository}"),
+            None => location.to_owned(),
+        };
         let ok = if package.publisher == OFFICIAL_PUBLISHER {
             location == format!("{OFFICIAL_REPOSITORY}{}", package.name)
         } else {
-            !location.starts_with(OFFICIAL_REPOSITORY)
+            !normalized.starts_with(OFFICIAL_REPOSITORY)
         };
         ensure_rule(
             ok,
