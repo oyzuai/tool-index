@@ -3,6 +3,7 @@
 # The plugin catalog's source: what plugins may detect, require and install
 # from, and who maintains them. Never routine; every change needs a maintainer.
 /config/plugins.toml @micahlmartin
+/config/plugins-newer-oyzu.toml @micahlmartin
 # Separate local Preview authority and its finite publisher helper/port.
 /config/plugins-preview.toml @micahlmartin
 /release-tool/src/preview*.rs @micahlmartin

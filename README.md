@@ -412,6 +412,18 @@ withdrawals included, so un-revoking a release shows. Only qualification or prev
 edits are listed unmarked. Preview it locally with
 `tool-index-release plugins review --previous <old> --next config/plugins.toml`.
 
+**Tried with the public oyzu.** The `public-oyzu` job of the `verify` workflow
+installs the oyzu that people get today and builds a small sample from
+`.github/samples` with every release the pull request adds or changes. The pull
+request stays blocked if one does not build. A release that needs a newer oyzu is
+listed in `config/plugins-newer-oyzu.toml`; the job then checks that today's oyzu
+refuses it and that the release people get instead still builds. It checks that
+release after a withdrawal or removal too, and warns when none is left. It builds
+on Linux x64 only, and only builders: publishers, deployers and releases without a
+Linux x64 build are reported as not checked. A new builder needs a sample. The job
+has no secrets and a read-only token. Try it with
+`.github/scripts/public-oyzu.py check --cli "$(command -v oyzu)"`.
+
 ## Run it locally
 
 ```sh

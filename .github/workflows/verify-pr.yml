@@ -8,6 +8,10 @@
 # access has approved the current head commit, and leaves it pending otherwise,
 # so a valid update waiting for its approval shows `verify` green and
 # `index-review` pending rather than a failed check. A review re-runs both.
+#
+# The `public-oyzu` job is not itself a required check: `gate` waits for it, so
+# a plugin release that today's oyzu cannot build with leaves `index-review`
+# unset and the pull request blocked.
 name: Verify
 
 on:
@@ -55,6 +59,7 @@ jobs:
           python3 -m pip install --user jsonschema==4.26.0
           tests/plugin-catalog.sh
           tests/plugin-availability.sh
+          python3 tests/public-oyzu.py
       # config/plugins.toml has no routine path: every change needs a person
       # (CODEOWNERS). This lists what it changes, capability-sensitive changes
       # first, in the job summary, and fails if the file no longer parses or
@@ -97,12 +102,59 @@ jobs:
           esac
           echo "decision=$decision" >> "$GITHUB_OUTPUT"
 
+  # Builds a sample with each plugin release this pull request adds or changes,
+  # using the oyzu people install today. This runs published plugins and the
+  # tools they download, so the job has no secrets, its token can only read this
+  # public repository, and only the install step is given it.
+  public-oyzu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Find what to build
+        id: find
+        env:
+          BASE: origin/${{ github.event.pull_request.base.ref }}
+        run: |
+          changed=$(.github/scripts/public-oyzu.py list --base "$BASE")
+          echo "${changed:-No plugin release changed.}"
+          command=
+          if [ -n "$changed" ]; then command=check; fi
+          # A change to the check itself is tried on every plugin in the catalog.
+          if ! git diff --quiet "$BASE...HEAD" -- .github/scripts/public-oyzu.py .github/samples; then
+            command=every
+          fi
+          echo "command=$command" >> "$GITHUB_OUTPUT"
+      - name: Install the public oyzu
+        if: steps.find.outputs.command != ''
+        env:
+          GH_TOKEN: ${{ github.token }}   # for GitHub's API rate limit only
+        run: |
+          curl -fsSL --retry 3 https://docs.oyzu.ai/install.sh -o "$RUNNER_TEMP/install.sh"
+          sh "$RUNNER_TEMP/install.sh" --no-modify-path --dir "$RUNNER_TEMP/oyzu"
+      - name: Build with the public oyzu
+        if: steps.find.outputs.command != ''
+        env:
+          BASE: origin/${{ github.event.pull_request.base.ref }}
+          COMMAND: ${{ steps.find.outputs.command }}
+        run: |
+          # Ubuntu 24.04 can block the user namespaces oyzu's sandbox needs.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          .github/scripts/public-oyzu.py "$COMMAND" --base "$BASE" \
+            --cli "$RUNNER_TEMP/oyzu/oyzu" --summary "$GITHUB_STEP_SUMMARY"
+
   # Runs none of the pull request's code: it only reads reviews and sets the
   # `index-review` status, so the write permission never reaches the build.
-  # Skipped when `verify` fails, which leaves the status unset and the merge
-  # blocked.
+  # Skipped when `verify` or `public-oyzu` fails, which leaves the status unset
+  # and the merge blocked.
   gate:
-    needs: verify
+    needs: [verify, public-oyzu]
     runs-on: ubuntu-24.04
     permissions:
       pull-requests: read
