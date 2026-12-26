@@ -54,6 +54,7 @@ jobs:
       contents: read
       pull-requests: read
     outputs:
+      attempt: ${{ github.run_attempt }}
       state: ${{ steps.decide.outputs.state }}
       description: ${{ steps.decide.outputs.description }}
     steps:
@@ -88,7 +89,8 @@ jobs:
 
   status:
     needs: decide
-    if: needs.decide.outputs.state != ''
+    # Only a decision made in this attempt counts: re-run all jobs, not one.
+    if: needs.decide.outputs.state != '' && needs.decide.outputs.attempt == github.run_attempt
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     # Limited to main, like `release`.
