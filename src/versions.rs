@@ -324,22 +324,44 @@ pub async fn list_git(
 }
 
 /// Java (Eclipse Temurin) GA releases from the Adoptium API.
-pub async fn list_adoptium(base: &str, max: usize) -> Result<ToolListing> {
+pub async fn list_adoptium(base: &str) -> Result<ToolListing> {
     let client = reqwest::Client::builder()
         .user_agent("oyzu-tool-index")
         .build()?;
-    let url = format!(
-        "{base}/v3/info/release_versions?release_type=ga&vendor=eclipse&image_type=jdk&page=0&page_size={}&sort_order=DESC",
-        max.clamp(1, 50)
-    );
-    let body: Value = client
-        .get(&url)
-        .send()
-        .await?
-        .error_for_status()?
-        .json()
-        .await?;
-    Ok(parse_adoptium(&body))
+    let mut releases: Vec<Value> = Vec::new();
+    for page in 0..ADOPTIUM_PAGES {
+        let url = format!(
+            "{base}/v3/info/release_versions?release_type=ga&vendor=eclipse&image_type=jdk&page={page}&page_size={ADOPTIUM_PAGE}&sort_order=DESC"
+        );
+        let mut body: Value = client
+            .get(&url)
+            .send()
+            .await?
+            .error_for_status()?
+            .json()
+            .await?;
+        let found = match body["versions"].take() {
+            Value::Array(found) => found,
+            _ => bail!("Adoptium's page {page} has no list of versions"),
+        };
+        let last = found.len() < ADOPTIUM_PAGE || found.iter().any(|v| !java_line_listed(v));
+        releases.extend(found);
+        if last {
+            return Ok(parse_adoptium(&json!({ "versions": releases })));
+        }
+    }
+    bail!("Adoptium lists more than {ADOPTIUM_PAGES} pages of releases")
+}
+
+/// Releases per page: the most Adoptium gives.
+const ADOPTIUM_PAGE: usize = 50;
+/// Far more than Adoptium has, so that a list without an end stops.
+const ADOPTIUM_PAGES: usize = 20;
+/// The oldest Java line the index lists.
+const OLDEST_JAVA: u64 = 17;
+
+fn java_line_listed(release: &Value) -> bool {
+    release["major"].as_u64().is_none_or(|m| m >= OLDEST_JAVA)
 }
 
 /// The numbers after the first three in a Java version such as
@@ -363,7 +385,8 @@ fn adoptium_repair(release: &Value) -> Vec<u64> {
 
 pub fn parse_adoptium(body: &Value) -> ToolListing {
     let mut versions: Vec<Listed> = Vec::new();
-    for v in body["versions"].as_array().into_iter().flatten() {
+    let releases = body["versions"].as_array().into_iter().flatten();
+    for v in releases.filter(|v| java_line_listed(v)) {
         let (Some(major), Some(minor), Some(security)) = (
             v["major"].as_u64(),
             v["minor"].as_u64(),
@@ -933,6 +956,53 @@ mod tests {
                 .collect::<Vec<_>>(),
             ["21.0.8", "17.0.16"]
         );
+    }
+
+    /// Answers each request with the body `page` gives for its page number.
+    async fn adoptium(page: fn(usize) -> Value) -> Result<ToolListing> {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let server = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let base = format!("http://{}", server.local_addr().unwrap());
+        tokio::spawn(async move {
+            loop {
+                let (mut socket, _) = server.accept().await.unwrap();
+                let mut request = vec![0; 4096];
+                let n = socket.read(&mut request).await.unwrap();
+                let request = String::from_utf8_lossy(&request[..n]).into_owned();
+                let number = request.split("&page=").nth(1).unwrap();
+                let number = number.split('&').next().unwrap().parse().unwrap();
+                let body = page(number).to_string();
+                let head = format!(
+                    "HTTP/1.1 200 OK\r\ncontent-length: {}\r\nconnection: close\r\n\r\n",
+                    body.len()
+                );
+                socket.write_all(head.as_bytes()).await.unwrap();
+                socket.write_all(body.as_bytes()).await.unwrap();
+            }
+        });
+        list_adoptium(&base).await
+    }
+
+    #[tokio::test]
+    async fn adoptium_lists_an_old_line_beyond_the_first_page() {
+        let listed = adoptium(|page| {
+            let one = |major, security| json!({"major": major, "minor": 0, "security": security});
+            json!({"versions": match page {
+                0 => (0..50).rev().map(|n| one(21, n)).collect::<Vec<_>>(),
+                1 => (0..50).rev().map(|n| if n > 47 { one(17, n) } else { one(11, n) }).collect(),
+                _ => panic!("nothing older is wanted"),
+            }})
+        })
+        .await
+        .unwrap();
+        assert_eq!(listed.versions.len(), 52);
+        assert_eq!(listed.versions[50].version, "17.0.49");
+        assert_eq!(listed.versions[51].version, "17.0.48");
+    }
+
+    #[tokio::test]
+    async fn adoptium_without_a_list_is_an_error() {
+        assert!(adoptium(|_| json!({"message": "busy"})).await.is_err());
     }
 
     #[test]
