@@ -2,16 +2,13 @@
 # leaves the index alone or only adds routine versions, pending until a person
 # approves the current commit otherwise.
 #
-# It runs from main (`pull_request_target`, `workflow_run`), so the rules in
-# force are the published ones. The pull request is only read, never built, run
-# or checked out; see .github/scripts/index-review.sh.
+# It runs from main (`workflow_run`), so the rules in force are the published
+# ones. The pull request is only read, never built, run or checked out; see
+# .github/scripts/index-review.sh. `Approval` starts it. GitHub blocks
+# `pull_request_target` in public repositories by default.
 name: Index review
 
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, synchronize, reopened, edited]
-  # A submitted or dismissed review decides again.
   workflow_run:
     workflows: [Approval]
     types: [completed]
@@ -19,10 +16,10 @@ on:
 permissions: {}
 
 env:
-  SHA: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+  SHA: ${{ github.event.workflow_run.head_sha }}
 
 concurrency:
-  group: index-review-${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+  group: index-review-${{ github.event.workflow_run.head_sha }}
   cancel-in-progress: true
 
 jobs:
@@ -57,6 +54,7 @@ jobs:
       contents: read
       pull-requests: read
     outputs:
+      attempt: ${{ github.run_attempt }}
       state: ${{ steps.decide.outputs.state }}
       description: ${{ steps.decide.outputs.description }}
     steps:
@@ -70,13 +68,10 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          if [ -z "$NUMBER" ]; then
-            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" \
-              --jq ".[] | select(.head.sha == \"$SHA\") | .number" > "$RUNNER_TEMP/numbers"
-            NUMBER=$(sed -n 1p "$RUNNER_TEMP/numbers")
-          fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" \
+            --jq ".[] | select(.head.sha == \"$SHA\") | .number" > "$RUNNER_TEMP/numbers"
+          NUMBER=$(sed -n 1p "$RUNNER_TEMP/numbers")
           echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
           [ -n "$NUMBER" ] || echo "no open pull request into main has $SHA"
       - name: Build the gate
@@ -94,7 +89,8 @@ jobs:
 
   status:
     needs: decide
-    if: needs.decide.outputs.state != ''
+    # Only a decision made in this attempt counts: re-run all jobs, not one.
+    if: needs.decide.outputs.state != '' && needs.decide.outputs.attempt == github.run_attempt
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     # Limited to main, like `release`.
