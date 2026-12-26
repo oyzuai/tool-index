@@ -1,0 +1,15 @@
+# Tells `Index review` that a review was submitted or dismissed. That workflow
+# runs from main and reads the reviews itself; nothing is decided here.
+name: Approval
+
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  reviewed:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Index review decides."

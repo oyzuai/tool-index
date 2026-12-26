@@ -47,6 +47,11 @@ pub struct Listed {
     pub version: String,
     pub published_at: Option<String>,
     pub prerelease: bool,
+    /// What follows the first three numbers in the publisher's newest repair
+    /// release of this version: `[1]` for Java 21.0.13.1, which oyzu names
+    /// 21.0.13, and `[0, 2]` for 27.0.1.0.2.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub repair: Vec<u64>,
 }
 
 pub fn aqua_id(package: &str) -> String {
@@ -128,6 +133,7 @@ fn parse_batch_node(node: &Value, mode: Mode) -> Vec<Listed> {
                     version: r["tagName"].as_str()?.to_owned(),
                     published_at: r["publishedAt"].as_str().map(str::to_owned),
                     prerelease: r["isPrerelease"].as_bool().unwrap_or(false),
+                    repair: Vec::new(),
                 })
             })
             .collect(),
@@ -140,6 +146,7 @@ fn parse_batch_node(node: &Value, mode: Mode) -> Vec<Listed> {
                 version: t.to_owned(),
                 published_at: None,
                 prerelease: looks_prerelease(t),
+                repair: Vec::new(),
             })
             .collect(),
     }
@@ -235,6 +242,7 @@ pub fn parse_ls_remote(output: &str) -> Vec<Listed> {
             version: t.to_owned(),
             published_at: None,
             prerelease: looks_prerelease(t),
+            repair: Vec::new(),
         })
         .collect();
     // No dates: order by version, newest first, so `max_versions` keeps the
@@ -316,27 +324,69 @@ pub async fn list_git(
 }
 
 /// Java (Eclipse Temurin) GA releases from the Adoptium API.
-pub async fn list_adoptium(base: &str, max: usize) -> Result<ToolListing> {
+pub async fn list_adoptium(base: &str) -> Result<ToolListing> {
     let client = reqwest::Client::builder()
         .user_agent("oyzu-tool-index")
         .build()?;
-    let url = format!(
-        "{base}/v3/info/release_versions?release_type=ga&vendor=eclipse&image_type=jdk&page=0&page_size={}&sort_order=DESC",
-        max.clamp(1, 50)
-    );
-    let body: Value = client
-        .get(&url)
-        .send()
-        .await?
-        .error_for_status()?
-        .json()
-        .await?;
-    Ok(parse_adoptium(&body))
+    let mut releases: Vec<Value> = Vec::new();
+    for page in 0..ADOPTIUM_PAGES {
+        let url = format!(
+            "{base}/v3/info/release_versions?release_type=ga&vendor=eclipse&image_type=jdk&page={page}&page_size={ADOPTIUM_PAGE}&sort_order=DESC"
+        );
+        let mut body: Value = client
+            .get(&url)
+            .send()
+            .await?
+            .error_for_status()?
+            .json()
+            .await?;
+        let found = match body["versions"].take() {
+            Value::Array(found) => found,
+            _ => bail!("Adoptium's page {page} has no list of versions"),
+        };
+        let last = found.len() < ADOPTIUM_PAGE || found.iter().any(|v| !java_line_listed(v));
+        releases.extend(found);
+        if last {
+            return Ok(parse_adoptium(&json!({ "versions": releases })));
+        }
+    }
+    bail!("Adoptium lists more than {ADOPTIUM_PAGES} pages of releases")
+}
+
+/// Releases per page: the most Adoptium gives.
+const ADOPTIUM_PAGE: usize = 50;
+/// Far more than Adoptium has, so that a list without an end stops.
+const ADOPTIUM_PAGES: usize = 20;
+/// The oldest Java line the index lists.
+const OLDEST_JAVA: u64 = 17;
+
+fn java_line_listed(release: &Value) -> bool {
+    release["major"].as_u64().is_none_or(|m| m >= OLDEST_JAVA)
+}
+
+/// The numbers after the first three in a Java version such as
+/// `21.0.13.1+2-LTS`. None when it is not a version.
+pub fn java_repair(version: &str) -> Option<Vec<u64>> {
+    let numbers = version.split(['+', '-']).next()?;
+    let numbers: Vec<u64> = numbers
+        .split('.')
+        .map(|n| n.parse().ok())
+        .collect::<Option<_>>()?;
+    Some(numbers.get(3..).unwrap_or_default().to_vec())
+}
+
+/// The repair numbers of one release in Adoptium's list. `patch` holds only
+/// the fourth number; the version text also has a fifth.
+fn adoptium_repair(release: &Value) -> Vec<u64> {
+    let patch = release["patch"].as_u64().filter(|n| *n > 0);
+    let text = release["openjdk_version"].as_str().and_then(java_repair);
+    text.unwrap_or_default().max(patch.into_iter().collect())
 }
 
 pub fn parse_adoptium(body: &Value) -> ToolListing {
     let mut versions: Vec<Listed> = Vec::new();
-    for v in body["versions"].as_array().into_iter().flatten() {
+    let releases = body["versions"].as_array().into_iter().flatten();
+    for v in releases.filter(|v| java_line_listed(v)) {
         let (Some(major), Some(minor), Some(security)) = (
             v["major"].as_u64(),
             v["minor"].as_u64(),
@@ -345,12 +395,17 @@ pub fn parse_adoptium(body: &Value) -> ToolListing {
             continue;
         };
         let version = format!("{major}.{minor}.{security}");
-        if !versions.iter().any(|l| l.version == version) {
-            versions.push(Listed {
+        // Oyzu names a release by its first three numbers, so 21.0.13 and its
+        // repair 21.0.13.1 are one version here: keep the highest repair.
+        let repair = adoptium_repair(v);
+        match versions.iter_mut().find(|l| l.version == version) {
+            Some(l) => l.repair = std::mem::take(&mut l.repair).max(repair),
+            None => versions.push(Listed {
                 version,
                 published_at: None,
                 prerelease: false,
-            });
+                repair,
+            }),
         }
     }
     ToolListing {
@@ -448,6 +503,7 @@ pub fn parse_dotnet(feed: &Value) -> Result<ToolListing> {
                     version: version.into(),
                     published_at: date.clone(),
                     prerelease: false,
+                    repair: Vec::new(),
                 });
             }
         }
@@ -484,6 +540,7 @@ pub fn parse_zig(body: &Value) -> ToolListing {
                 .filter(|d| d.parse::<jiff::civil::Date>().is_ok())
                 .map(|d| format!("{d}T00:00:00Z")),
             prerelease: false,
+            repair: Vec::new(),
         })
         .collect();
     versions.sort_by_key(|l| std::cmp::Reverse(sort_key(&l.version)));
@@ -510,6 +567,7 @@ pub fn parse_node(body: &Value) -> ToolListing {
                     .filter(|d| d.parse::<jiff::civil::Date>().is_ok())
                     .map(|d| format!("{d}T00:00:00Z")),
                 prerelease: false,
+                repair: Vec::new(),
             })
         })
         .collect();
@@ -535,6 +593,7 @@ pub fn parse_go(body: &Value) -> ToolListing {
                 version: version.to_owned(),
                 published_at: None,
                 prerelease: false,
+                repair: Vec::new(),
             })
         })
         .collect();
@@ -592,6 +651,7 @@ pub fn parse_python(tag: &str, sums: &str) -> ToolListing {
             version,
             published_at: None,
             prerelease: false,
+            repair: Vec::new(),
         })
         .collect();
     versions.sort_by_key(|l| std::cmp::Reverse(sort_key(&l.version)));
@@ -627,6 +687,7 @@ pub fn parse_maven(pages: &[String]) -> ToolListing {
                     version: version.to_owned(),
                     published_at: None,
                     prerelease: false,
+                    repair: Vec::new(),
                 });
             }
         }
@@ -659,6 +720,7 @@ pub fn parse_ant(page: &str) -> ToolListing {
                 version: version.to_owned(),
                 published_at: None,
                 prerelease: false,
+                repair: Vec::new(),
             });
         }
     }
@@ -707,6 +769,7 @@ pub fn parse_gradle(body: &Value) -> ToolListing {
                     })
                     .map(|d| format!("{d}T00:00:00Z")),
                 prerelease: false,
+                repair: Vec::new(),
             })
         })
         .collect();
@@ -754,6 +817,7 @@ pub fn parse_npm(body: &Value) -> ToolListing {
             version: version.to_owned(),
             published_at: None,
             prerelease: false,
+            repair: Vec::new(),
         })
         .collect();
     versions.sort_by_key(|l| std::cmp::Reverse(sort_key(&l.version)));
@@ -812,6 +876,7 @@ pub fn parse_tags(provider: &str, output: &str) -> ToolListing {
                 version: version.to_owned(),
                 published_at: None,
                 prerelease: false,
+                repair: Vec::new(),
             })
         })
         .collect();
@@ -890,6 +955,78 @@ mod tests {
                 .map(|v| v.version.as_str())
                 .collect::<Vec<_>>(),
             ["21.0.8", "17.0.16"]
+        );
+    }
+
+    /// Answers each request with the body `page` gives for its page number.
+    async fn adoptium(page: fn(usize) -> Value) -> Result<ToolListing> {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let server = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let base = format!("http://{}", server.local_addr().unwrap());
+        tokio::spawn(async move {
+            loop {
+                let (mut socket, _) = server.accept().await.unwrap();
+                let mut request = vec![0; 4096];
+                let n = socket.read(&mut request).await.unwrap();
+                let request = String::from_utf8_lossy(&request[..n]).into_owned();
+                let number = request.split("&page=").nth(1).unwrap();
+                let number = number.split('&').next().unwrap().parse().unwrap();
+                let body = page(number).to_string();
+                let head = format!(
+                    "HTTP/1.1 200 OK\r\ncontent-length: {}\r\nconnection: close\r\n\r\n",
+                    body.len()
+                );
+                socket.write_all(head.as_bytes()).await.unwrap();
+                socket.write_all(body.as_bytes()).await.unwrap();
+            }
+        });
+        list_adoptium(&base).await
+    }
+
+    #[tokio::test]
+    async fn adoptium_lists_an_old_line_beyond_the_first_page() {
+        let listed = adoptium(|page| {
+            let one = |major, security| json!({"major": major, "minor": 0, "security": security});
+            json!({"versions": match page {
+                0 => (0..50).rev().map(|n| one(21, n)).collect::<Vec<_>>(),
+                1 => (0..50).rev().map(|n| if n > 47 { one(17, n) } else { one(11, n) }).collect(),
+                _ => panic!("nothing older is wanted"),
+            }})
+        })
+        .await
+        .unwrap();
+        assert_eq!(listed.versions.len(), 52);
+        assert_eq!(listed.versions[50].version, "17.0.49");
+        assert_eq!(listed.versions[51].version, "17.0.48");
+    }
+
+    #[tokio::test]
+    async fn adoptium_without_a_list_is_an_error() {
+        assert!(adoptium(|_| json!({"message": "busy"})).await.is_err());
+    }
+
+    #[test]
+    fn adoptium_repair_releases_are_noted_on_their_version() {
+        let body = json!({"versions": [
+            {"major": 21, "minor": 0, "security": 13, "patch": 1, "build": 2},
+            {"major": 21, "minor": 0, "security": 13, "build": 9},
+            {"major": 21, "minor": 0, "security": 12, "patch": null, "build": 8},
+            {"major": 27, "minor": 0, "security": 1, "openjdk_version": "27.0.1+9"},
+            {"major": 27, "minor": 0, "security": 1, "patch": 0,
+             "openjdk_version": "27.0.1.0.2+1-LTS"}
+        ]});
+        let listed: Vec<_> = parse_adoptium(&body)
+            .versions
+            .into_iter()
+            .map(|v| (v.version, v.repair))
+            .collect();
+        assert_eq!(
+            listed,
+            [
+                ("21.0.13".into(), vec![1]),
+                ("21.0.12".into(), vec![]),
+                ("27.0.1".into(), vec![0, 2])
+            ]
         );
     }
 

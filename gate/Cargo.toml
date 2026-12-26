@@ -1,0 +1,24 @@
+# Decides whether a pull request's index changes need a person. The
+# `index-review` workflow builds it from main, so it needs nothing from
+# private oyzuai/oyzu. It shares the parent crate's index and review modules by
+# path; keep its dependencies few.
+[package]
+name = "oyzu-tool-index-gate"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+description = "Decides whether a change to Oyzu's public tool index needs a person"
+license = "Apache-2.0"
+publish = false
+
+[[bin]]
+name = "tool-index-gate"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+url = "2"
+
+[workspace]

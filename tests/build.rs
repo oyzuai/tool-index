@@ -4,7 +4,7 @@ use jiff::Timestamp;
 use oyzu_tool_index::attempts::Attempts;
 use oyzu_tool_index::build::{build, Inputs, Report};
 use oyzu_tool_index::config::Config;
-use oyzu_tool_index::index::{verified, DateSource, Index, ServingClass};
+use oyzu_tool_index::index::{verified, DateSource, Index, ServingClass, Tool};
 use oyzu_tool_index::resolve::Oyzu;
 use oyzu_tool_index::review::{review, Decision};
 use oyzu_tool_index::versions::{Listed, Listing, ToolListing};
@@ -86,6 +86,10 @@ if [ "$3" = "evidence" ] && [ "$4" = "--provider" ]; then
       if [ "$p" = "linux/arm64/gnu" ] && [ -f "$(dirname "$0")/arm64-unsupported" ]; then
         r="{\"tool\":{\"id\":\"core:$5\"},\"version\":{\"requested\":\"$v\",\"normalized\":\"$v\"},\"platform\":\"$p\",\"status\":\"unsupported\",\"tier\":\"discovery\",\"reason\":{\"code\":\"PLATFORM_UNSUPPORTED\",\"detail\":\"this oyzu build does not install it\"},\"urls\":[]}"
       fi
+      # A `temurin-<arch>` file holds the release a Temurin publisher offers
+      # there now, such as `jdk-21.0.8.1+2`.
+      t="$(dirname "$0")/temurin-$(echo "$p" | cut -d/ -f2)"
+      if [ -f "$t" ]; then r="$(echo "$r" | sed "s#download/$v/#download/$(cat "$t")/#")"; fi
       if [ -z "$sets" ]; then sets="$r"; else sets="$sets,$r"; fi
     done
   done
@@ -105,13 +109,14 @@ for a in "$@"; do
   if [ "$prev" = "--tool" ]; then tool="$a"; fi
   if [ "$prev" = "--version" ]; then
     n="${a#v}"
-    r="{\"tool\":{\"id\":\"aqua:$tool\"},\"version\":{\"requested\":\"$a\",\"normalized\":\"$n\"},\"platform\":\"linux/amd64/gnu\",\"status\":\"resolved\",\"tier\":\"discovery\",\"urls\":[{\"role\":\"artifact\",\"url\":\"https://github.com/acme/tool/releases/download/$a/t.tar.gz\"}]}"
+    r="{\"tool\":{\"id\":\"aqua:$tool\"},\"version\":{\"requested\":\"$a\",\"normalized\":\"$n\"},\"platform\":\"linux/amd64/gnu\",\"status\":\"resolved\",\"tier\":\"discovery\",\"snapshot_digest\":\"SNAPSHOT\",\"urls\":[{\"role\":\"artifact\",\"url\":\"https://github.com/acme/tool/releases/download/$a/t.tar.gz\"}]}"
     if [ -z "$sets" ]; then sets="$r"; else sets="$sets,$r"; fi
   fi
   prev="$a"
 done
 printf '{"format":1,"kind":"artifact-sets","engine":{"name":"oyzu","version":"test","evaluator_digest":"sha256:ee"},"sets":[%s]}' "$sets"
 "#;
+    let script = script.replace("SNAPSHOT", &digest(REGISTRY.as_bytes()));
     std::fs::write(&path, script).unwrap();
     std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
     path
@@ -204,6 +209,7 @@ fn listed(v: &str, date: Option<&str>) -> Listed {
         version: v.into(),
         published_at: date.map(str::to_owned),
         prerelease: v.contains("-rc"),
+        repair: Vec::new(),
     }
 }
 
@@ -364,7 +370,7 @@ fn new_tools_hosts_classes_and_changed_records_need_review() {
     assert!(
         r.reasons
             .iter()
-            .any(|x| x.contains("new host, evil.example")),
+            .any(|x| x.contains("new place, evil.example")),
         "{:?}",
         r.reasons
     );
@@ -1130,7 +1136,7 @@ fn a_withdrawal_the_index_does_not_list_is_noted() {
         ["oyzu:nope 1.0.0", "oyzu:tool 9.9.9"]
     );
     assert_eq!(report.withdrawn, 0);
-    let r = review_with(Some(&index), &index, &f.config.withdrawn);
+    let r = review_with(Some(&index), &index, &report.withdrawals_not_indexed);
     assert_eq!(r.decision, Decision::NoChange);
     assert_eq!(r.notes.len(), 2);
     let body = markdown(&r);
@@ -1138,6 +1144,59 @@ fn a_withdrawal_the_index_does_not_list_is_noted() {
         body.contains("config/withdrawn.toml names oyzu:tool 9.9.9, which the index does not list"),
         "{body}"
     );
+}
+
+/// Changes a daily build never makes by itself, each with its reason.
+#[test]
+fn changes_that_are_not_additions_need_review() {
+    let f = fixture(true);
+    let l = listing(&[listed("v1.1.0", None), listed("v1.0.0", None)], &[]);
+    let first = run(&f, l, None, "2026-10-01T00:00:00Z");
+    let because = |change: &dyn Fn(&mut Index), reason: &str| {
+        let mut next = first.clone();
+        change(&mut next);
+        let r = review(Some(&first), &next);
+        assert_eq!(r.decision, Decision::Review, "{reason}");
+        assert!(
+            r.reasons.iter().any(|x| x.contains(reason)),
+            "{:?}",
+            r.reasons
+        );
+    };
+    fn tool(i: &mut Index) -> &mut Tool {
+        i.tools.iter_mut().find(|t| t.id == "oyzu:tool").unwrap()
+    }
+    let source = |repository: &str| {
+        Some(oyzu_tool_index::index::Source {
+            url: format!("https://github.com/{repository}/archive/refs/tags/v1.1.0.tar.gz"),
+            sha256: digest(b"source"),
+            size: 6,
+        })
+    };
+    because(&|i| i.engine["name"] = "other".into(), "engine changed");
+    because(&|i| tool(i).versions.reverse(), "another order");
+    because(&|i| tool(i).versions[0].sets.clear(), "loses its records");
+    because(&|i| tool(i).source_mirror = true, "are mirrored");
+    because(
+        &|i| tool(i).versions[0].source = source("evil/tool"),
+        "source from a new place, github.com/evil/tool",
+    );
+    because(
+        &|i| {
+            let mut v = tool(i).versions[0].clone();
+            v.version = "1.2.0".into();
+            v.sets[0]["snapshot_digest"] = "sha256:00".into();
+            tool(i).versions.insert(0, v);
+        },
+        "another registry snapshot",
+    );
+
+    // Older records age out, and source comes from the tool's own repository.
+    let mut next = first.clone();
+    tool(&mut next).versions[1].sets.clear();
+    tool(&mut next).versions[0].source = source("acme/tool");
+    let r = review(Some(&first), &next);
+    assert_eq!(r.decision, Decision::Routine, "{:?}", r.reasons);
 }
 
 /// Adding, lifting or rewording a withdrawal each needs a person, with a
@@ -1286,4 +1345,83 @@ fn records_an_older_oyzu_could_not_install_are_rechecked_once() {
     assert_eq!(arm64(&new, "21.0.8"), "resolved");
     assert_eq!(arm64(&new, "21.0.7"), "resolved");
     assert!(attempts.get("core:java", "21.0.8").is_none());
+}
+
+/// Java 21.0.13.1 repairs 21.0.13, and oyzu calls both 21.0.13. The index
+/// moves to the repair, a person reviews it, and a platform the publisher has
+/// not repaired yet keeps its record until it has one.
+#[test]
+fn a_repair_release_replaces_the_records_it_repairs() {
+    let mut f = fixture_with(true, JAVA, TEMURIN);
+    let cfg = f.root.join("config");
+    let text = std::fs::read_to_string(cfg.join("index.toml"))
+        .unwrap()
+        .replace(
+            r#"platforms = ["linux/amd64/gnu"]"#,
+            r#"platforms = ["linux/amd64/gnu", "linux/arm64/gnu"]"#,
+        );
+    std::fs::write(cfg.join("index.toml"), text).unwrap();
+    f.config = Config::load(&cfg).unwrap();
+    let offers = |arch: &str, release: &str| {
+        std::fs::write(f.root.join(format!("temurin-{arch}")), release).unwrap()
+    };
+    let java = |repair: &[u64]| {
+        let mut l = with_java(listing(&[], &[]), &["21.0.13"]);
+        l.tools.get_mut("core:java").unwrap().versions[0].repair = repair.to_vec();
+        l
+    };
+    let urls = |i: &Index| -> Vec<String> {
+        i.tool("oyzu:java").unwrap().versions[0]
+            .sets
+            .iter()
+            .map(|r| {
+                let url = r["urls"][0]["url"].as_str().unwrap();
+                url.split('/').nth(7).unwrap().to_owned()
+            })
+            .collect()
+    };
+    let step = |l, previous, now, attempts| run_with(&f, l, previous, now, attempts, Some("a"));
+
+    offers("amd64", "jdk-21.0.13+9");
+    offers("arm64", "jdk-21.0.13+9");
+    let (first, _, attempts) = step(java(&[]), None, "2026-10-22T00:00:00Z", Attempts::default());
+    assert_eq!(urls(&first), ["jdk-21.0.13+9", "jdk-21.0.13+9"]);
+
+    // Another build without a repair number changes nothing.
+    offers("amd64", "jdk-21.0.13+10");
+    let (same, report, attempts) = step(
+        java(&[]),
+        Some(first.clone()),
+        "2026-10-23T00:00:00Z",
+        attempts,
+    );
+    assert_eq!(report.verified_this_run, 0);
+    assert_eq!(urls(&same), urls(&first));
+
+    // The repair is out for one platform only.
+    offers("amd64", "jdk-21.0.13.1+2");
+    let (half, report, attempts) = step(
+        java(&[1]),
+        Some(first.clone()),
+        "2026-11-18T00:00:00Z",
+        attempts,
+    );
+    assert_eq!(report.verified_this_run, 1);
+    assert_eq!(urls(&half), ["jdk-21.0.13.1+2", "jdk-21.0.13+9"]);
+    let r = review(Some(&first), &half);
+    assert_eq!(r.decision, Decision::Review, "{:?}", r.reasons);
+
+    // The other platform is tried again after the retry days, not daily.
+    offers("arm64", "jdk-21.0.13.1+2");
+    let (wait, report, attempts) = step(java(&[1]), Some(half), "2026-11-19T00:00:00Z", attempts);
+    assert_eq!(report.verified_this_run, 0);
+    let (done, _, attempts) = step(java(&[1]), Some(wait), "2026-11-26T00:00:00Z", attempts);
+    assert_eq!(urls(&done), ["jdk-21.0.13.1+2", "jdk-21.0.13.1+2"]);
+    assert!(attempts.get("core:java", "21.0.13").is_none());
+
+    // Settled: nothing more to check, and an older build never comes back.
+    offers("amd64", "jdk-21.0.13+9");
+    let (last, report, _) = step(java(&[1]), Some(done), "2026-12-24T00:00:00Z", attempts);
+    assert_eq!(report.verified_this_run, 0);
+    assert_eq!(urls(&last), ["jdk-21.0.13.1+2", "jdk-21.0.13.1+2"]);
 }

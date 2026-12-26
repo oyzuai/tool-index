@@ -398,6 +398,55 @@ fn recheck(versions: &[Version], platforms: &[String]) -> Vec<String> {
         .collect()
 }
 
+/// The repair numbers in a Temurin record's download address: `[1]` for
+/// `jdk-21.0.13.1+2`, none for `jdk-21.0.13+9`. None for any other record.
+fn repair_of(record: &Value) -> Option<Vec<u64>> {
+    let urls = record["urls"].as_array()?;
+    urls.iter().filter_map(|u| u["url"].as_str()).find_map(|u| {
+        let (_, rest) = u.split_once("-binaries/releases/download/jdk-")?;
+        crate::versions::java_repair(rest.split_once('/')?.0)
+    })
+}
+
+/// Whether the publisher repaired this version after a record was made, so
+/// the record names an older download.
+fn repaired_since(v: &Version, repairs: &BTreeMap<String, Vec<u64>>) -> bool {
+    let Some(newest) = repairs.get(&v.version) else {
+        return false;
+    };
+    v.withdrawn.is_none()
+        && v.sets
+            .iter()
+            .filter(|r| index::record_verified(r))
+            .any(|r| repair_of(r).is_some_and(|n| n < *newest))
+}
+
+/// Whether a published verified record stays in place of a new one. Only a
+/// verified record of a later repair replaces it.
+fn keeps_published(old: &Value, new: &Value) -> bool {
+    !(index::record_verified(new)
+        && matches!((repair_of(old), repair_of(new)), (Some(o), Some(n)) if n > o))
+}
+
+/// Keep the newest records overall or per release line. Withdrawals and pins
+/// retain their records without counting toward the limit.
+fn keep_records(tool: &mut Tool, keep: usize, core: Option<&crate::config::CoreProvider>) {
+    let mut kept = BTreeMap::new();
+    for v in tool.versions.iter_mut().filter(|v| {
+        !v.sets.is_empty()
+            && v.withdrawn.is_none()
+            && core.is_none_or(|c| !c.pin.contains(&v.version))
+    }) {
+        let line = core.and_then(|c| c.line_of(&v.version)).unwrap_or("");
+        let n = kept.entry(line.to_owned()).or_insert(0);
+        if *n < keep {
+            *n += 1;
+        } else {
+            v.sets.clear();
+        }
+    }
+}
+
 pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
     let cfg = &inputs.config.index;
     let registry_bytes = std::fs::read(&inputs.registry_path)
@@ -449,6 +498,8 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
     let rank_of = |origin: &str| ranks.get(origin).copied().unwrap_or(usize::MAX);
     let mut wants: Vec<Want> = Vec::new();
     let mut sources: BTreeMap<usize, PendingSource> = BTreeMap::new();
+    // Versions whose publisher made a repair release, by tool origin.
+    let mut repairs: BTreeMap<String, BTreeMap<String, Vec<u64>>> = BTreeMap::new();
 
     // Core providers first, so they own their short names (`java`).
     for (provider, core) in &cfg.core {
@@ -503,6 +554,25 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
                     });
                 }
             }
+            // Settled versions the publisher has repaired since.
+            let newest: BTreeMap<String, Vec<u64>> = listed
+                .iter()
+                .filter(|(_, l)| !l.repair.is_empty())
+                .map(|(v, l)| (v.clone(), l.repair.clone()))
+                .collect();
+            for v in versions.iter().filter(|v| repaired_since(v, &newest)) {
+                if !chosen.contains(&v.version) {
+                    chosen.push(v.version.clone());
+                    wants.push(Want {
+                        due: due(&origin, &v.version),
+                        rank: rank_of(&origin),
+                        tool: tools.len(),
+                        tag: v.version.clone(),
+                        version: v.version.clone(),
+                    });
+                }
+            }
+            repairs.insert(origin.clone(), newest);
             sources.insert(tools.len(), PendingSource::Provider(provider.clone()));
         } else {
             for v in &mut versions {
@@ -676,12 +746,15 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
                 if let Some(mut records) = by_version.remove(&v.version) {
                     updated.insert(v.version.clone());
                     // A platform that verified before keeps its published
-                    // record; a retry only fills in the ones that did not.
+                    // record; a retry only fills in the ones that did not. A
+                    // later repair release replaces it, which review stops
+                    // for a person.
                     for r in &mut records {
                         if let Some(old) = v
                             .sets
                             .iter()
                             .find(|o| o["platform"] == r["platform"] && index::record_verified(o))
+                            .filter(|o| keeps_published(o, r))
                         {
                             *r = old.clone();
                         }
@@ -697,6 +770,17 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
                             inputs.now,
                             engine_rev,
                             "this oyzu does not install it on a rechecked platform".into(),
+                        );
+                    } else if repairs
+                        .get(&tool.origin)
+                        .is_some_and(|n| repaired_since(v, n))
+                    {
+                        attempts.failed(
+                            &tool.origin,
+                            &v.version,
+                            inputs.now,
+                            engine_rev,
+                            "a platform has no verified record of the newest repair release".into(),
                         );
                     } else if index::complete(v) {
                         attempts.clear(&tool.origin, &v.version);
@@ -739,7 +823,7 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
         let keep = core
             .and_then(|c| c.keep_records)
             .unwrap_or(cfg.verified.keep_records);
-        tool.keep_records(keep, core);
+        keep_records(tool, keep, core);
         // A source archive goes with the records it backs, and only for a
         // tool that still needs one.
         for v in &mut tool.versions {
@@ -759,7 +843,9 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
                 t.versions.iter().any(|v| {
                     v.version == version
                         && v.withdrawn.is_none()
-                        && (!index::complete(v) || recheckable(origin, v))
+                        && (!index::complete(v)
+                            || recheckable(origin, v)
+                            || repairs.get(origin).is_some_and(|n| repaired_since(v, n)))
                 })
             }) || inputs.only.as_ref().is_some_and(|o| !o.contains(origin))
         });
@@ -813,7 +899,8 @@ pub fn build(inputs: Inputs<'_>) -> Result<(Index, Report, Attempts)> {
 #[cfg(test)]
 mod tests {
     use super::{
-        canonical_id, core_candidates, failure_reason, keep_lines, keep_newest, looks_like_version,
+        canonical_id, core_candidates, failure_reason, keep_lines, keep_newest, keep_records,
+        looks_like_version,
     };
     use crate::config::{CoreProvider, Verified};
     use crate::index::{DateSource, Released, ServingClass, Tool, Version};
@@ -1007,5 +1094,35 @@ mod tests {
             canonical_id("BurntSushi/ripgrep", None),
             "oyzu:burntsushi/ripgrep"
         );
+    }
+
+    #[test]
+    fn pins_keep_records_without_using_the_retention_budget() {
+        for line in [None, Some(2)] {
+            let core: crate::config::CoreProvider = toml::from_str(
+                "names = ['dotnet']\nmax_versions = 1\nverified = true\npin = ['10.0.403', '10.0.400']"
+            ).unwrap();
+            let core = crate::config::CoreProvider { line, ..core };
+            let versions = ["10.0.403", "10.0.402", "10.0.401", "10.0.400"].map(|version| {
+                serde_json::json!({
+                    "version": version,
+                    "released": {"time": "2026-11-01T00:00:00Z", "source": "publisher"},
+                    "sets": [{"tier": "verified", "verified": {"status": "ok"}}]
+                })
+            });
+            let mut tool: Tool = serde_json::from_value(serde_json::json!({
+                "id": "oyzu:dotnet", "origin": "core:dotnet", "serving_class": "direct",
+                "versions": versions
+            }))
+            .unwrap();
+            keep_records(&mut tool, 1, Some(&core));
+            let retained: Vec<_> = tool
+                .versions
+                .iter()
+                .filter(|v| !v.sets.is_empty())
+                .map(|v| v.version.as_str())
+                .collect();
+            assert_eq!(retained, ["10.0.403", "10.0.402", "10.0.400"]);
+        }
     }
 }
