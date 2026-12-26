@@ -4,7 +4,7 @@ use jiff::Timestamp;
 use oyzu_tool_index::attempts::Attempts;
 use oyzu_tool_index::build::{build, Inputs, Report};
 use oyzu_tool_index::config::Config;
-use oyzu_tool_index::index::{verified, DateSource, Index, ServingClass};
+use oyzu_tool_index::index::{verified, DateSource, Index, ServingClass, Tool};
 use oyzu_tool_index::resolve::Oyzu;
 use oyzu_tool_index::review::{review, Decision};
 use oyzu_tool_index::versions::{Listed, Listing, ToolListing};
@@ -109,13 +109,14 @@ for a in "$@"; do
   if [ "$prev" = "--tool" ]; then tool="$a"; fi
   if [ "$prev" = "--version" ]; then
     n="${a#v}"
-    r="{\"tool\":{\"id\":\"aqua:$tool\"},\"version\":{\"requested\":\"$a\",\"normalized\":\"$n\"},\"platform\":\"linux/amd64/gnu\",\"status\":\"resolved\",\"tier\":\"discovery\",\"urls\":[{\"role\":\"artifact\",\"url\":\"https://github.com/acme/tool/releases/download/$a/t.tar.gz\"}]}"
+    r="{\"tool\":{\"id\":\"aqua:$tool\"},\"version\":{\"requested\":\"$a\",\"normalized\":\"$n\"},\"platform\":\"linux/amd64/gnu\",\"status\":\"resolved\",\"tier\":\"discovery\",\"snapshot_digest\":\"SNAPSHOT\",\"urls\":[{\"role\":\"artifact\",\"url\":\"https://github.com/acme/tool/releases/download/$a/t.tar.gz\"}]}"
     if [ -z "$sets" ]; then sets="$r"; else sets="$sets,$r"; fi
   fi
   prev="$a"
 done
 printf '{"format":1,"kind":"artifact-sets","engine":{"name":"oyzu","version":"test","evaluator_digest":"sha256:ee"},"sets":[%s]}' "$sets"
 "#;
+    let script = script.replace("SNAPSHOT", &digest(REGISTRY.as_bytes()));
     std::fs::write(&path, script).unwrap();
     std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
     path
@@ -369,7 +370,7 @@ fn new_tools_hosts_classes_and_changed_records_need_review() {
     assert!(
         r.reasons
             .iter()
-            .any(|x| x.contains("new host, evil.example")),
+            .any(|x| x.contains("new place, evil.example")),
         "{:?}",
         r.reasons
     );
@@ -1135,7 +1136,7 @@ fn a_withdrawal_the_index_does_not_list_is_noted() {
         ["oyzu:nope 1.0.0", "oyzu:tool 9.9.9"]
     );
     assert_eq!(report.withdrawn, 0);
-    let r = review_with(Some(&index), &index, &f.config.withdrawn);
+    let r = review_with(Some(&index), &index, &report.withdrawals_not_indexed);
     assert_eq!(r.decision, Decision::NoChange);
     assert_eq!(r.notes.len(), 2);
     let body = markdown(&r);
@@ -1143,6 +1144,59 @@ fn a_withdrawal_the_index_does_not_list_is_noted() {
         body.contains("config/withdrawn.toml names oyzu:tool 9.9.9, which the index does not list"),
         "{body}"
     );
+}
+
+/// Changes a daily build never makes by itself, each with its reason.
+#[test]
+fn changes_that_are_not_additions_need_review() {
+    let f = fixture(true);
+    let l = listing(&[listed("v1.1.0", None), listed("v1.0.0", None)], &[]);
+    let first = run(&f, l, None, "2026-10-01T00:00:00Z");
+    let because = |change: &dyn Fn(&mut Index), reason: &str| {
+        let mut next = first.clone();
+        change(&mut next);
+        let r = review(Some(&first), &next);
+        assert_eq!(r.decision, Decision::Review, "{reason}");
+        assert!(
+            r.reasons.iter().any(|x| x.contains(reason)),
+            "{:?}",
+            r.reasons
+        );
+    };
+    fn tool(i: &mut Index) -> &mut Tool {
+        i.tools.iter_mut().find(|t| t.id == "oyzu:tool").unwrap()
+    }
+    let source = |repository: &str| {
+        Some(oyzu_tool_index::index::Source {
+            url: format!("https://github.com/{repository}/archive/refs/tags/v1.1.0.tar.gz"),
+            sha256: digest(b"source"),
+            size: 6,
+        })
+    };
+    because(&|i| i.engine["name"] = "other".into(), "engine changed");
+    because(&|i| tool(i).versions.reverse(), "another order");
+    because(&|i| tool(i).versions[0].sets.clear(), "loses its records");
+    because(&|i| tool(i).source_mirror = true, "are mirrored");
+    because(
+        &|i| tool(i).versions[0].source = source("evil/tool"),
+        "source from a new place, github.com/evil/tool",
+    );
+    because(
+        &|i| {
+            let mut v = tool(i).versions[0].clone();
+            v.version = "1.2.0".into();
+            v.sets[0]["snapshot_digest"] = "sha256:00".into();
+            tool(i).versions.insert(0, v);
+        },
+        "another registry snapshot",
+    );
+
+    // Older records age out, and source comes from the tool's own repository.
+    let mut next = first.clone();
+    tool(&mut next).versions[1].sets.clear();
+    tool(&mut next).versions[0].source = source("acme/tool");
+    let r = review(Some(&first), &next);
+    assert_eq!(r.decision, Decision::Routine, "{:?}", r.reasons);
 }
 
 /// Adding, lifting or rewording a withdrawal each needs a person, with a

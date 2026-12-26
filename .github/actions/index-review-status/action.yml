@@ -1,0 +1,42 @@
+# Sets the `index-review` status as the review App, or with the workflow's own
+# token until `app-id` is configured. Used by index-review.yml only.
+name: Set the index-review status
+description: Set the index-review commit status
+inputs:
+  app-id:
+    description: vars.INDEX_REVIEW_APP_ID
+  private-key:
+    description: secrets.INDEX_REVIEW_PRIVATE_KEY
+  sha:
+    description: The commit
+    required: true
+  state:
+    description: pending or success
+    required: true
+  description:
+    description: Shown beside the status
+    required: true
+runs:
+  using: composite
+  steps:
+    - id: app
+      if: inputs.app-id != ''
+      # v3.2.0
+      uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510
+      with:
+        app-id: ${{ inputs.app-id }}
+        private-key: ${{ inputs.private-key }}
+        repositories: ${{ github.event.repository.name }}
+        permission-statuses: write
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+        STATE: ${{ inputs.state }}
+        DESCRIPTION: ${{ inputs.description }}
+        SHA: ${{ inputs.sha }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: |
+        gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
+          -f state="$STATE" -f context=index-review -f description="$DESCRIPTION" \
+          -f target_url="$RUN_URL" > /dev/null
+        echo "$STATE: $DESCRIPTION"

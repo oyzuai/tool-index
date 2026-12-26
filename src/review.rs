@@ -1,6 +1,7 @@
 //! Deciding whether the job's pull request may merge on its own (decided
 //! 2026-10-09): routine version additions for indexed tools merge
-//! automatically; a new tool or a new download host waits for a person.
+//! automatically; a new tool or a new download place (a host, or a repository on
+//! a host that many publishers share) waits for a person.
 //!
 //! Anything else that changes what clients trust also waits: a new registry
 //! snapshot or resolve engine, a changed origin or serving class, a removed tool or
@@ -9,8 +10,9 @@
 //!
 //! The release fields `serial` and `expires` are ignored, so a daily re-stamp
 //! never needs review.
-use crate::config::Withdrawals;
-use crate::index::{record_hosts, record_verified, verified, Index, Tool, Version};
+use crate::index::{
+    place, record_places, record_verified, verified, Index, Tool, Version, TAGGED_SOURCE,
+};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -48,27 +50,28 @@ fn withdrawal_change(id: &str, old: Option<&Version>, new: &Version) -> Option<S
     }
 }
 
-fn hosts(tool: &Tool) -> BTreeSet<String> {
-    tool.versions
-        .iter()
-        .flat_map(|v| &v.sets)
-        .flat_map(record_hosts)
-        .collect()
+fn places(tool: &Tool) -> BTreeSet<String> {
+    let records = tool.versions.iter().flat_map(|v| &v.sets);
+    records.flat_map(record_places).collect()
+}
+
+fn source_places(tool: &Tool) -> BTreeSet<String> {
+    let sources = tool.versions.iter().filter_map(|v| v.source.as_ref());
+    sources.map(|s| place(&s.url)).collect()
 }
 
 pub fn review(previous: Option<&Index>, next: &Index) -> Review {
-    review_with(previous, next, &Withdrawals::default())
+    decide(previous, next)
 }
 
 /// [`review`], also noting withdrawals (`config/withdrawn.toml`) that name a
 /// tool or version `next` does not list: the build ignores them, so a person
 /// should correct or remove the entry.
-pub fn review_with(previous: Option<&Index>, next: &Index, withdrawals: &Withdrawals) -> Review {
+pub fn review_with(previous: Option<&Index>, next: &Index, not_indexed: &[String]) -> Review {
     let mut r = decide(previous, next);
     r.notes.extend(
-        withdrawals
-            .not_indexed(next)
-            .into_iter()
+        not_indexed
+            .iter()
             .map(|w| format!("config/withdrawn.toml names {w}, which the index does not list")),
     );
     r
@@ -122,6 +125,8 @@ fn decide(previous: Option<&Index>, next: &Index) -> Review {
     }
     if prev.engine["evaluator_digest"] != next.engine["evaluator_digest"] {
         reasons.push("the resolve engine's evaluator changed".into());
+    } else if prev.engine != next.engine {
+        reasons.push("the resolve engine changed".into());
     }
     let before: BTreeMap<&str, &Tool> = prev.tools.iter().map(|t| (t.id.as_str(), t)).collect();
     let after: BTreeMap<&str, &Tool> = next.tools.iter().map(|t| (t.id.as_str(), t)).collect();
@@ -145,9 +150,22 @@ fn decide(previous: Option<&Index>, next: &Index) -> Review {
                 old.serving_class, new.serving_class
             ));
         }
-        let old_hosts = hosts(old);
-        for host in hosts(new).difference(&old_hosts) {
-            reasons.push(format!("{id} downloads from a new host, {host}"));
+        if old.source_mirror != new.source_mirror {
+            reasons.push(format!(
+                "{id} changes whether its source archives are mirrored"
+            ));
+        }
+        for p in places(new).difference(&places(old)) {
+            reasons.push(format!("{id} downloads from a new place, {p}"));
+        }
+        // Source comes from where it did, or from the repository whose
+        // releases the tool is downloaded from.
+        let old_places = places(old);
+        for p in source_places(new).difference(&source_places(old)) {
+            let repository = p.strip_suffix(TAGGED_SOURCE);
+            if !repository.is_some_and(|r| old_places.contains(r)) {
+                reasons.push(format!("{id} takes its source from a new place, {p}"));
+            }
         }
         let old_versions: BTreeMap<&str, _> = old
             .versions
@@ -156,6 +174,15 @@ fn decide(previous: Option<&Index>, next: &Index) -> Review {
             .collect();
         let new_versions: BTreeSet<&str> =
             new.versions.iter().map(|v| v.version.as_str()).collect();
+        // Clients read the first version as the newest.
+        let was = old.versions.iter().map(|v| v.version.as_str());
+        let is = new.versions.iter().map(|v| v.version.as_str());
+        if !was
+            .filter(|v| new_versions.contains(v))
+            .eq(is.filter(|v| old_versions.contains_key(v)))
+        {
+            reasons.push(format!("{id} lists its versions in another order"));
+        }
         for v in old_versions.keys().filter(|v| !new_versions.contains(*v)) {
             // Discovery tools keep only their newest versions; dropping the
             // oldest is routine. A verified version disappearing is not.
@@ -165,11 +192,30 @@ fn decide(previous: Option<&Index>, next: &Index) -> Review {
                 reasons.push(format!("{id} {v} is removed while withdrawn"));
             }
         }
+        let mut newer_has_records = false;
         for v in &new.versions {
             let old = old_versions.get(v.version.as_str()).copied();
             if let Some(change) = withdrawal_change(id, old, v) {
                 reasons.push(change);
             }
+            let unlisted = new.origin.starts_with("aqua:")
+                && v.sets
+                    .iter()
+                    .filter(|r| old.is_none_or(|o| !o.sets.contains(r)))
+                    .any(|r| r["snapshot_digest"] != next.snapshot.digest.as_str());
+            if unlisted {
+                reasons.push(format!(
+                    "{id} {} has a record made from another registry snapshot",
+                    v.version
+                ));
+            }
+            if old.is_some_and(|o| !o.sets.is_empty()) && v.sets.is_empty() && !newer_has_records {
+                reasons.push(format!(
+                    "{id} {} loses its records and no newer version has any",
+                    v.version
+                ));
+            }
+            newer_has_records |= !v.sets.is_empty();
             match old {
                 None => {
                     added_versions += 1;
@@ -187,7 +233,7 @@ fn decide(previous: Option<&Index>, next: &Index) -> Review {
                     // them removes information and adds no trust. A platform
                     // that did not reach the verified tier is retried
                     // (`index/attempts.json`), and its new record is judged
-                    // like a new version's: new hosts still need review.
+                    // like a new version's: new places still need review.
                     if v.sets.is_empty() || o.sets == v.sets {
                         continue;
                     }
@@ -242,7 +288,7 @@ pub fn markdown(r: &Review) -> String {
     let mut s = String::new();
     match r.decision {
         Decision::Routine => s.push_str(
-            "Routine update: new versions of tools already in the index, from hosts already in the index. This merges automatically once checks pass.\n\n",
+            "Routine update: new versions of tools already in the index, from places already in the index. This merges automatically once checks pass.\n\n",
         ),
         Decision::Review => s.push_str("This update needs a person to review it before it merges, because:\n\n"),
         Decision::NoChange => s.push_str("No change.\n"),
