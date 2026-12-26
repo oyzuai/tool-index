@@ -1,8 +1,12 @@
-# Tells `Index review` that a review was submitted or dismissed. That workflow
-# runs from main and reads the reviews itself; nothing is decided here.
+# Starts `Index review` when a pull request into main changes, or a review is
+# submitted or dismissed. That workflow runs from main and reads the pull
+# request and its reviews itself; nothing is decided here.
 name: Approval
 
 on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
   pull_request_review:
     types: [submitted, dismissed]
 
