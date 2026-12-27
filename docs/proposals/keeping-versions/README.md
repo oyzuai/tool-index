@@ -93,6 +93,23 @@ An old line isn't a safe line, so oyzu should say when support has ended or a
 version misses security fixes. The dates need a signed file of their own beside
 the index: released oyzu refuses an index with a field it doesn't know.
 
+## Publishing support dates
+
+The unsigned build collects publisher dates from `config/support.toml`,
+Microsoft's .NET release feeds, and the Node.js schedule and release feed.
+It also derives the security update to use for older .NET SDKs and Node.js
+versions. The build proposes `index/support.json` through the existing index
+review. A date that moves earlier or disappears needs a person's approval.
+Published dates need a day from the publisher or an explicit publisher rule
+tied to a dated release. The retention rule can still use replacement dates
+when a publisher gives no support date.
+
+The release job stamps the committed facts with the index's serial and
+expiry, then signs and verifies the optional pair with the main release
+identity. Client warnings are a separate change.
+
+![How support facts reach a release](diagrams/support-dates.svg)
+
 ## What it takes
 
 - #199 added the `oldest` setting and used it for .NET.

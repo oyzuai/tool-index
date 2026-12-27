@@ -286,10 +286,11 @@ environment:
 5. compresses `index.json` with `zstd -19` into `index.json.zst`;
 6. runs `tool-index-release release --dir release` (which checks the compressed copy
    decompresses to exactly `index.json`) and `gh release create
-   index-v<serial> --latest` with the four assets.
+   index-v<serial> --latest` with the four required assets and any valid
+   catalog pairs.
 
-A release has four assets (six with the [plugin catalog](#plugin-catalog)) in one flat directory, the same names a mirror
-such as `index.oyzu.dev` will serve later:
+A release has four required assets in one flat directory. A mirror such as
+`index.oyzu.dev` serves them under the same names:
 
 | Asset | What it is |
 | --- | --- |
@@ -305,6 +306,32 @@ runner, and rejects an expired copy or one with a lower `serial` than it has
 seen. Renaming `release.yml`, signing from another branch or moving the
 repository therefore breaks every client until a CLI release. The exact
 checks are the oyzu client's contract.
+
+## Tool support dates
+
+Releases can also carry [`support.json`](docs/support.schema.json) and
+`support.json.sigstore.json` beside the index. The catalog lists publisher
+end-of-support dates and their sources by canonical tool ID and release line.
+A line is a major or major.minor, according to the publisher. The `fixes`
+map gives the earliest stable release with all known security fixes in the
+same line for each older stable version that misses them. For .NET, this
+follows the publisher's releases and uses the same SDK feature band where
+possible, otherwise the newest fixed SDK in the line. Security updates are recorded
+for .NET and Node.js. A missing file, tool, date, or fix entry means no fact
+is known here. It never means a release is supported or current.
+
+The unsigned daily build combines `config/support.toml` with the .NET and
+Node.js publisher feeds and proposes `index/support.json` for review. A date
+moving earlier or disappearing, a new source, or a change to an existing
+update recommendation needs a person. The release step stamps the committed
+facts with the index's `serial` and `expires` and verifies the support bundle
+under the same signing identity. A failed refresh preserves the previous
+facts. A failed release step omits the optional pair.
+
+Mirrors can serve both files at their original paths beside the index. Copy
+their exact bytes from the same release and switch the pair along with that
+release. Mirrors that serve only the required files still support existing
+clients, which continue to request their usual asset names.
 
 ## Plugin catalog
 
@@ -446,11 +473,11 @@ cp index/NOTICE release/
 $R release --dir release --dry-run           # lists index.json.sigstore.json as missing until cosign signs
 $R plugins generate --index release/index.json --out release/plugins.json   # empty catalog, same serial
 $R plugins check --file release/plugins.json --index release/index.json
-tests/plugin-catalog.sh                      # the plugin workflow steps with a fake cosign and GHCR
+tests/plugin-catalog.sh                      # optional catalog workflow steps with fake cosign and GHCR
 ```
 
-Signing the original `index.json` and `plugins.json` needs the workflow's OIDC
-identity; clients do not accept a local human signature for those assets.
+Signing `index.json`, `plugins.json` and `support.json` needs the workflow's
+OIDC identity.
 The separately approved [maintainer-local Preview catalog](#maintainer-local-preview-catalog)
 uses its own exact human identity and metadata destination.
 
@@ -461,8 +488,8 @@ ignoring the stamp, and the release check (assets present, unexpired, and a
 bundle naming `index.json`'s exact bytes), and the plugin catalog (the canonical examples and
 invalid cases against the port, empty and non-empty generation, the content digest across
 re-signs, catalog-last filtering, review of sensitive changes, and a catalog that cannot stop
-the tools release). `tests/plugin-catalog.sh` runs the workflow's plugin steps end to end with
-a fake cosign and a fake GHCR.
+the tools release). `tests/plugin-catalog.sh` runs both optional catalog steps with a fake
+cosign and a fake GHCR. The support checks use Python's `jsonschema` to validate the release file.
 
 ## Repository setup
 

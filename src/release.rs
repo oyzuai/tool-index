@@ -12,8 +12,10 @@
 //! `plugins.json.sigstore.json` (see `crate::plugins`). They are optional and
 //! never stop the tools release: a pair that is missing, unsigned for this
 //! `index.json`, expired or invalid is left out of the plan with the reason.
+//! The optional support catalog also carries the index's exact expiry.
 use crate::index::Index;
 use crate::plugins;
+use crate::support;
 use anyhow::{bail, ensure, Context, Result};
 use base64::Engine as _;
 use jiff::Timestamp;
@@ -102,12 +104,13 @@ pub fn plan(dir: &Path, now: Timestamp, dry_run: bool) -> Result<Plan> {
         bail!("{} is missing {}", dir.display(), missing.join(", "));
     }
     let plugins = plugins_plan(dir, serial, now, dry_run, &mut assets, &mut missing);
+    add_support_assets(dir, serial, &expires, &mut assets);
     let tag = format!("index-v{serial}");
     let files: Vec<String> = ASSETS
         .iter()
         .copied()
         .chain(
-            [PLUGINS, PLUGINS_BUNDLE]
+            [PLUGINS, PLUGINS_BUNDLE, support::FILE, support::BUNDLE]
                 .into_iter()
                 .filter(|n| assets.iter().any(|a| a.name == *n)),
         )
@@ -126,6 +129,33 @@ pub fn plan(dir: &Path, now: Timestamp, dry_run: bool) -> Result<Plan> {
         plugins,
         dry_run,
     })
+}
+
+/// The support pair follows the stamped index's serial and expiry. As with
+/// plugins, the step verifies the signature and the plan checks its subject.
+fn add_support_assets(dir: &Path, serial: u64, expires: &str, assets: &mut Vec<Asset>) {
+    let catalog = dir.join(support::FILE);
+    let bundle = dir.join(support::BUNDLE);
+    if !catalog.is_file() || !bundle.is_file() {
+        return;
+    }
+    let pair = || -> Result<_> {
+        let catalog = support::read_bounded(&catalog, support::MAX_BYTES)?;
+        let bundle = support::read_bounded(&bundle, support::MAX_BYTES)?;
+        support::Catalog::check_release(&catalog, serial, expires)?;
+        check_bundle_for(&bundle, &catalog, support::FILE)?;
+        Ok([
+            (support::FILE, catalog.len()),
+            (support::BUNDLE, bundle.len()),
+        ])
+    };
+    match pair() {
+        Ok(pair) => assets.extend(pair.map(|(name, bytes)| Asset {
+            name: name.into(),
+            bytes: bytes as u64,
+        })),
+        Err(error) => eprintln!("support.json omitted from release: {error:#}"),
+    }
 }
 
 /// Adds `plugins.json` and its bundle to the plan when both belong to this

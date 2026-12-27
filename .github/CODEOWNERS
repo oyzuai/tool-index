@@ -16,6 +16,8 @@
 /src/release.rs @micahlmartin
 /src/serial.rs @micahlmartin
 /src/stamp.rs @micahlmartin
+/src/support.rs @micahlmartin
+/config/support.toml @micahlmartin
 # Changes how all of the above are built or merged.
 /.cargo/ @micahlmartin
 /rust-toolchain @micahlmartin

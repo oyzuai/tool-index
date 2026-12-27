@@ -131,6 +131,9 @@ jobs:
       - name: Plugin catalog
         run: .github/scripts/plugin-catalog.sh
 
+      - name: Support catalog
+        run: .github/scripts/support-catalog.sh
+
       - name: Check the release assets
         id: plan
         run: |

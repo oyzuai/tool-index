@@ -31,8 +31,8 @@ fn support_dates_have_no_effect_on_index_bytes() {
     let listing = json!({
         "listed_at": "2026-12-27T00:00:00Z",
         "tools": {
-            "core:go": {"source":"test", "versions":[{"version":"1.22.1"},{"version":"1.26.1"}]},
-            "core:zig": {"source":"test", "versions":[{"version":"0.15.1"}]}
+            "core:go": {"source":"test", "versions":[{"version":"1.22.1", "prerelease":false},{"version":"1.26.1", "prerelease":false}]},
+            "core:zig": {"source":"test", "versions":[{"version":"0.15.1", "prerelease":false}]}
         }
     });
     fs::write(root.join("listing.json"), listing.to_string()).unwrap();
@@ -41,12 +41,23 @@ fn support_dates_have_no_effect_on_index_bytes() {
         let run = Command::new(tool)
             .current_dir(root)
             .args([
-                "build", "--work", ".", "--listing", "listing.json", "--no-verify",
-                "--now", "2026-12-27T00:00:00Z", "--out", out,
+                "build",
+                "--work",
+                ".",
+                "--listing",
+                "listing.json",
+                "--now",
+                "2026-12-27T00:00:00Z",
+                "--out",
+                out,
             ])
             .output()
             .unwrap();
-        assert!(run.status.success(), "{}", String::from_utf8_lossy(&run.stderr));
+        assert!(
+            run.status.success(),
+            "{}",
+            String::from_utf8_lossy(&run.stderr)
+        );
     };
     let tool = std::path::Path::new(env!("CARGO_BIN_EXE_tool-index"));
     build(tool, "without");
@@ -63,22 +74,45 @@ source = "https://example.com/go-fixture"
     )
     .unwrap();
     build(tool, "with");
-    assert_eq!(fs::read(root.join("without/index.json")).unwrap(), fs::read(root.join("with/index.json")).unwrap());
+    assert_eq!(
+        fs::read(root.join("without/index.json")).unwrap(),
+        fs::read(root.join("with/index.json")).unwrap()
+    );
     if let Some(base) = std::env::var_os("BASE_TOOL_INDEX") {
         build(std::path::Path::new(&base), "base");
-        assert_eq!(fs::read(root.join("base/index.json")).unwrap(), fs::read(root.join("with/index.json")).unwrap());
+        assert_eq!(
+            fs::read(root.join("base/index.json")).unwrap(),
+            fs::read(root.join("with/index.json")).unwrap()
+        );
     }
     let support: Value = serde_json::from_slice(
-        &fs::read(root.join("with/support.json")).expect("build must write a separate support catalog"),
+        &fs::read(root.join("with/support.json"))
+            .expect("build must write a separate support catalog"),
     )
     .unwrap();
-    assert_eq!(support["tools"]["oyzu:go"]["lines"]["1.22"]["ends"], "2025-02-11");
-    assert_eq!(support["tools"]["oyzu:go"]["lines"]["1.26"]["ends"], "2027-02-11");
-    assert!(support["tools"].get("oyzu:zig").is_none(), "a tool without dates is absent");
+    assert_eq!(
+        support["tools"]["oyzu:go"]["lines"]["1.22"]["ends"],
+        "2025-02-11"
+    );
+    assert_eq!(
+        support["tools"]["oyzu:go"]["lines"]["1.26"]["ends"],
+        "2027-02-11"
+    );
+    assert!(
+        support["tools"].get("oyzu:zig").is_none(),
+        "a tool without dates is absent"
+    );
 
     fs::write(config.join("support.toml"), "this is broken TOML").unwrap();
     build(tool, "with");
-    assert_eq!(fs::read(root.join("without/index.json")).unwrap(), fs::read(root.join("with/index.json")).unwrap());
-    let after_failure: Value = serde_json::from_slice(&fs::read(root.join("with/support.json")).unwrap()).unwrap();
-    assert_eq!(support, after_failure, "failed collection leaves committed facts in place");
+    assert_eq!(
+        fs::read(root.join("without/index.json")).unwrap(),
+        fs::read(root.join("with/index.json")).unwrap()
+    );
+    let after_failure: Value =
+        serde_json::from_slice(&fs::read(root.join("with/support.json")).unwrap()).unwrap();
+    assert_eq!(
+        support, after_failure,
+        "failed collection leaves committed facts in place"
+    );
 }

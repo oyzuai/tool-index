@@ -40,15 +40,15 @@ printf '%s\n' '{"format":1,"tools":{"oyzu:go":{"lines":{"1.22":{"ends":"2025-02-
 "$tool" plugins statement --file "$RELEASE_DIR/plugins.json" > "$work/plugins-statement.json"
 "$COSIGN" attest-blob --yes --statement "$work/plugins-statement.json" \
   --bundle "$RELEASE_DIR/plugins.json.sigstore.json" "$RELEASE_DIR/plugins.json"
-assets() { "$tool" release --dry-run --dir "$RELEASE_DIR" --now "$now" | jq -c '[.assets[].name]'; }
-original=$(assets)
+plan() { "$tool" release --dry-run --dir "$RELEASE_DIR" --now "$now"; }
+original=$(plan)
 cp "$RELEASE_DIR/index.json" "$work/index.before"
 cp "$RELEASE_DIR/plugins.json" "$work/plugins.before"
 cp "$RELEASE_DIR/plugins.json.sigstore.json" "$work/plugins-bundle.before"
 step=$root/.github/scripts/support-catalog.sh
 
 "$step"
-[[ $(assets) = '["index.json","plugins.json","plugins.json.sigstore.json","support.json","support.json.sigstore.json"]' ]]
+[[ $(plan | jq -c '[.assets[].name]') = '["index.json","plugins.json","plugins.json.sigstore.json","support.json","support.json.sigstore.json"]' ]]
 jq -e --slurpfile index "$RELEASE_DIR/index.json" '.serial == $index[0].serial and .expires == $index[0].expires' \
   "$RELEASE_DIR/support.json" > /dev/null
 python3 - "$root/docs/support.schema.json" "$RELEASE_DIR/support.json" <<'PY'
@@ -63,20 +63,22 @@ Draft202012Validator(schema, format_checker=FormatChecker()).validate(catalog)
 PY
 
 mv "$RELEASE_DIR/support.json.sigstore.json" "$work/bundle"
-[[ $(assets) = "$original" ]]
+[[ $(plan) = "$original" ]]
 mv "$work/bundle" "$RELEASE_DIR/support.json.sigstore.json"
 jq '.serial += 1' "$RELEASE_DIR/support.json" > "$work/tampered"
 mv "$work/tampered" "$RELEASE_DIR/support.json"
-[[ $(assets) = "$original" ]]
+[[ $(plan) = "$original" ]]
 
 for mode in FAKE_VERIFY_FAILS FAKE_HANG; do
+  start=$SECONDS
   env "$mode=1" "$step"
+  [[ $((SECONDS - start)) -lt 15 ]]
   [[ ! -e "$RELEASE_DIR/support.json" && ! -e "$RELEASE_DIR/support.json.sigstore.json" ]]
-  [[ $(assets) = "$original" ]]
+  [[ $(plan) = "$original" ]]
 done
 mv "$SUPPORT_SOURCE" "$work/committed"
 "$step"
-[[ $(assets) = "$original" ]]
+[[ $(plan) = "$original" ]]
 cmp "$work/index.before" "$RELEASE_DIR/index.json"
 cmp "$work/plugins.before" "$RELEASE_DIR/plugins.json"
 cmp "$work/plugins-bundle.before" "$RELEASE_DIR/plugins.json.sigstore.json"
