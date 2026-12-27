@@ -377,6 +377,15 @@ leaves `content_digest` (the SHA-256 of the RFC 8785 canonical JSON of
 `content`) unchanged when the content is, so clients see an envelope refresh,
 not a change.
 
+**Roles and older readers.** An oyzu that doesn't know a role refuses the whole
+catalog, not only that entry. 0.2.0 to 0.2.3 know only `builder`. 0.2.4 and
+0.2.5 also know `publisher`. 0.3.0 and later know `deployer` too. With
+`publisher` listed, 0.2.0 to 0.2.3 stop on a new machine with
+`PLUGIN_CATALOG_UNAVAILABLE ... unknown variant`; a machine with a saved catalog
+goes on with that copy until it expires. `oyzu self update` fixes it from 0.2.1
+on; 0.2.0 needs the install script. `oyzu deploy` doesn't read the catalog, so
+don't list a deployer before it does.
+
 **Catalog last.** Listing a release in `config/plugins.toml` does not
 advertise it. `.github/scripts/plugin-availability.sh` keeps a release only
 when its OCI release root is fetchable anonymously from GHCR by its digest and
