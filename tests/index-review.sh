@@ -72,3 +72,27 @@ start; echo y > src/other.rs; git add .; git commit -qm other
 git checkout -q main; index 2.0.0 1.0.0 > index/index.json; git commit -qam newer
 git -C "$work/main" pull -q
 git checkout -q pull; echo z > src/more.rs; expect "an older branch" success
+
+support() { # date source target
+  jq -n --arg ends "$1" --arg source "$2" --arg target "$3" '{format: 1,
+    tools: {"oyzu:node": {lines: {"22": {$ends, $source}}, fixes: {"22.1.0": $target}}}}'
+}
+publisher=https://nodejs.org/en/about/previous-releases
+git checkout -q main
+support 2027-04-30 "$publisher" 22.2.0 > index/support.json
+git add index/support.json; git commit -qm 'base support dates'
+git -C "$work/main" pull -q
+
+start; support 2027-04-29 "$publisher" 22.2.0 > index/support.json
+expect 'support date moves earlier' pending
+grep -q 'ends earlier' "$work/log"
+start; git rm -q index/support.json; expect 'support date disappears' pending
+grep -q 'end date disappears' "$work/log"
+start; support 2027-05-01 "$publisher" 22.2.0 > index/support.json
+expect 'support date moves later' success
+start; support 2027-04-30 "https://example.org/advisories" 22.2.0 > index/support.json
+expect 'support date has a new source' pending
+grep -q 'changes support source' "$work/log"
+start; support 2027-04-30 "$publisher" 22.3.0 > index/support.json
+expect 'security update recommendation changes' pending
+grep -q 'changes security update' "$work/log"
