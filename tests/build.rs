@@ -494,7 +494,11 @@ fn zig_provider_backfills_retained_minor_lines_without_replacing_aqua() {
     // the two newer minors; its third patch waits under the existing policy.
     let v = zig.versions.iter().find(|v| v.version == "0.15.2").unwrap();
     assert_eq!(v.sets.len(), 4);
-    for platform in ["linux/amd64/gnu", "darwin/amd64/native", "windows/amd64/msvc"] {
+    for platform in [
+        "linux/amd64/gnu",
+        "darwin/amd64/native",
+        "windows/amd64/msvc",
+    ] {
         let record = v.sets.iter().find(|r| r["platform"] == platform).unwrap();
         assert_eq!(record["tool"]["id"], "core:zig");
         assert_eq!(record["tier"], "verified");

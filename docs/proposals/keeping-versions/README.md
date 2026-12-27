@@ -112,8 +112,7 @@ the index: released oyzu refuses an index with a field it doesn't know.
 
 ## Decided
 
-Two years, chosen by the project's coordinator on 27 December 2026; Micah can
-change it. One year would drop Node.js 18 now and .NET 8 in November 2027.
+At least two years, decided by the maintainer on 27 December 2026. One year would drop Node.js 18 now and .NET 8 in November 2027.
 Three years would add .NET 6 and 7.
 
 ## Sources
