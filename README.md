@@ -321,10 +321,12 @@ for .NET and Node.js. A missing file, tool, date, or fix entry means no fact
 is known here. It never means a release is supported or current.
 
 The unsigned daily build combines `config/support.toml` with the .NET and
-Node.js publisher feeds and proposes `index/support.json` for review. A date
-moving earlier or disappearing, a new source, or a change to an existing
-update recommendation needs a person. The release step stamps the committed
-facts with the index's `serial` and `expires` and verifies the support bundle
+Node.js publisher feeds and proposes `index/support.json` for review. A later
+date, a different fragment on a page already known for the tool, and a higher
+version in an existing update recommendation are routine. An earlier or
+missing date, a new page, or a lower or removed recommendation needs a person.
+The release step stamps the committed facts with the index's `serial` and
+`expires` and verifies the support bundle
 under the same signing identity. A failed refresh preserves the previous
 facts. A failed release step omits the optional pair.
 

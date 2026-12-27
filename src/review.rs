@@ -13,7 +13,7 @@
 use crate::index::{
     place, record_places, record_verified, verified, Index, Tool, Version, TAGGED_SOURCE,
 };
-use crate::support::Catalog;
+use crate::support::{self, Catalog};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -78,6 +78,10 @@ pub fn review_with(previous: Option<&Index>, next: &Index, not_indexed: &[String
     r
 }
 
+fn support_page(source: &str) -> &str {
+    source.split_once('#').map_or(source, |(page, _)| page)
+}
+
 /// Review committed support facts using the same decision as the tools index.
 pub fn support_changes(r: &mut Review, previous: Option<&Catalog>, next: Option<&Catalog>) {
     if previous == next {
@@ -100,7 +104,7 @@ pub fn support_changes(r: &mut Review, previous: Option<&Catalog>, next: Option<
                             before.ends, after.ends
                         ));
                     }
-                    if after.source != before.source {
+                    if support_page(&after.source) != support_page(&before.source) {
                         r.reasons.push(format!(
                             "{id} {line} changes support source to {}",
                             after.source
@@ -111,9 +115,17 @@ pub fn support_changes(r: &mut Review, previous: Option<&Catalog>, next: Option<
         }
         for (version, before) in &old.fixes {
             match new.and_then(|tool| tool.fixes.get(version)) {
-                Some(after) if after != before => r.reasons.push(format!(
-                    "{id} {version} changes security update from {before} to {after}"
-                )),
+                Some(after) if after != before => {
+                    let advances = matches!(
+                        (support::version(before), support::version(after)),
+                        (Some(before), Some(after)) if after > before
+                    );
+                    if !advances {
+                        r.reasons.push(format!(
+                            "{id} {version} changes security update from {before} to {after}"
+                        ));
+                    }
+                }
                 None => r.reasons.push(format!(
                     "{id} {version} loses the recommendation to update to {before}"
                 )),
@@ -126,11 +138,11 @@ pub fn support_changes(r: &mut Review, previous: Option<&Catalog>, next: Option<
         let sources: BTreeSet<_> = old
             .into_iter()
             .flat_map(|tool| tool.lines.values())
-            .map(|date| &date.source)
+            .map(|date| support_page(&date.source))
             .collect();
         for (line, date) in &new.lines {
             if old.is_none_or(|tool| !tool.lines.contains_key(line))
-                && !sources.contains(&date.source)
+                && !sources.contains(support_page(&date.source))
             {
                 r.reasons.push(format!(
                     "{id} {line} has a new support source, {}",
