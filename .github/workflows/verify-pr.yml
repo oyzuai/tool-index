@@ -21,12 +21,12 @@ concurrency:
 jobs:
   verify:
     needs: public-oyzu
+    # A skipped required job counts as success, so check the dependency here.
     if: always()
     runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
-      # A skipped required job counts as success, so check the dependency here.
       - name: Require public Oyzu
         env:
           PUBLIC_OYZU_RESULT: ${{ needs.public-oyzu.result }}
