@@ -74,19 +74,21 @@ expires_days = 14
 [core.java]
 # Eclipse Temurin JDK. oyzu installs it for linux/amd64/gnu,
 # linux/arm64/gnu, darwin/arm64/native and windows/amd64/msvc; other
-# platforms get `unsupported` records.
-# All discovered lines stay until #184 sets Java's oldest line.
+# platforms get `unsupported` records. Every line since 11 stays, and a version
+# keeps its records for good, so a project can stay on an older patch. Java 8
+# waits for an oyzu that can install it.
 names = ["java"]
 max_versions = 50
 verified = true
 line = 1
-keep_records = 3
+oldest = "11"
+keep_records = 50
 
 # Node.js from nodejs.org/dist, the archives `oyzu install node` uses,
 # verified against each release's SHASUMS256.txt. Lines are majors; 22.x and
-# the newer LTS lines are what `lts` and `lts/<codename>` select.
-# Keep 18 for projects that pin it. Support ended 2025-04-30.
-# https://github.com/nodejs/Release/blob/main/schedule.json
+# the newer LTS lines are what `lts` and `lts/<codename>` select. Every major
+# since 18 stays: `.nvmrc` files and `engines.node` often still say 18 or 20,
+# and the CLI selects from a major only through the index.
 [core.node]
 names = ["node"]
 max_versions = 30
@@ -217,9 +219,8 @@ names = ["tailscale"]
 max_versions = 20
 verified = true
 
-# npm and pnpm from the npm registry. Lines are majors.
-# Keep npm 9 for Node.js 18, whose support ended 2025-04-30.
-# https://github.com/nodejs/Release/blob/main/schedule.json
+# npm and pnpm from the npm registry. Lines are majors, kept back to the ones
+# that Node 18 projects use.
 [core.npm]
 names = ["npm"]
 max_versions = 30
@@ -228,8 +229,6 @@ line = 1
 oldest = "9"
 keep_records = 3
 
-# Keep pnpm 8 for Node.js 18, whose support ended 2025-04-30.
-# https://github.com/nodejs/Release/blob/main/schedule.json
 [core.pnpm]
 names = ["pnpm"]
 max_versions = 30

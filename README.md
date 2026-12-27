@@ -111,8 +111,7 @@ breaks, and the index cannot expire for that reason.
   records even when newer lines release more often. Managed clients resolve
   these providers only from their records; standalone clients prefer them.
   A provider with `line` must set `oldest` to keep every line back to the one
-  it names. Java temporarily keeps all discovered lines until #184 sets its
-  oldest line. A new line leaves the older lines in place. Raising `oldest`
+  it names. A new line leaves the older lines in place. Raising `oldest`
   requires a reviewed change at least two years after publisher support ends.
   Where the publisher gives no date, use the release date of the next line.
   See [the retention proposal](docs/proposals/keeping-versions/README.md).
