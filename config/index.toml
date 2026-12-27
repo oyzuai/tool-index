@@ -67,9 +67,10 @@ expires_days = 14
 # under the `oyzu:` id with origin `core:<name>`.
 #
 # `line = N`: the first N version components name a release line. Then
-# `max_versions`, the backfill and `keep_records` count per line, and `lines`
-# keeps the newest lines, so `java@21` or `node@lts` finds verified records
-# even when newer lines have more releases.
+# `max_versions`, the backfill and `keep_records` count per line. `oldest`
+# names the first line kept. Raise it only by a reviewed change, at least
+# two years after the publisher stops supporting that line. If the publisher
+# gives no support date, use the date the next line was released.
 [core.java]
 # Eclipse Temurin JDK. oyzu installs it for linux/amd64/gnu,
 # linux/arm64/gnu, darwin/arm64/native and windows/amd64/msvc; other
@@ -98,12 +99,14 @@ keep_records = 3
 
 # Go from go.dev/dl, verified against each archive's `.sha256` sidecar. Lines
 # are minors (1.25); Go supports the newest two.
+# Keep 1.22. Support ended 2025-02-11 with Go 1.24; 1.21 ended 2024-08-13.
+# https://go.dev/doc/devel/release#go1.24.0
 [core.go]
 names = ["go"]
 max_versions = 30
 verified = true
 line = 2
-lines = 4
+oldest = "1.22"
 keep_records = 3
 
 # .NET SDK archives from Microsoft's release feed, checked against SHA-512.
@@ -111,6 +114,8 @@ keep_records = 3
 # The CLI installs an SDK only from a record here, and a project's global.json
 # often names an old one, so every stable SDK since 8.0.100 gets records
 # (8.0 has 89, the most of any line).
+# .NET 8.0 support ended 2026-11-10.
+# https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json
 [core.dotnet]
 names = ["dotnet"]
 max_versions = 120
@@ -124,12 +129,15 @@ keep_records = 120
 # builds), verified against the release's SHA256SUMS. Lines are minors (3.13).
 # The publisher's current release carries one patch per minor; earlier
 # patches keep the records they were verified with.
+# Keep 3.9. Support ended 2025-10-31. The older patch listing in #185
+# will extend this to 3.8.
+# https://www.python.org/downloads/release/python-390/
 [core.python]
 names = ["python"]
 max_versions = 30
 verified = true
 line = 2
-lines = 6
+oldest = "3.9"
 keep_records = 3
 
 # Oyzu's other archive providers, Maven through Rust below: each record names
@@ -137,51 +145,62 @@ keep_records = 3
 # publisher's published checksum by `oyzu tools evidence --provider`.
 #
 # Apache Maven from archive.apache.org. Lines are minors (3.9).
+# Keep 3.8. Apache lists it as end-of-life and dates its last release
+# (3.8.9) to 2025-06-14.
+# https://maven.apache.org/docs/history.html
 [core.maven]
 names = ["maven"]
 max_versions = 20
 verified = true
 line = 2
-lines = 3
+oldest = "3.8"
 keep_records = 3
 
 # Apache Ant from archive.apache.org/dist/ant/binaries. Lines are minors
 # (1.10); the CLI's native Java builds lock 1.10.18 by default.
+# Keep 1.9. Apache declared it end-of-life on 2024-06-19.
+# https://ant.apache.org/antnews.html
 [core.ant]
 names = ["ant"]
 max_versions = 20
 verified = true
 line = 2
-lines = 2
+oldest = "1.9"
 keep_records = 3
 
 # Gradle from services.gradle.org. Lines are majors.
+# Keep 7. Support ended 2025-07-31 when Gradle 9.0 came out.
+# https://docs.gradle.org/current/userguide/feature_lifecycle.html#eol_support
+# https://gradle.org/releases/#9.0.0
 [core.gradle]
 names = ["gradle"]
 max_versions = 30
 verified = true
 line = 1
-lines = 3
+oldest = "7"
 keep_records = 3
 
-# Helm from get.helm.sh; versions are helm/helm's release tags. Lines are
-# minors.
+# Helm from get.helm.sh, listed by minor. Keep 3.16 because 3.17 replaced it
+# on 2025-01-15. The Helm 3 series receives security fixes until 2027-02-10.
+# https://github.com/helm/helm/releases/tag/v3.17.0
+# https://helm.sh/blog/helm-v3-end-of-life/
 [core.helm]
 names = ["helm"]
 max_versions = 20
 verified = true
 line = 2
-lines = 4
+oldest = "3.16"
 keep_records = 3
 
-# kubectl from dl.k8s.io; versions are kubernetes/kubernetes release tags. Lines are minors; the
-# newest four cover Kubernetes' supported releases and version skew.
+# kubectl from dl.k8s.io, listed by Kubernetes minor and kept for version skew.
+# Keep 1.29, whose support ended 2025-02-28. 1.28 ended 2024-10-22.
+# https://kubernetes.io/releases/patch-releases/
 [core.kubectl]
 names = ["kubectl"]
 max_versions = 20
 verified = true
 line = 2
-lines = 4
+oldest = "1.29"
 keep_records = 3
 
 # k3d from its GitHub releases.
@@ -223,20 +242,24 @@ keep_records = 3
 # Rust toolchains from static.rust-lang.org: each record carries the
 # component tarballs the CLI installs, with the sha256 the release's channel
 # manifest gives them. Versions are rust-lang/rust release tags.
+# Keep 1.83 because Rust 1.84 replaced it on 2025-01-09.
+# https://blog.rust-lang.org/2025/01/09/Rust-1.84.0/
 [core.rust]
 names = ["rust"]
 max_versions = 20
 verified = true
+line = 2
+oldest = "1.83"
+keep_records = 3
 
-# Stable Zig releases from ziglang.org/download/index.json. Lines are minors;
-# keep the newest three so a newer minor cannot consume all the backfill.
-# This includes the selected 0.15.2 compiler alongside 0.16 and 0.17 today.
-# The client supports Intel macOS and
-# Linux amd64 GNU only; other configured platforms keep unsupported records.
+# Stable Zig releases by minor. Keep 0.13 because 0.14 replaced it on
+# 2025-03-05. The client supports Linux amd64 GNU, Intel macOS and
+# Windows amd64 MSVC. Other configured platforms keep unsupported records.
+# https://ziglang.org/download/index.json
 [core.zig]
 names = ["zig"]
 max_versions = 30
 verified = true
 line = 2
-lines = 3
+oldest = "0.13"
 keep_records = 3

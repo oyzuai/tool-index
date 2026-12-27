@@ -107,19 +107,22 @@ breaks, and the index cannot expire for that reason.
   ships them); the other configured platforms get
   `unsupported` records. With `line = N`, versions, the backfill and the
   records kept count per release line (Node, Java, Gradle, npm and pnpm by
-  major; Go, .NET, Python, Zig, Maven, Ant, Helm and kubectl by minor), so `node@lts` or `java@21` finds verified
+  major; Go, .NET, Python, Zig, Maven, Ant, Helm, kubectl and Rust by minor), so `node@lts` or `java@21` finds verified
   records even when newer lines release more often. Managed clients resolve
   these providers only from their records; standalone clients prefer them.
-  `lines` keeps the newest lines; `oldest` keeps every line back to the one it
-  names, so a new major never pushes one out (Java 11, Node 18, npm 9, pnpm 8 and
-  .NET 8.0). A provider with `line` can set its
-  own `backfill`: .NET sets both, so every stable SDK since 8.0.100 has records,
+  A provider with `line` must set `oldest` to keep every line back to the one
+  it names. A new line leaves the older lines in place. Raising `oldest`
+  requires a reviewed change at least two years after publisher support ends.
+  Where the publisher gives no date, use the release date of the next line.
+  See [the retention proposal](docs/proposals/keeping-versions/README.md).
+  A provider with `line` can also set its own `backfill`. .NET does this so
+  every stable SDK since 8.0.100 has records,
   because the CLI installs an SDK only from a record and a project's
   `global.json` often names an old one.
   Core providers with `verified = true` can `pin` exact `MAJOR.MINOR.PATCH` releases for backfill and retention beyond version, line and record limits.
-  Zig currently admits Intel macOS and Linux amd64 GNU only; the remaining
-  configured targets keep explicit unsupported records. Its newest three
-  minor lines each receive the existing backfill and retain three versions
+  Zig admits Linux amd64 GNU, Intel macOS and Windows amd64 MSVC. The remaining
+  configured targets keep explicit unsupported records. Each minor line
+  from 0.13 onward receives the existing backfill and retains three versions
   of records. The native `oyzu:zig` / `core:zig` entry is distinct from the
   existing `oyzu:ziglang/zig` / `aqua:ziglang/zig` discovery entry; adding the
   native provider does not rename or promote the registry entry.

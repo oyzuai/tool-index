@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="system-ui, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+<title id="t">Release lines before and after naming the oldest line</title>
+<desc id="d">The old policy kept the newest three .NET lines, six Node lines and four Helm lines. It left out .NET 8, Node 20 and 18 and all of Helm 3. The new policy keeps every line back to a named oldest one, starting at 3.16 for Helm.</desc>
+<rect width="860" height="400" fill="#fff"/>
+<g fill="#1f2937">
+<text x="24" y="32" font-size="17" font-weight="600">Before: only the newest few lines</text>
+<text x="24" y="222" font-size="17" font-weight="600">After: every line back to a named oldest one</text>
+<g id="names"><text x="24" y="70">.NET</text><text x="24" y="112">Node.js</text><text x="24" y="154">Helm</text></g>
+<text x="24" y="260">.NET</text><text x="24" y="302">Node.js</text><text x="24" y="344">Helm</text>
+</g>
+<g text-anchor="middle">
+<g fill="#d1fae5" stroke="#047857"><rect x="110" y="50" width="70" height="30"/><rect x="190" y="50" width="70" height="30"/><rect x="270" y="50" width="70" height="30"/>
+<rect x="110" y="92" width="70" height="30"/><rect x="190" y="92" width="70" height="30"/><rect x="270" y="92" width="70" height="30"/><rect x="350" y="92" width="70" height="30"/><rect x="430" y="92" width="70" height="30"/><rect x="510" y="92" width="70" height="30"/>
+<rect x="110" y="134" width="70" height="30"/><rect x="190" y="134" width="70" height="30"/><rect x="270" y="134" width="70" height="30"/><rect x="350" y="134" width="70" height="30"/>
+<rect x="110" y="240" width="70" height="30"/><rect x="190" y="240" width="70" height="30"/><rect x="270" y="240" width="70" height="30"/><rect x="350" y="240" width="70" height="30"/>
+<rect x="110" y="282" width="390" height="30"/><rect x="510" y="282" width="70" height="30"/><rect x="590" y="282" width="70" height="30"/><rect x="670" y="282" width="70" height="30"/>
+<rect x="110" y="324" width="310" height="30"/><rect x="430" y="324" width="70" height="30"/></g>
+<g fill="#fff" stroke="#b91c1c" stroke-dasharray="4 3"><rect x="350" y="50" width="70" height="30"/><rect x="590" y="92" width="70" height="30"/><rect x="670" y="92" width="70" height="30"/><rect x="430" y="134" width="70" height="30"/></g>
+<g fill="#064e3b"><text x="145" y="70">11.0</text><text x="225" y="70">10.0</text><text x="305" y="70">9.0</text>
+<text x="145" y="112">26</text><text x="225" y="112">25</text><text x="305" y="112">24</text><text x="385" y="112">23</text><text x="465" y="112">22</text><text x="545" y="112">21</text>
+<text x="145" y="154">4.3</text><text x="225" y="154">4.2</text><text x="305" y="154">4.1</text><text x="385" y="154">4.0</text>
+<text x="145" y="260">11.0</text><text x="225" y="260">10.0</text><text x="305" y="260">9.0</text><text x="385" y="260">8.0</text>
+<text x="305" y="302">26 to 22</text><text x="545" y="302">21</text><text x="625" y="302">20</text><text x="705" y="302">18, 19</text>
+<text x="265" y="344">4.3 to 4.0</text><text x="465" y="344">3.16+</text></g>
+<g fill="#b91c1c"><text x="385" y="70">8.0</text><text x="625" y="112">20</text><text x="705" y="112">18, 19</text><text x="465" y="154">3</text></g>
+</g>
+<g fill="#4b5563" font-size="13"><text x="24" y="188">Dashed red: missing under the old policy. Helm 3 gets security fixes until 10 February 2027.</text>
+<text x="24" y="384">The oldest line moves up only by a reviewed change, two years or more after the publisher's support ends.</text></g>
+<!-- Adapted from the supplied proposal diagram to show the Helm 3.16 floor. -->
+</svg>

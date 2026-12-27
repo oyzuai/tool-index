@@ -93,11 +93,7 @@ pub struct CoreProvider {
     /// not only the newest releases overall.
     #[serde(default)]
     pub line: Option<usize>,
-    /// The newest release lines kept (every listed line when unset). Needs `line`.
-    #[serde(default)]
-    pub lines: Option<usize>,
-    /// The oldest release line kept, such as `18` (Node). Unlike `lines`, a new
-    /// line upstream never pushes a listed one out. Needs `line`.
+    /// The oldest release line kept, such as `18` (Node). Needs `line`.
     #[serde(default)]
     pub oldest: Option<String>,
     /// Versions per line whose records the index keeps (default
@@ -333,11 +329,14 @@ impl Config {
             );
             ensure!(
                 core.line.is_some()
-                    || (core.lines.is_none()
-                        && core.oldest.is_none()
+                    || (core.oldest.is_none()
                         && core.keep_records.is_none()
                         && core.backfill.is_none()),
-                "core.{name}: lines, oldest, keep_records and backfill need line"
+                "core.{name}: oldest, keep_records and backfill need line"
+            );
+            ensure!(
+                core.line.is_none() || core.oldest.is_some(),
+                "core.{name}.oldest is required when line is set"
             );
             ensure!(
                 core.oldest.as_deref().is_none_or(|oldest| {
@@ -446,7 +445,6 @@ mod tests {
             .contains("keep_records must be at least its backfill"));
         let dotnet = config.index.core.get_mut("dotnet").unwrap();
         dotnet.line = None;
-        dotnet.lines = None;
         dotnet.oldest = None;
         dotnet.keep_records = None;
         assert!(config
@@ -466,6 +464,22 @@ mod tests {
                 "{oldest:?}"
             );
         }
+    }
+
+    #[test]
+    fn a_release_line_requires_an_oldest_line() {
+        for name in ["go", "java"] {
+            let mut config = config();
+            config.index.core.get_mut(name).unwrap().oldest = None;
+            let err = config.check().unwrap_err().to_string();
+            assert!(err.contains(&format!("core.{name}.oldest is required when line is set")));
+        }
+    }
+
+    #[test]
+    fn python_retains_the_3_9_line() {
+        let config = config();
+        assert_eq!(config.index.core["python"].oldest.as_deref(), Some("3.9"));
     }
 
     #[test]
