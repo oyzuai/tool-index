@@ -135,6 +135,15 @@ pub fn support_changes(r: &mut Review, previous: Option<&Catalog>, next: Option<
     }
     for (id, new) in next.into_iter().flat_map(|c| &c.tools) {
         let old = previous.and_then(|c| c.tools.get(id));
+        for (version, target) in &new.fixes {
+            if old.is_none_or(|tool| !tool.fixes.contains_key(version))
+                && support::version(target) < support::version(version)
+            {
+                r.reasons.push(format!(
+                    "{id} {version} gets a security update to an older version, {target}"
+                ));
+            }
+        }
         let sources: BTreeSet<_> = old
             .into_iter()
             .flat_map(|tool| tool.lines.values())

@@ -76,6 +76,12 @@ for mode in FAKE_VERIFY_FAILS FAKE_HANG; do
   [[ ! -e "$RELEASE_DIR/support.json" && ! -e "$RELEASE_DIR/support.json.sigstore.json" ]]
   [[ $(plan) = "$original" ]]
 done
+# A clean-up that fails must not stop the release either.
+mkdir "$work/bin"
+printf '#!/bin/sh\n[ "$1" = -rf ] && exit 1\nexec /bin/rm "$@"\n' > "$work/bin/rm"
+chmod +x "$work/bin/rm"
+PATH="$work/bin:$PATH" "$step"
+rm -rf "$RELEASE_DIR"/.support.*
 mv "$SUPPORT_SOURCE" "$work/committed"
 "$step"
 [[ $(plan) = "$original" ]]

@@ -83,7 +83,9 @@ jobs:
             exit 0
           fi
           previous=$(git show "origin/$BASE:index/index.json" > previous.json 2>/dev/null && echo "--previous previous.json" || true)
-          ./target/release/tool-index review $previous --next index/index.json > review.json
+          previous_support=$(git show "origin/$BASE:index/support.json" > previous-support.json 2>/dev/null && echo "--previous-support previous-support.json" || true)
+          ./target/release/tool-index review $previous $previous_support \
+            --next index/index.json --next-support index/support.json > review.json
           decision=$(jq -r .decision review.json)
           echo "decision: $decision"
           jq -r '.reasons[]' review.json

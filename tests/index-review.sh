@@ -144,3 +144,20 @@ grep -q 'has a new support source' "$work/log"
 start; index 2.1.0 2.0.0 1.0.0 > index/index.json
 expect 'a new indexed version with unchanged support facts' success
 grep -q 'decision: routine' "$work/log"
+
+git checkout -q main
+jq -n '{format: 1, tools: {"oyzu:dotnet": {
+  lines: {"9.0": {ends: "2026-11-10", source: "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json"}},
+  fixes: {"9.0.310": "9.0.321"}}}}' > index/support.json
+git commit -qam 'an SDK recommendation'
+git -C "$work/main" pull -q
+dotnet_fix() {
+  start
+  jq --arg from "$1" --arg to "$2" '.tools["oyzu:dotnet"].fixes[$from] = $to' index/support.json > "$work/support.json"
+  mv "$work/support.json" index/support.json
+}
+dotnet_fix 9.0.311 9.0.321
+expect 'a new recommendation to a higher version' success
+dotnet_fix 9.0.322 9.0.321
+expect 'a new recommendation to a lower version' pending
+grep -q 'older version' "$work/log"

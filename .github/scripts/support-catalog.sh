@@ -40,7 +40,7 @@ if ! work=$(mktemp -d "$dir/.support.XXXXXX"); then
   echo '::warning title=Support catalog::could not stage the support pair'
   exit 0
 fi
-trap 'rm -rf -- "$work"' EXIT
+trap 'rm -rf -- "$work" || true' EXIT
 if timeout --kill-after=5 "${SUPPORT_TIMEOUT:-60}" bash "$0" --worker "$work"; then
   echo 'support catalog: signed and verified'
 else
