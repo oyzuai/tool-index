@@ -28,7 +28,7 @@ fn support_dates_have_no_effect_on_index_bytes() {
         ),
     )
     .unwrap();
-    let listing = json!({
+    let mut listing = json!({
         "listed_at": "2026-12-27T00:00:00Z",
         "tools": {
             "core:go": {"source":"test", "versions":[{"version":"1.22.1", "prerelease":false},{"version":"1.26.1", "prerelease":false}]},
@@ -61,18 +61,15 @@ fn support_dates_have_no_effect_on_index_bytes() {
     };
     let tool = std::path::Path::new(env!("CARGO_BIN_EXE_tool-index"));
     build(tool, "without");
-    fs::write(
-        config.join("support.toml"),
-        r#"
+    let support_config = r#"
 [tools.go."1.22"]
 ends = "2025-02-11"
 source = "https://go.dev/doc/devel/release#go1.24.0"
 [tools.go."1.26"]
 ends = "2027-02-11"
 source = "https://example.com/go-fixture"
-"#,
-    )
-    .unwrap();
+"#;
+    fs::write(config.join("support.toml"), support_config).unwrap();
     build(tool, "with");
     assert_eq!(
         fs::read(root.join("without/index.json")).unwrap(),
@@ -115,4 +112,38 @@ source = "https://example.com/go-fixture"
         support, after_failure,
         "failed collection leaves committed facts in place"
     );
+
+    listing["tools"]["core:go"]["versions"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!({"version":"1.26.2", "prerelease":false}));
+    fs::write(root.join("listing.json"), listing.to_string()).unwrap();
+    fs::write(config.join("support.toml"), support_config).unwrap();
+    build(tool, "daily");
+    assert_eq!(
+        fs::read(root.join("with/support.json")).unwrap(),
+        fs::read(root.join("daily/support.json")).unwrap()
+    );
+    let daily = Command::new(tool)
+        .current_dir(root)
+        .args([
+            "review",
+            "--previous",
+            "with/index.json",
+            "--next",
+            "daily/index.json",
+            "--previous-support",
+            "with/support.json",
+            "--next-support",
+            "daily/support.json",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        daily.status.success(),
+        "{}",
+        String::from_utf8_lossy(&daily.stderr)
+    );
+    let review: Value = serde_json::from_slice(&daily.stdout).unwrap();
+    assert_eq!(review["decision"], "routine", "{review}");
 }
