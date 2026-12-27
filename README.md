@@ -473,9 +473,11 @@ installs the oyzu that people get today and builds a small sample from
 request stays blocked if the job does not succeed. A release that needs a newer
 oyzu is listed in `config/plugins-newer-oyzu.toml`. The job checks that today's
 oyzu refuses it and that the release people get instead still builds. It checks
-that release after a withdrawal or removal too, and warns when none is left.
-It builds on Linux x64 only, and only builders. The job reports publishers,
-deployers and releases without a Linux x64 build as not checked. A new builder
+that release after a withdrawal, a removal, an `unsupported` mark or a changed
+entry too, and warns when none is left. It builds on Linux x64 only, only
+builders, and one profile of each. The job reports publishers, deployers,
+releases without a Linux x64 build, and changed references and detectors as not
+checked: whoever approves the change has to look at those. A new builder
 needs a sample. The job has a read-only checkout and runs without secrets. Try it
 with `.github/scripts/public-oyzu.py check --cli "$(command -v oyzu)"`.
 

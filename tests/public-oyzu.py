@@ -189,6 +189,35 @@ class PublicOyzu(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertEqual(self.built(), ['0.1.0 bound'])
 
+    def test_marking_a_release_unsupported_counts_as_withdrawing_it(self):
+        for left, expected in ('0.1.0', 0), ('0.1.9', 1):
+            with self.subTest(left):
+                code, output = self.run_check(catalog(release(left), release('0.2.0')),
+                                              catalog(release(left), release('0.2.0', support='unsupported')))
+                self.assertEqual(code, expected, output)
+                self.assertEqual(self.built()[-1], f'{left} bound')
+        code, output = self.run_check(catalog(release('0.1.0')), catalog(release('0.1.0', support='unsupported')))
+        self.assertEqual(code, 0, output)
+        self.assertIn('none left', output)
+
+    def test_a_changed_entry_also_tries_what_people_get_without_it(self):
+        # The package still builds, but its entry now asks for more than today's oyzu has.
+        code, output = self.run_check(catalog(release('0.1.9'), release('0.2.0')),
+                                      catalog(release('0.1.9'), release('0.2.0', ['new', 'old'])),
+                                      packages={'0.2.0': ['old']})
+        self.assertEqual(code, 1, output)
+        self.assertEqual(self.built(), ['0.2.0 bound', '0.1.9 bound'])
+
+    def test_changed_names_and_detectors_warn(self):
+        def rows(reference, file):
+            return (f'references = [{{ reference = "{reference}", package = "oyzu/go", description = "{file}" }}]\n'
+                    f'detections = [{{ id = "go", uses = "go/app", match = {{ file = "{file}" }} }}]\n')
+        old = catalog(release('0.1.0'))
+        code, output = self.run_check(rows('go/app', 'go.mod') + old, rows('go/new', 'go.work') + old)
+        self.assertEqual(code, 0, output)
+        for name in 'references go/app', 'references go/new', 'detections go':
+            self.assertIn(f'::warning title=Public oyzu::{name}: not checked', output)
+
     def test_a_withdrawal_that_leaves_nothing_warns(self):
         code, output = self.run_check(catalog(release('0.1.9')), catalog(withdrawn=['0.1.9']))
         self.assertEqual(code, 0, output)
@@ -211,7 +240,7 @@ class PublicOyzu(unittest.TestCase):
         old = catalog(release('0.1.0'), release('0.1.1'), release('0.1.2'))
         self.assertEqual(self.run_check(old, old, command='list'), (0, ''))
         new = catalog(release('0.1.0', support='deprecated'), release('0.1.1', ['new']), release('0.1.3'))
-        self.assertEqual(self.run_check(old, new, command='list'), (0, 'oyzu/go 0.1.1 0.1.3 -0.1.2\n'))
+        self.assertEqual(self.run_check(old, new, command='list'), (0, 'oyzu/go 0.1.1 0.1.3 -0.1.1 -0.1.2\n'))
 
     def test_every_builds_packages_that_did_not_change(self):
         code, output = self.run_check(catalog(release('0.1.0')), catalog(release('0.1.0')), command='every')

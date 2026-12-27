@@ -56,8 +56,22 @@ def releases(catalog):
             for package in catalog.get('packages', []) for release in package.get('releases', [])}
 
 
-def withdrawn(catalog):
-    return {(row['package'], row['version']) for row in catalog.get('withdrawals', [])}
+def not_offered(catalog):
+    """Releases oyzu never selects: withdrawn, or marked unsupported."""
+    marked = {key for key, release in releases(catalog).items()
+              if release.get('qualification', {}).get('support', {}).get('status') == 'unsupported'}
+    return marked | {(row['package'], row['version']) for row in catalog.get('withdrawals', [])}
+
+
+def unbuilt(old, new):
+    """Changed names and detectors. A sample names its plugin and its release, so no build tries them."""
+    result = []
+    for section, name in (('references', 'reference'), ('detections', 'id')):
+        # A description changes nothing that oyzu selects or runs.
+        before, after = ({row[name]: {key: value for key, value in row.items() if key != 'description'}
+                          for row in catalog.get(section, [])} for catalog in (old, new))
+        result += [f'{section} {key}' for key in sorted(set(before) | set(after)) if before.get(key) != after.get(key)]
+    return result
 
 
 def newer(document):
@@ -73,23 +87,25 @@ def newer(document):
 
 
 def plan(old, new, old_newer, new_newer):
-    """{package: (releases to try, versions nobody is offered any more)}."""
+    """{package: (releases to try, versions people may not be offered any more)}."""
     before, after = releases(old), releases(new)
     unknown = sorted(set(new_newer) - set(after))
     if unknown:
         raise Problem(f'{NEWER} names a release {CATALOG} does not list: {" ".join(unknown[0])}')
 
     def facts(release):
-        # Support notes do not change what oyzu selects or runs.
+        # Only `unsupported` changes what oyzu selects, see not_offered.
         return {key: value for key, value in (release or {}).items() if key != 'qualification'}
 
     result = {}
     for key, release in after.items():
-        if key not in withdrawn(new) and (facts(release) != facts(before.get(key))
-                                          or old_newer.get(key) != new_newer.get(key)
-                                          or key in withdrawn(old)):
+        if key not in not_offered(new) and (facts(release) != facts(before.get(key))
+                                            or old_newer.get(key) != new_newer.get(key)
+                                            or key in not_offered(old)):
             result.setdefault(key[0], ([], set()))[0].append(release)
-    for package, version in (set(before) - set(after)) | (withdrawn(new) - withdrawn(old)):
+    # A bound sample doesn't use the entry, and a changed entry can turn people away from its release.
+    changed = {key for key in set(before) & set(after) - not_offered(new) if facts(before[key]) != facts(after[key])}
+    for package, version in (set(before) - set(after)) | (not_offered(new) - not_offered(old)) | changed:
         result.setdefault(package, ([], set()))[1].add(version)
     return dict(sorted(result.items()))
 
@@ -315,22 +331,27 @@ def main():
     new = tomllib.loads(Path(CATALOG).read_text(encoding='utf-8'))
     try:
         first = newer(tomllib.loads(Path(NEWER).read_text(encoding='utf-8')))
-        planned = plan(at(args.base, CATALOG), new, newer(at(args.base, NEWER)), first)
+        old = at(args.base, CATALOG)
+        planned = plan(old, new, newer(at(args.base, NEWER)), first)
+        names = unbuilt(old, new)
     except Problem as problem:
         print(problem, file=sys.stderr)
         return 1
     if args.command == 'list':
         for package, (changed, gone) in planned.items():
             print(package, *(release['version'] for release in changed), *(f'-{version}' for version in sorted(gone)))
+        for name in names:
+            print(name)
         return 0
     if not args.cli:
         parser.error(f'{args.command} needs --cli')
-    known = {**releases(at(args.base, CATALOG)), **releases(new)}
+    known = {**releases(old), **releases(new)}
     with tempfile.TemporaryDirectory(prefix='public-oyzu-', ignore_cleanup_errors=True) as work:
         oyzu = Oyzu(str(Path(args.cli).resolve(strict=True)), work, args.timeout)
         if args.command == 'every':
             planned = {package: planned.get(package, ([], set())) for package in sorted({owner for owner, _ in known})}
         rows = check(oyzu, planned, known, first, everything=args.command == 'every')
+        rows += [(name, 'not checked', 'no sample tries this change') for name in names]
         text = report(oyzu.version, rows)
     print(text)
     if args.summary:
