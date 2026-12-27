@@ -334,9 +334,8 @@ impl Config {
                         && core.backfill.is_none()),
                 "core.{name}: oldest, keep_records and backfill need line"
             );
-            // Java keeps all lines until #184 sets its oldest line.
             ensure!(
-                name == "java" || core.line.is_none() || core.oldest.is_some(),
+                core.line.is_none() || core.oldest.is_some(),
                 "core.{name}.oldest is required when line is set"
             );
             ensure!(

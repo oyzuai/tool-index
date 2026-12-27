@@ -120,9 +120,9 @@ breaks, and the index cannot expire for that reason.
   because the CLI installs an SDK only from a record and a project's
   `global.json` often names an old one.
   Core providers with `verified = true` can `pin` exact `MAJOR.MINOR.PATCH` releases for backfill and retention beyond version, line and record limits.
-  Zig currently admits Intel macOS and Linux amd64 GNU only; the remaining
+  Zig admits Linux amd64 GNU, Intel macOS and Windows amd64 MSVC. The remaining
   configured targets keep explicit unsupported records. Each minor line
-  from 0.14 onward receives the existing backfill and retains three versions
+  from 0.13 onward receives the existing backfill and retains three versions
   of records. The native `oyzu:zig` / `core:zig` entry is distinct from the
   existing `oyzu:ziglang/zig` / `aqua:ziglang/zig` discovery entry; adding the
   native provider does not rename or promote the registry entry.

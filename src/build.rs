@@ -335,7 +335,10 @@ fn keep_lines(versions: &mut Vec<Version>, core: &CoreProvider) {
             return true;
         }
         let line = core.line_of(&v.version).unwrap_or("");
-        if oldest.as_ref().is_some_and(|oldest| sort_key(line).1 < *oldest) {
+        if oldest
+            .as_ref()
+            .is_some_and(|oldest| sort_key(line).1 < *oldest)
+        {
             return false;
         }
         let n = counts.entry(line.to_owned()).or_default();

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="system-ui, sans-serif" font-size="14" role="img" aria-labelledby="t d">
-<title id="t">Which release lines the index lists, today and proposed</title>
-<desc id="d">Today the newest three .NET lines, six Node lines and four Helm lines are kept, which leaves out .NET 8, Node 20 and 18 and all of Helm 3. Proposed: every line back to a named oldest one is kept, starting at 3.16 for Helm.</desc>
+<title id="t">Release lines before and after naming the oldest line</title>
+<desc id="d">The old policy kept the newest three .NET lines, six Node lines and four Helm lines. It left out .NET 8, Node 20 and 18 and all of Helm 3. The new policy keeps every line back to a named oldest one, starting at 3.16 for Helm.</desc>
 <rect width="860" height="400" fill="#fff"/>
 <g fill="#1f2937">
-<text x="24" y="32" font-size="17" font-weight="600">Today: only the newest few lines</text>
-<text x="24" y="222" font-size="17" font-weight="600">Proposed: every line back to a named oldest one</text>
+<text x="24" y="32" font-size="17" font-weight="600">Before: only the newest few lines</text>
+<text x="24" y="222" font-size="17" font-weight="600">After: every line back to a named oldest one</text>
 <g id="names"><text x="24" y="70">.NET</text><text x="24" y="112">Node.js</text><text x="24" y="154">Helm</text></g>
 <text x="24" y="260">.NET</text><text x="24" y="302">Node.js</text><text x="24" y="344">Helm</text>
 </g>
@@ -24,7 +24,7 @@
 <text x="265" y="344">4.3 to 4.0</text><text x="465" y="344">3.16+</text></g>
 <g fill="#b91c1c"><text x="385" y="70">8.0</text><text x="625" y="112">20</text><text x="705" y="112">18, 19</text><text x="465" y="154">3</text></g>
 </g>
-<g fill="#4b5563" font-size="13"><text x="24" y="188">Dashed red: missing. Helm 3 gets security fixes until 10 February 2027 and has never been listed.</text>
+<g fill="#4b5563" font-size="13"><text x="24" y="188">Dashed red: missing under the old policy. Helm 3 gets security fixes until 10 February 2027.</text>
 <text x="24" y="384">The oldest line moves up only by a reviewed change, two years or more after the publisher's support ends.</text></g>
 <!-- Adapted from the supplied proposal diagram to show the Helm 3.16 floor. -->
 </svg>

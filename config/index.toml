@@ -129,14 +129,15 @@ keep_records = 120
 # builds), verified against the release's SHA256SUMS. Lines are minors (3.13).
 # The publisher's current release carries one patch per minor; earlier
 # patches keep the records they were verified with.
-# Keep the current oldest line, 3.10. Support ended 2026-10-01.
-# https://devguide.python.org/versions/
+# Keep 3.9. Support ended 2025-10-31. The older patch listing in #185
+# will extend this to 3.8.
+# https://www.python.org/downloads/release/python-390/
 [core.python]
 names = ["python"]
 max_versions = 30
 verified = true
 line = 2
-oldest = "3.10"
+oldest = "3.9"
 keep_records = 3
 
 # Oyzu's other archive providers, Maven through Rust below: each record names
@@ -144,7 +145,8 @@ keep_records = 3
 # publisher's published checksum by `oyzu tools evidence --provider`.
 #
 # Apache Maven from archive.apache.org. Lines are minors (3.9).
-# Keep the current oldest line, 3.8. The next line, 3.9, released 2023-01-31.
+# Keep 3.8. Apache lists it as end-of-life and dates its last release
+# (3.8.9) to 2025-06-14.
 # https://maven.apache.org/docs/history.html
 [core.maven]
 names = ["maven"]
@@ -156,8 +158,7 @@ keep_records = 3
 
 # Apache Ant from archive.apache.org/dist/ant/binaries. Lines are minors
 # (1.10); the CLI's native Java builds lock 1.10.18 by default.
-# Keep the current oldest line, 1.9. The next line, 1.10, released 2016-12-31.
-# Apache continued to release 1.9 patches through 2021-07-13.
+# Keep 1.9. Apache declared it end-of-life on 2024-06-19.
 # https://ant.apache.org/antnews.html
 [core.ant]
 names = ["ant"]
@@ -168,8 +169,9 @@ oldest = "1.9"
 keep_records = 3
 
 # Gradle from services.gradle.org. Lines are majors.
-# Keep the current oldest line, 7. The next line, 8, released 2023-02-13.
-# https://gradle.org/releases/#8.0
+# Keep 7. Support ended 2025-07-31 when Gradle 9.0 came out.
+# https://docs.gradle.org/current/userguide/feature_lifecycle.html#eol_support
+# https://gradle.org/releases/#9.0.0
 [core.gradle]
 names = ["gradle"]
 max_versions = 30
@@ -250,14 +252,14 @@ line = 2
 oldest = "1.83"
 keep_records = 3
 
-# Stable Zig releases by minor. Keep 0.14 because 0.15 replaced it on
-# 2025-08-19. The client supports Intel macOS and Linux amd64 GNU only;
-# other configured platforms keep unsupported records.
+# Stable Zig releases by minor. Keep 0.13 because 0.14 replaced it on
+# 2025-03-05. The client supports Linux amd64 GNU, Intel macOS and
+# Windows amd64 MSVC. Other configured platforms keep unsupported records.
 # https://ziglang.org/download/index.json
 [core.zig]
 names = ["zig"]
 max_versions = 30
 verified = true
 line = 2
-oldest = "0.14"
+oldest = "0.13"
 keep_records = 3
