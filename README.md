@@ -111,7 +111,8 @@ breaks, and the index cannot expire for that reason.
   records even when newer lines release more often. Managed clients resolve
   these providers only from their records; standalone clients prefer them.
   `lines` keeps the newest lines; `oldest` keeps every line back to the one it
-  names, so a new major never pushes one out. A provider with `line` can set its
+  names, so a new major never pushes one out (Java 11, Node 18, npm 9, pnpm 8 and
+  .NET 8.0). A provider with `line` can set its
   own `backfill`: .NET sets both, so every stable SDK since 8.0.100 has records,
   because the CLI installs an SDK only from a record and a project's
   `global.json` often names an old one.

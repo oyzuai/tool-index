@@ -323,8 +323,9 @@ pub async fn list_git(
     Ok(out)
 }
 
-/// Java (Eclipse Temurin) GA releases from the Adoptium API.
-pub async fn list_adoptium(base: &str) -> Result<ToolListing> {
+/// Java (Eclipse Temurin) GA releases from the Adoptium API, back to the major
+/// `oldest`.
+pub async fn list_adoptium(base: &str, oldest: u64) -> Result<ToolListing> {
     let client = reqwest::Client::builder()
         .user_agent("oyzu-tool-index")
         .build()?;
@@ -344,10 +345,11 @@ pub async fn list_adoptium(base: &str) -> Result<ToolListing> {
             Value::Array(found) => found,
             _ => bail!("Adoptium's page {page} has no list of versions"),
         };
-        let last = found.len() < ADOPTIUM_PAGE || found.iter().any(|v| !java_line_listed(v));
+        let last =
+            found.len() < ADOPTIUM_PAGE || found.iter().any(|v| !java_line_listed(v, oldest));
         releases.extend(found);
         if last {
-            return Ok(parse_adoptium(&json!({ "versions": releases })));
+            return Ok(parse_adoptium(&json!({ "versions": releases }), oldest));
         }
     }
     bail!("Adoptium lists more than {ADOPTIUM_PAGES} pages of releases")
@@ -357,11 +359,9 @@ pub async fn list_adoptium(base: &str) -> Result<ToolListing> {
 const ADOPTIUM_PAGE: usize = 50;
 /// Far more than Adoptium has, so that a list without an end stops.
 const ADOPTIUM_PAGES: usize = 20;
-/// The oldest Java line the index lists.
-const OLDEST_JAVA: u64 = 17;
 
-fn java_line_listed(release: &Value) -> bool {
-    release["major"].as_u64().is_none_or(|m| m >= OLDEST_JAVA)
+fn java_line_listed(release: &Value, oldest: u64) -> bool {
+    release["major"].as_u64().is_none_or(|m| m >= oldest)
 }
 
 /// The numbers after the first three in a Java version such as
@@ -383,10 +383,10 @@ fn adoptium_repair(release: &Value) -> Vec<u64> {
     text.unwrap_or_default().max(patch.into_iter().collect())
 }
 
-pub fn parse_adoptium(body: &Value) -> ToolListing {
+pub fn parse_adoptium(body: &Value, oldest: u64) -> ToolListing {
     let mut versions: Vec<Listed> = Vec::new();
     let releases = body["versions"].as_array().into_iter().flatten();
-    for v in releases.filter(|v| java_line_listed(v)) {
+    for v in releases.filter(|v| java_line_listed(v, oldest)) {
         let (Some(major), Some(minor), Some(security)) = (
             v["major"].as_u64(),
             v["minor"].as_u64(),
@@ -948,7 +948,7 @@ mod tests {
             {"major": 21, "minor": 0, "security": 8, "build": 7},
             {"major": 17, "minor": 0, "security": 16, "build": 8}
         ]});
-        let l = parse_adoptium(&body);
+        let l = parse_adoptium(&body, 17);
         assert_eq!(
             l.versions
                 .iter()
@@ -980,7 +980,7 @@ mod tests {
                 socket.write_all(body.as_bytes()).await.unwrap();
             }
         });
-        list_adoptium(&base).await
+        list_adoptium(&base, 17).await
     }
 
     #[tokio::test]
@@ -1000,6 +1000,18 @@ mod tests {
         assert_eq!(listed.versions[51].version, "17.0.48");
     }
 
+    #[test]
+    fn adoptium_lists_lines_back_to_the_oldest() {
+        let release = |major: u64| json!({ "major": major, "minor": 0, "security": 1 });
+        let body = json!({ "versions": [release(21), release(17), release(11), release(8)] });
+        let listed = |oldest| -> Vec<_> {
+            let versions = parse_adoptium(&body, oldest).versions;
+            versions.into_iter().map(|v| v.version).collect()
+        };
+        assert_eq!(listed(17), ["21.0.1", "17.0.1"]);
+        assert_eq!(listed(11), ["21.0.1", "17.0.1", "11.0.1"]);
+    }
+
     #[tokio::test]
     async fn adoptium_without_a_list_is_an_error() {
         assert!(adoptium(|_| json!({"message": "busy"})).await.is_err());
@@ -1015,7 +1027,7 @@ mod tests {
             {"major": 27, "minor": 0, "security": 1, "patch": 0,
              "openjdk_version": "27.0.1.0.2+1-LTS"}
         ]});
-        let listed: Vec<_> = parse_adoptium(&body)
+        let listed: Vec<_> = parse_adoptium(&body, 17)
             .versions
             .into_iter()
             .map(|v| (v.version, v.repair))
