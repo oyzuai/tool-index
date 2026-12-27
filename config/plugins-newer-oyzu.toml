@@ -1,0 +1,14 @@
+# Plugin releases the current public oyzu is not meant to run.
+#
+# The `public-oyzu` check builds a sample with every new or changed release in
+# config/plugins.toml, using the oyzu people install today. A release that needs
+# a newer oyzu is listed here with the first version that can run it. The check
+# then proves that today's oyzu refuses it and still builds with the release it
+# picked before.
+#
+# This file is not part of the catalog, and changing it publishes nothing.
+#
+# [[plugins]]
+# package = "oyzu/go"
+# version = "0.1.9"
+# oyzu = "0.6.0"
