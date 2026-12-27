@@ -72,3 +72,92 @@ start; echo y > src/other.rs; git add .; git commit -qm other
 git checkout -q main; index 2.0.0 1.0.0 > index/index.json; git commit -qam newer
 git -C "$work/main" pull -q
 git checkout -q pull; echo z > src/more.rs; expect "an older branch" success
+
+rust_page=https://doc.rust-lang.org/releases.html
+support() { # date source target
+  jq -n --arg ends "$1" --arg source "$2" --arg target "$3" \
+    --arg rust "$rust_page#version-11010-2026-12-24" '{format: 1, tools: {
+      "oyzu:node": {lines: {"22": {$ends, $source}}, fixes: {"22.1.0": $target}},
+      "oyzu:rust": {lines: {"1.100": {ends: "2026-12-24", source: $rust}}}
+    }}'
+}
+publisher=https://nodejs.org/en/about/previous-releases
+git checkout -q main
+support 2027-04-30 "$publisher" 22.2.0 > index/support.json
+git add index/support.json; git commit -qm 'base support dates'
+git -C "$work/main" pull -q
+
+start; support 2027-04-29 "$publisher" 22.2.0 > index/support.json
+expect 'support date moves earlier' pending
+grep -q 'ends earlier' "$work/log"
+start; git rm -q index/support.json; expect 'support date disappears' pending
+grep -q 'end date disappears' "$work/log"
+start; support 2027-05-01 "$publisher" 22.2.0 > index/support.json
+expect 'support date moves later' success
+start; support 2027-04-30 "https://example.org/advisories" 22.2.0 > index/support.json
+expect 'support date has a new source' pending
+grep -q 'changes support source' "$work/log"
+start; support 2027-04-30 "$publisher" 22.3.0 > index/support.json
+expect 'security update recommendation advances' success
+start; support 2027-04-30 "$publisher" 22.10.0 > index/support.json
+expect 'security update recommendation advances numerically' success
+start; support 2027-04-30 "$publisher" 22.02.0 > index/support.json
+expect 'differently written equal security update target is refused' error
+grep -q 'invalid security update' "$work/log"
+start; support 2027-04-30 "$publisher" 22.2.0 | jq 'del(.tools["oyzu:node"].fixes)' > index/support.json
+expect 'security update recommendation disappears' pending
+grep -q 'loses the recommendation' "$work/log"
+
+git checkout -q main
+support 2027-04-30 "$publisher" 22.3.0 > index/support.json
+git commit -qam 'a newer security recommendation'
+git -C "$work/main" pull -q
+
+start; support 2027-04-30 "$publisher" 22.2.0 > index/support.json
+expect 'security update recommendation moves backwards' pending
+grep -q 'changes security update' "$work/log"
+
+start; support 2027-04-30 "$publisher#nodejs-22" 22.3.0 > index/support.json
+expect 'the source moves to another fragment on the same page' success
+for address in https://nodejs.org/en/about/releases https://example.org/en/about/previous-releases \
+  https://nodejs.org:8443/en/about/previous-releases "$publisher?archive=1"; do
+  start; support 2027-04-30 "$address" 22.3.0 > index/support.json
+  expect "changed source address $address" pending
+  grep -q 'changes support source' "$work/log"
+done
+
+rust_line() {
+  start
+  jq --arg source "$1" '.tools["oyzu:rust"].lines["1.101"] = {ends: "2027-02-04", $source}' \
+    index/support.json > "$work/support.json"
+  mv "$work/support.json" index/support.json
+}
+rust_line "$rust_page#version-11020-2027-02-04"
+expect 'a new Rust line uses a known page with another fragment' success
+rust_line https://doc.rust-lang.org/another-page.html#version-11020-2027-02-04
+expect 'a new Rust line uses another page' pending
+grep -q 'has a new support source' "$work/log"
+rust_line "$publisher"
+expect 'the page is known only for another tool' pending
+grep -q 'has a new support source' "$work/log"
+
+start; index 2.1.0 2.0.0 1.0.0 > index/index.json
+expect 'a new indexed version with unchanged support facts' success
+grep -q 'decision: routine' "$work/log"
+
+git checkout -q main
+jq -n '{format: 1, tools: {"oyzu:dotnet": {
+  lines: {"9.0": {ends: "2026-11-10", source: "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json"}},
+  fixes: {"9.0.310": "9.0.321"}}}}' > index/support.json
+git commit -qam 'an SDK recommendation'
+git -C "$work/main" pull -q
+dotnet_fix() {
+  start
+  jq --arg from "$1" --arg to "$2" '.tools["oyzu:dotnet"].fixes[$from] = $to' index/support.json > "$work/support.json"
+  mv "$work/support.json" index/support.json
+}
+dotnet_fix 9.0.311 9.0.321
+expect 'a new recommendation to a higher version' success
+dotnet_fix 9.0.322 9.0.321
+expect 'a new recommendation to a lower version' pending
+grep -q 'older version' "$work/log"

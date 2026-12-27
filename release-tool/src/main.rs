@@ -20,6 +20,9 @@ mod serial;
 #[allow(dead_code)]
 #[path = "../../src/stamp.rs"]
 mod stamp;
+#[allow(dead_code)]
+#[path = "../../src/support.rs"]
+mod support;
 
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
@@ -71,9 +74,18 @@ enum Command {
         #[command(subcommand)]
         command: PluginsCommand,
     },
+    /// Stamp committed support facts with the current release serial and expiry.
+    Support {
+        #[arg(long, default_value = "index/support.json")]
+        source: PathBuf,
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Check a release directory (index.json, index.json.zst,
-    /// index.json.sigstore.json, NOTICE, and plugins.json with its bundle when
-    /// present) and print the plan for `index-v<serial>`.
+    /// index.json.sigstore.json, NOTICE, and eligible optional catalog pairs)
+    /// and print the plan for `index-v<serial>`.
     Release {
         #[arg(long)]
         dir: PathBuf,
@@ -239,6 +251,11 @@ fn main() -> Result<()> {
             );
         }
         Command::Plugins { command } => plugins_command(command)?,
+        Command::Support { source, index, out } => {
+            let (serial, expires) = stamped_index(&index)?;
+            let bytes = support::read_committed(&source)?.stamp(serial, expires.to_string())?;
+            std::fs::write(&out, bytes).with_context(|| format!("writing {}", out.display()))?;
+        }
         Command::Release { dir, dry_run, now } => {
             let plan = release::plan(&dir, now.unwrap_or_else(Timestamp::now), dry_run)?;
             println!("{}", serde_json::to_string_pretty(&plan)?);

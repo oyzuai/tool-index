@@ -13,6 +13,7 @@
 use crate::index::{
     place, record_places, record_verified, verified, Index, Tool, Version, TAGGED_SOURCE,
 };
+use crate::support::{self, Catalog};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -75,6 +76,93 @@ pub fn review_with(previous: Option<&Index>, next: &Index, not_indexed: &[String
             .map(|w| format!("config/withdrawn.toml names {w}, which the index does not list")),
     );
     r
+}
+
+fn support_page(source: &str) -> &str {
+    source.split_once('#').map_or(source, |(page, _)| page)
+}
+
+/// Review committed support facts using the same decision as the tools index.
+pub fn support_changes(r: &mut Review, previous: Option<&Catalog>, next: Option<&Catalog>) {
+    if previous == next {
+        return;
+    }
+    if r.decision == Decision::NoChange {
+        r.decision = Decision::Routine;
+    }
+    for (id, old) in previous.into_iter().flat_map(|c| &c.tools) {
+        let new = next.and_then(|c| c.tools.get(id));
+        for (line, before) in &old.lines {
+            match new.and_then(|tool| tool.lines.get(line)) {
+                None => r
+                    .reasons
+                    .push(format!("{id} {line} support end date disappears")),
+                Some(after) => {
+                    if after.ends < before.ends {
+                        r.reasons.push(format!(
+                            "{id} {line} support ends earlier, from {} to {}",
+                            before.ends, after.ends
+                        ));
+                    }
+                    if support_page(&after.source) != support_page(&before.source) {
+                        r.reasons.push(format!(
+                            "{id} {line} changes support source to {}",
+                            after.source
+                        ));
+                    }
+                }
+            }
+        }
+        for (version, before) in &old.fixes {
+            match new.and_then(|tool| tool.fixes.get(version)) {
+                Some(after) if after != before => {
+                    let advances = matches!(
+                        (support::version(before), support::version(after)),
+                        (Some(before), Some(after)) if after > before
+                    );
+                    if !advances {
+                        r.reasons.push(format!(
+                            "{id} {version} changes security update from {before} to {after}"
+                        ));
+                    }
+                }
+                None => r.reasons.push(format!(
+                    "{id} {version} loses the recommendation to update to {before}"
+                )),
+                _ => {}
+            }
+        }
+    }
+    for (id, new) in next.into_iter().flat_map(|c| &c.tools) {
+        let old = previous.and_then(|c| c.tools.get(id));
+        for (version, target) in &new.fixes {
+            if old.is_none_or(|tool| !tool.fixes.contains_key(version))
+                && support::version(target) < support::version(version)
+            {
+                r.reasons.push(format!(
+                    "{id} {version} gets a security update to an older version, {target}"
+                ));
+            }
+        }
+        let sources: BTreeSet<_> = old
+            .into_iter()
+            .flat_map(|tool| tool.lines.values())
+            .map(|date| support_page(&date.source))
+            .collect();
+        for (line, date) in &new.lines {
+            if old.is_none_or(|tool| !tool.lines.contains_key(line))
+                && !sources.contains(support_page(&date.source))
+            {
+                r.reasons.push(format!(
+                    "{id} {line} has a new support source, {}",
+                    date.source
+                ));
+            }
+        }
+    }
+    if !r.reasons.is_empty() {
+        r.decision = Decision::Review;
+    }
 }
 
 fn decide(previous: Option<&Index>, next: &Index) -> Review {
@@ -287,10 +375,12 @@ fn decide(previous: Option<&Index>, next: &Index) -> Review {
 pub fn markdown(r: &Review) -> String {
     let mut s = String::new();
     match r.decision {
-        Decision::Routine => s.push_str(
-            "Routine update: new versions of tools already in the index, from places already in the index. This merges automatically once checks pass.\n\n",
-        ),
-        Decision::Review => s.push_str("This update needs a person to review it before it merges, because:\n\n"),
+        Decision::Routine => {
+            s.push_str("Routine index update. This merges automatically once checks pass.\n\n")
+        }
+        Decision::Review => {
+            s.push_str("This update needs a person to review it before it merges, because:\n\n")
+        }
         Decision::NoChange => s.push_str("No change.\n"),
     }
     for reason in &r.reasons {

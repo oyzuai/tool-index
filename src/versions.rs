@@ -443,6 +443,8 @@ fn listing(source: &str, versions: Vec<Listed>) -> ToolListing {
 }
 
 pub const NODE_CATALOG: &str = "https://nodejs.org/dist/index.json";
+pub(crate) const DOTNET_METADATA: &str =
+    "https://builds.dotnet.microsoft.com/dotnet/release-metadata";
 pub const GO_CATALOG: &str = "https://go.dev/dl/?mode=json&include=all";
 pub const PYTHON_RELEASE: &str = "https://raw.githubusercontent.com/astral-sh/python-build-standalone/latest-release/latest-release.json";
 pub const ZIG_CATALOG: &str = "https://ziglang.org/download/index.json";
@@ -450,7 +452,7 @@ pub const ZIG_CATALOG: &str = "https://ziglang.org/download/index.json";
 /// SDK versions, never runtime release versions. Only canonical Microsoft
 /// channel URLs are followed; evidence collection owns archive admission.
 pub async fn list_dotnet() -> Result<ToolListing> {
-    const BASE: &str = "https://builds.dotnet.microsoft.com/dotnet/release-metadata";
+    const BASE: &str = DOTNET_METADATA;
     let index: Value =
         serde_json::from_slice(&get(&format!("{BASE}/releases-index.json"), 1 << 20).await?)?;
     let mut versions = BTreeMap::new();

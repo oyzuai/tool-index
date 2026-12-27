@@ -5,7 +5,8 @@
 //! separate `tool-index-release` binary in `release-tool/`, which builds without
 //! private oyzu. See README.md.
 use oyzu_tool_index::{
-    attempts, build, config, fetch, index, registry, resolve, review, sources, versions,
+    attempts, build, config, fetch, index, registry, resolve, review, sources, support,
+    support_feed, versions,
 };
 
 use anyhow::{bail, Context, Result};
@@ -86,7 +87,7 @@ enum Command {
         /// Fixed clock for reproducible runs (RFC 3339).
         #[arg(long)]
         now: Option<Timestamp>,
-        /// Output directory for index.json and NOTICE.
+        /// Output directory for index.json, NOTICE and the optional support facts.
         #[arg(long, default_value = "index")]
         out: PathBuf,
     },
@@ -100,6 +101,12 @@ enum Command {
         previous: Option<PathBuf>,
         #[arg(long)]
         next: PathBuf,
+        /// The previous committed support.json, when present.
+        #[arg(long)]
+        previous_support: Option<PathBuf>,
+        /// The next committed support.json, when present.
+        #[arg(long)]
+        next_support: Option<PathBuf>,
         /// Also write the pull request body here.
         #[arg(long)]
         markdown: Option<PathBuf>,
@@ -270,6 +277,7 @@ async fn main() -> Result<()> {
             out,
         } => {
             let cfg = config::Config::load(&config)?;
+            let full_build = only.is_empty();
             let attempts = attempts::Attempts::read(&attempts)?;
             let listing: versions::Listing = serde_json::from_slice(&std::fs::read(&listing)?)?;
             let previous = previous.map(|p| index::Index::read(&p)).transpose()?;
@@ -312,12 +320,21 @@ async fn main() -> Result<()> {
             std::fs::write(out.join("index.json"), index.to_bytes()?)?;
             std::fs::write(out.join("attempts.json"), attempts.to_bytes()?)?;
             std::fs::copy(work.join("NOTICE"), out.join("NOTICE")).context("run `fetch` first")?;
+            if full_build {
+                if let Err(error) =
+                    support_feed::update(&cfg.index, &config.join("support.toml"), &out).await
+                {
+                    eprintln!("support dates were not refreshed: {error:#}");
+                }
+            }
             print_json(&report)?;
         }
         Command::Review {
             config,
             previous,
             next,
+            previous_support,
+            next_support,
             markdown,
         } => {
             let previous = previous.map(|p| index::Index::read(&p)).transpose()?;
@@ -327,7 +344,19 @@ async fn main() -> Result<()> {
                 bail!("the index under review carries serial or expires; only release copies are stamped");
             }
             let withdrawals = config::Withdrawals::read(&config.join("withdrawn.toml"))?;
-            let r = review::review_with(previous.as_ref(), &next, &withdrawals.not_indexed(&next));
+            let mut r =
+                review::review_with(previous.as_ref(), &next, &withdrawals.not_indexed(&next));
+            let prior = previous_support
+                .as_deref()
+                .map(support::read_optional)
+                .transpose()?
+                .flatten();
+            let upcoming = next_support
+                .as_deref()
+                .map(support::read_optional)
+                .transpose()?
+                .flatten();
+            review::support_changes(&mut r, prior.as_ref(), upcoming.as_ref());
             if let Some(path) = markdown {
                 std::fs::write(path, review::markdown(&r))?;
             }

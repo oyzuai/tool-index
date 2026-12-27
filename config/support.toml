@@ -1,0 +1,76 @@
+# Publisher support dates for core tools. .NET and Node.js dates come from
+# their release feeds. Record a day only when the publisher gives that day
+# or gives a rule tied to a release it has already dated.
+
+# Checked 2026-12-27 at https://go.dev/doc/devel/release. Each Go line is
+# supported until the second newer major release. The links name those releases.
+[tools.go]
+"1.22" = { ends = "2025-02-11", source = "https://go.dev/doc/devel/release#go1.24.0" }
+"1.23" = { ends = "2025-08-12", source = "https://go.dev/doc/devel/release#go1.25.0" }
+"1.24" = { ends = "2026-02-10", source = "https://go.dev/doc/devel/release#go1.26.0" }
+"1.25" = { ends = "2026-08-19", source = "https://go.dev/doc/devel/release#go1.27.0" }
+
+# Checked 2026-12-27 at https://helm.sh/blog/helm-v3-end-of-life/.
+[tools.helm]
+"3" = { ends = "2027-02-10", source = "https://helm.sh/blog/helm-v3-end-of-life/" }
+
+# Checked 2026-12-27 at https://kubernetes.io/releases/patch-releases/.
+[tools.kubectl]
+"1.29" = { ends = "2025-02-28", source = "https://kubernetes.io/releases/patch-releases/" }
+"1.30" = { ends = "2025-07-15", source = "https://kubernetes.io/releases/patch-releases/" }
+"1.31" = { ends = "2025-11-11", source = "https://kubernetes.io/releases/patch-releases/" }
+"1.32" = { ends = "2026-02-28", source = "https://kubernetes.io/releases/patch-releases/" }
+"1.33" = { ends = "2026-06-28", source = "https://kubernetes.io/releases/patch-releases/" }
+"1.34" = { ends = "2026-10-27", source = "https://kubernetes.io/releases/patch-releases/" }
+"1.35" = { ends = "2027-02-28", source = "https://kubernetes.io/releases/patch-releases/" }
+"1.36" = { ends = "2027-06-28", source = "https://kubernetes.io/releases/patch-releases/" }
+"1.37" = { ends = "2027-10-28", source = "https://kubernetes.io/releases/patch-releases/" }
+"1.38" = { ends = "2028-02-28", source = "https://kubernetes.io/releases/patch-releases/" }
+
+# Checked 2026-12-27 at https://devguide.python.org/versions/. The newer
+# releases' end dates on that page are given only to the month.
+[tools.python]
+"3.9" = { ends = "2025-10-31", source = "https://devguide.python.org/versions/" }
+"3.10" = { ends = "2026-10-01", source = "https://devguide.python.org/versions/" }
+
+# Checked 2026-12-27 at https://ant.apache.org/antnews.html.
+[tools.ant]
+"1.9" = { ends = "2024-06-19", source = "https://ant.apache.org/antnews.html" }
+
+# Checked 2026-12-27 at https://gradle.org/releases/#9.0.0 and
+# https://docs.gradle.org/current/userguide/feature_lifecycle.html#eol_support.
+# Gradle 9.0.0 ended support for Gradle 7 under that policy.
+[tools.gradle]
+"7" = { ends = "2025-07-31", source = "https://gradle.org/releases/#9.0.0" }
+
+# Checked 2026-12-27 at https://rust-lang.org/policies/security/ and
+# https://doc.rust-lang.org/releases.html. Rust supports only the latest
+# stable release. Each link names the release that superseded the line.
+[tools.rust]
+"1.83" = { ends = "2025-01-09", source = "https://doc.rust-lang.org/releases.html#version-1840-2025-01-09" }
+"1.84" = { ends = "2025-02-20", source = "https://doc.rust-lang.org/releases.html#version-1850-2025-02-20" }
+"1.85" = { ends = "2025-04-03", source = "https://doc.rust-lang.org/releases.html#version-1860-2025-04-03" }
+"1.86" = { ends = "2025-05-15", source = "https://doc.rust-lang.org/releases.html#version-1870-2025-05-15" }
+"1.87" = { ends = "2025-06-26", source = "https://doc.rust-lang.org/releases.html#version-1880-2025-06-26" }
+"1.88" = { ends = "2025-08-07", source = "https://doc.rust-lang.org/releases.html#version-1890-2025-08-07" }
+"1.89" = { ends = "2025-09-18", source = "https://doc.rust-lang.org/releases.html#version-1900-2025-09-18" }
+"1.90" = { ends = "2025-10-30", source = "https://doc.rust-lang.org/releases.html#version-1910-2025-10-30" }
+"1.91" = { ends = "2025-12-11", source = "https://doc.rust-lang.org/releases.html#version-1920-2025-12-11" }
+"1.92" = { ends = "2026-01-22", source = "https://doc.rust-lang.org/releases.html#version-1930-2026-01-22" }
+"1.93" = { ends = "2026-03-05", source = "https://doc.rust-lang.org/releases.html#version-1940-2026-03-05" }
+"1.94" = { ends = "2026-04-16", source = "https://doc.rust-lang.org/releases.html#version-1950-2026-04-16" }
+"1.95" = { ends = "2026-05-28", source = "https://doc.rust-lang.org/releases.html#version-1960-2026-05-28" }
+"1.96" = { ends = "2026-07-09", source = "https://doc.rust-lang.org/releases.html#version-1970-2026-07-09" }
+"1.97" = { ends = "2026-08-20", source = "https://doc.rust-lang.org/releases.html#version-1980-2026-08-20" }
+"1.98" = { ends = "2026-10-01", source = "https://doc.rust-lang.org/releases.html#version-1990-2026-10-01" }
+"1.99" = { ends = "2026-11-12", source = "https://doc.rust-lang.org/releases.html#version-11000-2026-11-12" }
+"1.100" = { ends = "2026-12-24", source = "https://doc.rust-lang.org/releases.html#version-11010-2026-12-24" }
+
+# Checked 2026-12-27 at https://github.com/pnpm/pnpm/security/policy. The
+# earlier dated rows are preserved at the publisher's pinned SECURITY.md:
+# https://raw.githubusercontent.com/pnpm/pnpm/df63e8b38891e0d416c27e2603079e2e1c9d3284/SECURITY.md
+[tools.pnpm]
+"8" = { ends = "2025-04-30", source = "https://raw.githubusercontent.com/pnpm/pnpm/df63e8b38891e0d416c27e2603079e2e1c9d3284/SECURITY.md" }
+"9" = { ends = "2026-04-30", source = "https://raw.githubusercontent.com/pnpm/pnpm/df63e8b38891e0d416c27e2603079e2e1c9d3284/SECURITY.md" }
+"10" = { ends = "2027-04-30", source = "https://github.com/pnpm/pnpm/security/policy" }
+"11" = { ends = "2027-04-30", source = "https://github.com/pnpm/pnpm/security/policy" }

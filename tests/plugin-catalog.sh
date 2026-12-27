@@ -152,3 +152,5 @@ FAKE_HANG=1 PLUGIN_TIMEOUT=3 run_plugins "$root/config/plugins.toml"
 grep -q 'exit 124' "$work/log" || fail "timeout not reported"
 plan | jq -e '.plugins.published == false and .serial == 1' > /dev/null || fail "tools release blocked by a hang"
 echo "plugin catalog workflow checks passed"
+
+"$root/tests/support-catalog.sh" "$tool"

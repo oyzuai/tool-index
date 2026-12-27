@@ -24,7 +24,14 @@ fi
 git diff --name-only --no-renames -z HEAD "$merged" > "$work/changed"
 git show HEAD:index/index.json > "$work/previous.json"
 git show "$merged:index/index.json" > "$work/next.json"
-"$GATE" "$work/changed" "$work/previous.json" "$work/next.json" > "$work/review.json"
+if git cat-file -e HEAD:index/support.json 2>/dev/null; then
+  git show HEAD:index/support.json > "$work/previous-support.json"
+fi
+if git cat-file -e "$merged:index/support.json" 2>/dev/null; then
+  git show "$merged:index/support.json" > "$work/next-support.json"
+fi
+"$GATE" "$work/changed" "$work/previous.json" "$work/next.json" \
+  "$work/previous-support.json" "$work/next-support.json" > "$work/review.json"
 decision=$(jq -r .decision "$work/review.json")
 echo "decision: ${decision//[^a-z-]/}"
 # As JSON: a line of its own could be read as a workflow command.

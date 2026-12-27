@@ -86,8 +86,10 @@ jobs:
         id: review
         run: |
           previous=$(git show HEAD:index/index.json > work/previous.json 2>/dev/null && echo "--previous work/previous.json" || true)
+          previous_support=$(git show HEAD:index/support.json > work/previous-support.json 2>/dev/null && echo "--previous-support work/previous-support.json" || true)
           ./target/release/tool-index review $previous \
-            --next index/index.json --markdown work/pr-body.md > work/review.json
+            $previous_support --next-support index/support.json --next index/index.json \
+            --markdown work/pr-body.md > work/review.json
           echo "decision=$(jq -r .decision work/review.json)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -98,6 +100,7 @@ jobs:
             index/index.json
             index/NOTICE
             index/attempts.json
+            index/support.json
             work/pr-body.md
           if-no-files-found: error
           retention-days: 3
@@ -123,7 +126,8 @@ jobs:
 
       - name: Take the index files
         run: |
-          for file in index.json NOTICE attempts.json; do
+          for file in index.json NOTICE attempts.json support.json; do
+            [ "$file" != support.json ] || [ -e "$RUNNER_TEMP/update/index/$file" ] || continue
             cp --no-dereference "$RUNNER_TEMP/update/index/$file" "index/$file"
           done
           mkdir -p work && cp "$RUNNER_TEMP/update/work/pr-body.md" work/pr-body.md
@@ -147,6 +151,7 @@ jobs:
           git config user.email "${{ steps.bot.outputs.app-slug }}[bot]@users.noreply.github.com"
           git switch -c "$branch"
           git add index/index.json index/NOTICE index/attempts.json
+          [ ! -f index/support.json ] || git add index/support.json
           git commit -m "index: update $(date -u +%Y-%m-%d)"
           # Pushed with the bot token too, so the pushes run the `verify` check.
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"

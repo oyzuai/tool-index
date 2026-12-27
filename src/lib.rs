@@ -15,4 +15,6 @@ pub mod serial;
 pub mod serving;
 pub mod sources;
 pub mod stamp;
+pub mod support;
+pub mod support_feed;
 pub mod versions;
