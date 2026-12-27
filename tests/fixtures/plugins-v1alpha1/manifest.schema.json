@@ -25,7 +25,10 @@
       "const": "plugin-manifest"
     },
     "identity": {
-      "$ref": "common.schema.json#/$defs/pluginIdentity"
+      "allOf": [
+        {"$ref": "common.schema.json#/$defs/pluginIdentity"},
+        {"type": "object", "additionalProperties": false, "properties": {"source_digest": {}, "publisher": {}, "name": {}, "version": {}}}
+      ]
     },
     "protocol_generations": {
       "type": "array",
@@ -76,12 +79,16 @@
             "$ref": "common.schema.json#/$defs/role"
           },
           "contract": {
-            "const": "builder"
+              "$ref": "common.schema.json#/$defs/role"
           },
           "features": {
             "$ref": "common.schema.json#/$defs/features"
           }
-        }
+          },
+          "allOf": [
+            {"if": {"properties": {"role": {"const": "builder"}}}, "then": {"properties": {"contract": {"const": "builder"}}}},
+            {"if": {"properties": {"role": {"const": "deployer"}}}, "then": {"properties": {"contract": {"const": "deployer"}}}}
+          ]
       }
     },
     "runtimes": {
@@ -134,7 +141,7 @@
       }
     },
     "requirements": {
-      "description": "Baseline native tools needed whatever the project contains. Source-dependent requirements come from the requirements operation.",
+      "description": "Native tools this package may require, including source-dependent and stage-specific tools. The requirements operation selects the tools actually needed by a project and its selected stages; every returned tool must be declared here.",
       "type": "array",
       "maxItems": 64,
       "items": {
@@ -166,7 +173,7 @@
             "maxItems": 64,
             "uniqueItems": true,
             "items": {
-              "$ref": "common.schema.json#/$defs/stage"
+              "$ref": "common.schema.json#/$defs/taskName"
             }
           },
           "reason": {
@@ -211,8 +218,14 @@
       "properties": {
         "source_revision": {
           "type": "string",
+            "description": "Exact producing commit when source_dirty is absent or false; base HEAD for an explicitly dirty development snapshot.",
           "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
         },
+          "source_dirty": {
+            "type": "boolean",
+            "default": false,
+            "description": "Emit only when true. Development-only source snapshot; ordinary package acquisition and release/signing tooling refuse it. Payload and compiled source-closure digests bind the actual bytes."
+          },
         "maintainer": {
           "type": "string",
           "minLength": 1,

@@ -319,7 +319,7 @@
               "const": "oci"
             },
             "reference": {
-              "description": "<registry>/<repository>@<root_digest>. Packages of publisher oyzu, and only those, use ghcr.io/oyzuai/plugins/<name>. Mirrors are not listed here: they come from organization route configuration and preserve the root digest.",
+              "description": "<registry>/<repository>@<root_digest>. Only packages of publisher oyzu use ghcr.io/oyzuai/plugins/, each as ghcr.io/oyzuai/plugins/<name>. A catalog may route a package of publisher oyzu through another registry (a company mirror); the mirror preserves the root digest and its signature referrers, and the client still requires the official signer.",
               "type": "string",
               "maxLength": 512,
               "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*(:[0-9]{1,5})?/[a-z0-9]+([._-][a-z0-9]+)*(/[a-z0-9]+([._-][a-z0-9]+)*)*@sha256:[0-9a-f]{64}$"
@@ -670,7 +670,7 @@
           "$ref": "common.schema.json#/$defs/digest"
         },
         "root_preimage": {
-          "description": "Exact base64 OCI root bytes, at most 1 MiB decoded. Required for a local Preview withdrawal; its digest, immutable marker and exact package/version are checked by the Preview authority owner.",
+          "description": "Exact base64 OCI root bytes, at most 1 MiB decoded. Required only for a local-Preview supplement withdrawal: its digest, release shape, immutable authority and exact package/version annotations must match. Original workflow and organization catalog rules are unchanged.",
           "type": "string",
           "minLength": 1,
           "maxLength": 1398104,
