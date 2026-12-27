@@ -469,13 +469,18 @@ mod tests {
 
     #[test]
     fn a_release_line_requires_an_oldest_line() {
-        let mut config = config();
-        config.index.core.get_mut("go").unwrap().oldest = None;
-        assert!(config
-            .check()
-            .unwrap_err()
-            .to_string()
-            .contains("core.go.oldest is required when line is set"));
+        for name in ["go", "java"] {
+            let mut config = config();
+            config.index.core.get_mut(name).unwrap().oldest = None;
+            let err = config.check().unwrap_err().to_string();
+            assert!(err.contains(&format!("core.{name}.oldest is required when line is set")));
+        }
+    }
+
+    #[test]
+    fn python_retains_the_3_9_line() {
+        let config = config();
+        assert_eq!(config.index.core["python"].oldest.as_deref(), Some("3.9"));
     }
 
     #[test]

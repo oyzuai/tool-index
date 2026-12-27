@@ -459,13 +459,14 @@ fn zig_provider_backfills_retained_minor_lines_without_replacing_aqua() {
     assert_eq!(zig.names, ["zig"]);
     assert!(zig.verified);
     assert_eq!(zig.line, Some(2));
-    assert_eq!(zig.oldest.as_deref(), Some("0.14"));
+    assert_eq!(zig.oldest.as_deref(), Some("0.13"));
     assert_eq!(zig.keep_records, Some(3));
     f.config.index.core.insert("zig".into(), zig);
     f.config.index.platforms = vec![
         "linux/amd64/gnu".into(),
         "darwin/amd64/native".into(),
         "linux/arm64/gnu".into(),
+        "windows/amd64/msvc".into(),
     ];
     std::fs::write(f.root.join("arm64-unsupported"), "").unwrap();
     l.tools.insert(
@@ -474,7 +475,7 @@ fn zig_provider_backfills_retained_minor_lines_without_replacing_aqua() {
             "master": {}, "0.18.0-dev.1": {},
             "0.17.0": {}, "0.16.0": {},
             "0.15.2": {}, "0.15.1": {}, "0.15.0": {},
-            "0.14.1": {}, "0.13.0": {}
+            "0.14.1": {}, "0.13.0": {}, "0.12.1": {}
         })),
     );
     let after = run(&f, l, Some(before.clone()), "2026-10-10T00:00:00Z");
@@ -487,13 +488,13 @@ fn zig_provider_backfills_retained_minor_lines_without_replacing_aqua() {
             .iter()
             .map(|v| v.version.as_str())
             .collect::<Vec<_>>(),
-        ["0.17.0", "0.16.0", "0.15.2", "0.15.1", "0.15.0", "0.14.1"]
+        ["0.17.0", "0.16.0", "0.15.2", "0.15.1", "0.15.0", "0.14.1", "0.13.0"]
     );
     // The fixture's backfill is two per line, so 0.15.2 is verified despite
     // the two newer minors; its third patch waits under the existing policy.
     let v = zig.versions.iter().find(|v| v.version == "0.15.2").unwrap();
-    assert_eq!(v.sets.len(), 3);
-    for platform in ["linux/amd64/gnu", "darwin/amd64/native"] {
+    assert_eq!(v.sets.len(), 4);
+    for platform in ["linux/amd64/gnu", "darwin/amd64/native", "windows/amd64/msvc"] {
         let record = v.sets.iter().find(|r| r["platform"] == platform).unwrap();
         assert_eq!(record["tool"]["id"], "core:zig");
         assert_eq!(record["tier"], "verified");
