@@ -4,7 +4,7 @@
 #
 # Whether the pull request needs a person is decided by the `Index review`
 # workflow, which sets the separate `index-review` commit status. An update
-# waiting for its approval shows `verify` green and `index-review` pending.
+# waiting only for its approval shows `verify` green and `index-review` pending.
 name: Verify
 
 on:
@@ -20,10 +20,17 @@ concurrency:
 
 jobs:
   verify:
+    needs: public-oyzu
+    if: always()
     runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
+      # A skipped required job counts as success, so check the dependency here.
+      - name: Require public Oyzu
+        env:
+          PUBLIC_OYZU_RESULT: ${{ needs.public-oyzu.result }}
+        run: test "$PUBLIC_OYZU_RESULT" = success
       # v4.4.0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -92,3 +99,48 @@ jobs:
           case ",$LABELS," in
             *,routine,*) [ "$decision" != review ] || { echo "labeled routine but needs review"; exit 1; } ;;
           esac
+
+  public-oyzu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+    steps:
+      # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Find what to build
+        id: find
+        run: |
+          changed=$(.github/scripts/public-oyzu.py list --base "$BASE")
+          echo "${changed:-No plugin release changed.}"
+          command=
+          if [ -n "$changed" ]; then command=check; fi
+          # A change to the check itself is tried on every plugin in the catalog.
+          if ! git diff --quiet "$BASE" HEAD -- .github/scripts/public-oyzu.py .github/samples; then
+            command=every
+          fi
+          if [ -n "$command" ] || ! git diff --quiet "$BASE" HEAD -- \
+              .github/workflows/verify-pr.yml tests/public-oyzu.py tests/verify-public-oyzu.py; then
+            python3 tests/verify-public-oyzu.py
+            python3 tests/public-oyzu.py
+          fi
+          echo "command=$command" >> "$GITHUB_OUTPUT"
+      - name: Install the public oyzu
+        if: steps.find.outputs.command != ''
+        run: |
+          curl -fsSL --retry 3 https://docs.oyzu.ai/install.sh -o "$RUNNER_TEMP/install.sh"
+          sh "$RUNNER_TEMP/install.sh" --no-modify-path --dir "$RUNNER_TEMP/oyzu"
+      - name: Build with the public oyzu
+        if: steps.find.outputs.command != ''
+        env:
+          COMMAND: ${{ steps.find.outputs.command }}
+        run: |
+          # Ubuntu 24.04 can block the user namespaces oyzu's sandbox needs.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          .github/scripts/public-oyzu.py "$COMMAND" --base "$BASE" \
+            --cli "$RUNNER_TEMP/oyzu/oyzu" --summary "$GITHUB_STEP_SUMMARY"

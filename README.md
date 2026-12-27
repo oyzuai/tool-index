@@ -217,8 +217,10 @@ was and replaces only the others, whose new records count as added records, so
 a retry that succeeds merges as routine unless it brings a new place. `serial` and `expires` are ignored, so a re-stamp
 never needs review.
 
-The `verify` check fails only on a real problem: a broken build or test, or a
-pull request labeled `routine` that is not routine. The needs-review gate, which
+The `verify` check requires a successful `public-oyzu` job and passing builds
+and tests. It rejects the `routine` label when the change needs review. Daily
+index-only updates run only the plugin comparison in `public-oyzu`, including
+when they update `index/support.json`. The needs-review gate, which
 rulesets cannot express, is the separate `index-review` commit status, set by
 the `Index review` workflow for every pull request and every review: success
 when nothing needs a person or someone with write access has approved the
@@ -455,6 +457,18 @@ maintainer, and the catalog authority) and new or removed packages. Everything a
 withdrawals included, so un-revoking a release shows. Only qualification or preview-flag
 edits are listed unmarked. Preview it locally with
 `tool-index-release plugins review --previous <old> --next config/plugins.toml`.
+
+**Tried with the public oyzu.** The `public-oyzu` job of the Verify workflow
+installs the oyzu that people get today and builds a small sample from
+`.github/samples` with every release the pull request adds or changes. The pull
+request stays blocked if the job does not succeed. A release that needs a newer
+oyzu is listed in `config/plugins-newer-oyzu.toml`. The job checks that today's
+oyzu refuses it and that the release people get instead still builds. It checks
+that release after a withdrawal or removal too, and warns when none is left.
+It builds on Linux x64 only, and only builders. The job reports publishers,
+deployers and releases without a Linux x64 build as not checked. A new builder
+needs a sample. The job has a read-only checkout and runs without secrets. Try it
+with `.github/scripts/public-oyzu.py check --cli "$(command -v oyzu)"`.
 
 ## Run it locally
 
