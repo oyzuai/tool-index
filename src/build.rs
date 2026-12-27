@@ -955,6 +955,32 @@ mod tests {
     };
 
     #[test]
+    fn helm_3_stays_with_four_newer_lines() {
+        let config = crate::config::Config::load(std::path::Path::new("config")).unwrap();
+        let helm = &config.index.core["helm"];
+        let mut versions = ["4.3.0", "4.2.0", "4.1.0", "4.0.0", "3.16.0", "3.15.0"]
+            .map(|v| version(v, false))
+            .to_vec();
+        keep_lines(&mut versions, helm);
+        let kept: Vec<_> = versions.iter().map(|v| v.version.as_str()).collect();
+        assert_eq!(kept, ["4.3.0", "4.2.0", "4.1.0", "4.0.0", "3.16.0"]);
+    }
+
+    #[test]
+    fn adding_a_release_line_preserves_existing_lines() {
+        let config = crate::config::Config::load(std::path::Path::new("config")).unwrap();
+        let go = &config.index.core["go"];
+        let mut versions = ["1.27.0", "1.26.0", "1.25.0", "1.24.0"]
+            .map(|v| version(v, false))
+            .to_vec();
+        keep_lines(&mut versions, go);
+        let mut next = vec![version("1.28.0", false)];
+        next.extend(versions.clone());
+        keep_lines(&mut next, go);
+        assert_eq!(next[1..], versions);
+    }
+
+    #[test]
     fn release_lines_keep_their_own_versions_and_backfill() {
         let names = |vs: &[Version]| vs.iter().map(|v| v.version.clone()).collect::<Vec<_>>();
         let listed = [
