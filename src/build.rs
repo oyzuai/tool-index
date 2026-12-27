@@ -325,30 +325,22 @@ fn candidates(
         .collect()
 }
 
-/// A core provider's versions, newest first, cut to `max_versions`: overall,
-/// or per release line for the newest `lines` lines, back to the `oldest` one,
-/// when it counts by line.
+/// Keep a core provider's newest `max_versions` versions overall or per line,
+/// starting at `oldest` when set.
 fn keep_lines(versions: &mut Vec<Version>, core: &CoreProvider) {
-    let mut lines: Vec<String> = Vec::new();
     let mut counts: BTreeMap<String, usize> = BTreeMap::new();
+    let oldest = core.oldest.as_deref().map(|oldest| sort_key(oldest).1);
     versions.retain(|v| {
         if core.pin.contains(&v.version) {
             return true;
         }
-        let line = core.line_of(&v.version).unwrap_or("").to_owned();
-        if !lines.contains(&line) {
-            lines.push(line.clone());
+        let line = core.line_of(&v.version).unwrap_or("");
+        if oldest.as_ref().is_some_and(|oldest| sort_key(line).1 < *oldest) {
+            return false;
         }
-        let n = counts.entry(line.clone()).or_default();
+        let n = counts.entry(line.to_owned()).or_default();
         *n += 1;
-        // Releases are digits only (`exact_release`), so lines compare as numbers.
-        core.oldest
-            .as_deref()
-            .is_none_or(|oldest| sort_key(&line).1 >= sort_key(oldest).1)
-            && core
-                .lines
-                .is_none_or(|max| lines.iter().position(|l| *l == line).unwrap_or(0) < max)
-            && *n <= core.max_versions
+        *n <= core.max_versions
     });
 }
 
@@ -931,15 +923,14 @@ mod tests {
         }
     }
 
-    fn node(lines: Option<usize>) -> CoreProvider {
+    fn node() -> CoreProvider {
         CoreProvider {
             names: vec!["node".into()],
             max_versions: 2,
             verified: true,
             line: Some(1),
-            lines,
             keep_records: Some(2),
-            oldest: None,
+            oldest: Some("20".into()),
             backfill: None,
             pin: Vec::new(),
         }
@@ -984,19 +975,14 @@ mod tests {
     fn release_lines_keep_their_own_versions_and_backfill() {
         let names = |vs: &[Version]| vs.iter().map(|v| v.version.clone()).collect::<Vec<_>>();
         let listed = [
-            "24.9.0", "24.8.0", "24.7.0", "22.20.0", "22.19.0", "20.19.5",
+            "24.9.0", "24.8.0", "24.7.0", "22.20.0", "22.19.0", "20.19.5", "9.11.2",
         ];
         let mut versions: Vec<Version> = listed.iter().map(|v| version(v, false)).collect();
-        keep_lines(&mut versions, &node(Some(2)));
-        assert_eq!(names(&versions), ["24.9.0", "24.8.0", "22.20.0", "22.19.0"]);
-
-        // `oldest` keeps every line back to that one, compared as numbers.
-        let listed = ["24.9.0", "22.20.0", "20.19.5", "9.11.2"];
-        let mut versions: Vec<Version> = listed.iter().map(|v| version(v, false)).collect();
-        let mut since = node(None);
-        since.oldest = Some("20".into());
-        keep_lines(&mut versions, &since);
-        assert_eq!(names(&versions), ["24.9.0", "22.20.0", "20.19.5"]);
+        keep_lines(&mut versions, &node());
+        assert_eq!(
+            names(&versions),
+            ["24.9.0", "24.8.0", "22.20.0", "22.19.0", "20.19.5"]
+        );
 
         // Line 24 has records; line 22 was listed before but never got any.
         // By line, 22 gets its backfill while 24 verifies only its new release.
@@ -1018,12 +1004,12 @@ mod tests {
             version("22.19.0", false),
         ];
         assert_eq!(
-            core_candidates(&versions, Some(&previous), &node(None), &VERIFIED),
+            core_candidates(&versions, Some(&previous), &node(), &VERIFIED),
             ["24.9.0", "22.20.0"]
         );
         // A provider's own backfill reaches older releases, also in a line
         // that already has records.
-        let mut deep = node(None);
+        let mut deep = node();
         deep.backfill = Some(2);
         assert_eq!(
             core_candidates(&versions, Some(&previous), &deep, &VERIFIED),
@@ -1031,8 +1017,9 @@ mod tests {
             ["24.9.0", "22.20.0", "24.8.0", "22.19.0"]
         );
         // Counted overall, the newer line's records leave 22 without any.
-        let mut flat = node(None);
+        let mut flat = node();
         flat.line = None;
+        flat.oldest = None;
         flat.keep_records = None;
         assert_eq!(
             core_candidates(&versions, Some(&previous), &flat, &VERIFIED),
@@ -1048,9 +1035,8 @@ mod tests {
                 max_versions: 1,
                 verified: true,
                 line,
-                lines: line.map(|_| 3),
                 keep_records: None,
-                oldest: None,
+                oldest: line.map(|_| "11.0".into()),
                 backfill: None,
                 pin: vec!["10.0.400".into(), "10.0.401".into()],
             };

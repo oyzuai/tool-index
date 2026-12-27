@@ -459,7 +459,7 @@ fn zig_provider_backfills_retained_minor_lines_without_replacing_aqua() {
     assert_eq!(zig.names, ["zig"]);
     assert!(zig.verified);
     assert_eq!(zig.line, Some(2));
-    assert_eq!(zig.lines, Some(3));
+    assert_eq!(zig.oldest.as_deref(), Some("0.14"));
     assert_eq!(zig.keep_records, Some(3));
     f.config.index.core.insert("zig".into(), zig);
     f.config.index.platforms = vec![
@@ -474,7 +474,7 @@ fn zig_provider_backfills_retained_minor_lines_without_replacing_aqua() {
             "master": {}, "0.18.0-dev.1": {},
             "0.17.0": {}, "0.16.0": {},
             "0.15.2": {}, "0.15.1": {}, "0.15.0": {},
-            "0.14.1": {}
+            "0.14.1": {}, "0.13.0": {}
         })),
     );
     let after = run(&f, l, Some(before.clone()), "2026-10-10T00:00:00Z");
@@ -487,7 +487,7 @@ fn zig_provider_backfills_retained_minor_lines_without_replacing_aqua() {
             .iter()
             .map(|v| v.version.as_str())
             .collect::<Vec<_>>(),
-        ["0.17.0", "0.16.0", "0.15.2", "0.15.1", "0.15.0"]
+        ["0.17.0", "0.16.0", "0.15.2", "0.15.1", "0.15.0", "0.14.1"]
     );
     // The fixture's backfill is two per line, so 0.15.2 is verified despite
     // the two newer minors; its third patch waits under the existing policy.
