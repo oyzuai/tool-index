@@ -474963,12 +474963,7 @@
             "time": "2026-10-10T14:46:59.567059913Z",
             "source": "first-seen"
           },
-          "sets": [],
-          "source": {
-            "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.1+12/OpenJDK21U-jdk-sources_21.0.1_12.tar.gz",
-            "sha256": "sha256:44bfd210d7e099556218b21197a0baf9d29b0f927de86cfcf0694936c691f180",
-            "size": 113042623
-          }
+          "sets": []
         },
         {
           "version": "21.0.0",
@@ -491494,12 +491489,7 @@
             "time": "2026-12-23T09:12:34.560154928Z",
             "source": "first-seen"
           },
-          "sets": [],
-          "source": {
-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.22+7.1/OpenJDK11U-jdk-sources_11.0.22_7.tar.gz",
-            "sha256": "sha256:727a596a0ca94c4afea649a9d5331b8d50cb34f0ed95548498edab6c2027a3d6",
-            "size": 116970976
-          }
+          "sets": []
         },
         {
           "version": "11.0.21",
