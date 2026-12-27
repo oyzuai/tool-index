@@ -106,7 +106,8 @@ jobs:
     permissions:
       contents: read
     env:
-      BASE: ${{ github.event.pull_request.base.sha }}
+      # The base branch as merged into this checkout. The event's base.sha can be older.
+      BASE: HEAD^1
     steps:
       # v7.0.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

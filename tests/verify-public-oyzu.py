@@ -32,6 +32,10 @@ class RequiredCheck(unittest.TestCase):
                 status = subprocess.run(['bash', '-e', '-c', guard[1]], env=env).returncode
                 self.assertEqual(status == 0, result == 'success')
 
+    def test_compares_with_the_merged_base(self):
+        # The checkout holds only the merge and its parents; base.sha may be neither.
+        self.assertIn('\n      BASE: HEAD^1\n', workflow.split('\n  public-oyzu:\n')[1])
+
 
 if __name__ == '__main__':
     workflow = sys.stdin.read() if sys.argv[1:] == ['--stdin'] else WORKFLOW.read_text(encoding='utf-8')
