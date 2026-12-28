@@ -238,10 +238,15 @@ impl Index {
         Ok(())
     }
 
-    /// Stable bytes: two-space indentation and a trailing newline, so the
-    /// reviewed pull request shows a readable diff.
+    /// Stable bytes: one field per line and a trailing newline, so the reviewed
+    /// pull request shows a readable diff. One space of indentation keeps the
+    /// file further below the 100 MB that GitHub accepts.
     pub fn to_bytes(&self) -> Result<Vec<u8>> {
-        let mut out = serde_json::to_vec_pretty(self)?;
+        let mut out = Vec::new();
+        let format = serde_json::ser::PrettyFormatter::with_indent(b" ");
+        self.serialize(&mut serde_json::Serializer::with_formatter(
+            &mut out, format,
+        ))?;
         out.push(b'\n');
         Ok(out)
     }

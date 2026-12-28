@@ -916,8 +916,7 @@ fn the_index_checks_withdrawal_reasons() {
     set(&mut index, "upstream assets deleted (404)".into());
     index.check().unwrap();
     let text = String::from_utf8(index.to_bytes().unwrap()).unwrap();
-    assert!(text
-        .contains("\"withdrawn\": {\n            \"reason\": \"upstream assets deleted (404)\""));
+    assert!(text.contains("\"withdrawn\": {\n      \"reason\": \"upstream assets deleted (404)\""));
     let back: Index = serde_json::from_str(&text).unwrap();
     assert_eq!(back, index);
     set(&mut index, "ü".repeat(512));

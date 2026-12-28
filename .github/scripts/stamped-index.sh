@@ -8,7 +8,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
 # Written the one way jq writes it, so no key appears twice.
-jq . "$stamped" | cmp - "$stamped"
+jq --indent 1 . "$stamped" | cmp - "$stamped"
 jq 'del(.serial, .expires)' "$stamped" > "$work/stamped"
 jq . "$committed" | cmp - "$work/stamped"
 jq -e --argjson serial "$serial" '
