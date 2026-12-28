@@ -30,6 +30,7 @@
 # Checked 2026-12-27 at https://devguide.python.org/versions/. The newer
 # releases' end dates on that page are given only to the month.
 [tools.python]
+"3.8" = { ends = "2024-10-07", source = "https://devguide.python.org/versions/" }
 "3.9" = { ends = "2025-10-31", source = "https://devguide.python.org/versions/" }
 "3.10" = { ends = "2026-10-01", source = "https://devguide.python.org/versions/" }
 

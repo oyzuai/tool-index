@@ -39,8 +39,8 @@ came in.
 
 Rust kept the newest 20 releases across all lines, leaving out 1.89 and older.
 #202 now keeps Java from 11. Java 8 waits for a newer pinned oyzu that can
-produce its records. Python still follows the publisher's current release.
-#185 will look through earlier releases and extend coverage back to Python 3.8.
+produce its records. The publisher's current Python release has only one patch
+per minor, so the job also reads earlier releases, back to Python 3.8.
 
 Under the old rule, npm 13 would have removed npm 10, which comes with
 Node.js 22. Node.js 22 is supported until 30 April 2027.
@@ -84,7 +84,7 @@ build for each tool.
 | kubectl | 1.29 | Ended 28 February 2025 |
 | Rust | 1.83 | 1.84 replaced it on 9 January 2025 |
 | Zig | 0.13 | 0.14 replaced it on 5 March 2025. Keep it through at least 5 March 2027 |
-| Python | 3.9 | Ended 31 October 2025. #185 will extend the floor to 3.8 |
+| Python | 3.8 | Ended 7 October 2024 |
 | Maven | 3.8 | End-of-life. The last release was 14 June 2025 |
 | Ant | 1.9 | Ended 19 June 2024 |
 | Gradle | 7 | Ended 31 July 2025 with Gradle 9.0 |
@@ -141,7 +141,7 @@ Three years would add .NET 6 and 7.
 [Go](https://go.dev/doc/devel/release#go1.24.0),
 [Rust](https://blog.rust-lang.org/2025/01/09/Rust-1.84.0/),
 [Zig](https://ziglang.org/download/index.json),
-[Python](https://www.python.org/downloads/release/python-390/),
+[Python](https://devguide.python.org/versions/),
 [Maven](https://maven.apache.org/docs/history.html),
 [Ant](https://ant.apache.org/antnews.html),
 [Gradle lifecycle](https://docs.gradle.org/current/userguide/feature_lifecycle.html#eol_support),
