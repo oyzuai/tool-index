@@ -84,7 +84,7 @@ breaks, and the index cannot expire for that reason.
 - **Core providers**: Oyzu's own providers, built into the job rather than
   read from the registry, indexed as `oyzu:<name>` with origin `core:<name>`:
   Java (Eclipse Temurin, listed from Adoptium), Node (nodejs.org/dist), Go
-  (go.dev/dl), .NET SDKs (Microsoft's release metadata), Python (python-build-standalone's current release), Zig
+  (go.dev/dl), .NET SDKs (Microsoft's release metadata), Python (python-build-standalone), Zig
   (ziglang.org's stable download catalog), Maven, Ant
   (archive.apache.org), Gradle (services.gradle.org), npm and pnpm (the npm
   registry), the same feeds the CLI installs from, and Helm, kubectl, k3d,
@@ -119,6 +119,13 @@ breaks, and the index cannot expire for that reason.
   every stable SDK since 8.0.100 has records,
   because the CLI installs an SDK only from a record and a project's
   `global.json` often names an old one.
+  A python-build-standalone release carries one patch of each Python minor, and
+  `oyzu tools evidence --provider python` reads the current one. For every older
+  patch since 3.8 the job finds the newest earlier release that ships it, writes
+  the record itself and has `oyzu tools evidence --set` download and check the
+  archives. Releases before August 2024 have no Windows archive under the name
+  the CLI installs, so those versions get an `unsupported` Windows record.
+  A newly found version is dated when first seen, not by the release's tag.
   Core providers with `verified = true` can `pin` exact `MAJOR.MINOR.PATCH` releases for backfill and retention beyond version, line and record limits.
   Zig admits Linux amd64 GNU, Intel macOS and Windows amd64 MSVC. The remaining
   configured targets keep explicit unsupported records. Each minor line

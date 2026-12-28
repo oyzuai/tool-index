@@ -477,9 +477,9 @@ mod tests {
     }
 
     #[test]
-    fn python_retains_the_3_9_line() {
+    fn python_retains_the_3_8_line() {
         let config = config();
-        assert_eq!(config.index.core["python"].oldest.as_deref(), Some("3.9"));
+        assert_eq!(config.index.core["python"].oldest.as_deref(), Some("3.8"));
     }
 
     #[test]

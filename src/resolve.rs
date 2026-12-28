@@ -4,8 +4,10 @@
 //! registry recipe: `oyzu tools evidence --provider` builds their records from
 //! the publisher and verifies them in one step.
 use crate::config::RegistryPin;
+use crate::python::Earlier;
 use anyhow::{bail, ensure, Context, Result};
 use serde_json::Value;
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -107,4 +109,30 @@ pub fn provider_evidence(
         args.extend(["--platform".into(), p.clone()]);
     }
     run(oyzu, &args, &verified)
+}
+
+/// Records of Python versions that only an earlier publisher release ships.
+/// The discovery records are this job's (`crate::python`); oyzu downloads and
+/// checks the archives.
+pub fn earlier_python_evidence(
+    oyzu: &Oyzu,
+    versions: &[String],
+    earlier: &BTreeMap<String, Earlier>,
+    platforms: &[String],
+    work: &Path,
+) -> Result<Value> {
+    let discovery = work.join("core__python.earlier.discovery.json");
+    let document = crate::python::discovery(versions, earlier, platforms)?;
+    std::fs::write(&discovery, serde_json::to_vec(&document)?)?;
+    let args = vec![
+        "tools".into(),
+        "evidence".into(),
+        "--set".into(),
+        discovery.display().to_string(),
+    ];
+    run(
+        oyzu,
+        &args,
+        &work.join("core__python.earlier.verified.json"),
+    )
 }
