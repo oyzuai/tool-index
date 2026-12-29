@@ -5479,6 +5479,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.9.7",
+          "released": {
+            "time": "2026-12-29T04:47:01Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.9.6",
           "released": {
             "time": "2026-12-27T22:40:44Z",
@@ -5866,14 +5874,6 @@
           "version": "0.4.0",
           "released": {
             "time": "2026-03-03T13:44:57Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.4.0-alpha.7",
-          "released": {
-            "time": "2026-02-28T22:14:13Z",
             "source": "publisher"
           },
           "sets": []
@@ -21785,6 +21785,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.15.5",
+          "released": {
+            "time": "2026-12-29T02:51:14Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.15.4",
           "released": {
             "time": "2026-12-28T05:59:07Z",
@@ -22175,14 +22183,6 @@
             "source": "publisher"
           },
           "sets": []
-        },
-        {
-          "version": "1.12.1",
-          "released": {
-            "time": "2026-09-14T11:23:26Z",
-            "source": "publisher"
-          },
-          "sets": []
         }
       ]
     },
@@ -22414,6 +22414,38 @@
       "origin": "aqua:alltuner/mise-completions-sync",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.5.28",
+          "released": {
+            "time": "2026-12-29T07:42:05Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.5.27",
+          "released": {
+            "time": "2026-12-28T18:17:07Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.5.26",
+          "released": {
+            "time": "2026-12-28T15:07:56Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.5.25",
+          "released": {
+            "time": "2026-12-28T14:14:28Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.5.24",
           "released": {
@@ -23897,6 +23929,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.2.0",
+          "released": {
+            "time": "2026-12-28T18:24:27Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.1.1",
           "released": {
             "time": "2026-12-27T15:39:02Z",
@@ -24985,6 +25025,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.7.3",
+          "released": {
+            "time": "2026-12-29T01:10:18Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.7.2",
           "released": {
             "time": "2026-12-28T07:49:06Z",
@@ -25294,6 +25342,14 @@
       "origin": "aqua:anomalyco/opencode",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "2.7.0",
+          "released": {
+            "time": "2026-12-29T08:51:22Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "2.6.7",
           "released": {
@@ -25682,14 +25738,6 @@
           "version": "1.18.21",
           "released": {
             "time": "2026-08-21T14:51:11Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.18.20",
-          "released": {
-            "time": "2026-08-21T08:09:31Z",
             "source": "publisher"
           },
           "sets": []
@@ -61262,6 +61310,14 @@
           "sets": []
         },
         {
+          "version": "2.44.9",
+          "released": {
+            "time": "2026-12-29T11:03:44.971121636Z",
+            "source": "first-seen"
+          },
+          "sets": []
+        },
+        {
           "version": "2.44.8",
           "released": {
             "time": "2026-12-26T10:02:37.370275656Z",
@@ -61641,14 +61697,6 @@
           "version": "2.38.2",
           "released": {
             "time": "2026-10-20T08:37:47.314490092Z",
-            "source": "first-seen"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.38.1",
-          "released": {
-            "time": "2026-10-15T08:24:37.512703845Z",
             "source": "first-seen"
           },
           "sets": []
@@ -62889,6 +62937,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.12.1-preview.20261228.1",
+          "released": {
+            "time": "2026-12-29T02:10:59Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.12.1-preview.20261227.1",
           "released": {
             "time": "2026-12-28T02:19:16Z",
@@ -62916,14 +62972,6 @@
           "version": "2.12.1-preview.20261224.1",
           "released": {
             "time": "2026-12-25T02:12:41Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.12.1-preview.20261223.1",
-          "released": {
-            "time": "2026-12-23T05:04:12Z",
             "source": "publisher"
           },
           "sets": []
@@ -68402,6 +68450,14 @@
       "origin": "aqua:babarot/gh-infra",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.26.1",
+          "released": {
+            "time": "2026-12-29T00:21:14Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.26.0",
           "released": {
@@ -76981,6 +77037,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.40.0",
+          "released": {
+            "time": "2026-12-28T16:45:37Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.39.0",
           "released": {
             "time": "2026-12-22T22:01:27Z",
@@ -77368,14 +77432,6 @@
           "version": "2.4.0",
           "released": {
             "time": "2023-04-26T16:49:34Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.3.1",
-          "released": {
-            "time": "2023-03-31T01:26:59Z",
             "source": "publisher"
           },
           "sets": []
@@ -92351,6 +92407,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.4.20",
+          "released": {
+            "time": "2026-12-29T11:03:44.971121636Z",
+            "source": "first-seen"
+          },
+          "sets": []
+        },
+        {
+          "version": "3.4.19",
+          "released": {
+            "time": "2026-12-29T11:03:44.971121636Z",
+            "source": "first-seen"
+          },
+          "sets": []
+        },
+        {
           "version": "3.4.18",
           "released": {
             "time": "2026-12-28T11:30:22.486449039Z",
@@ -92728,22 +92800,6 @@
         },
         {
           "version": "3.3.2",
-          "released": {
-            "time": "2026-10-11T10:04:54.495778694Z",
-            "source": "first-seen"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.3.1",
-          "released": {
-            "time": "2026-10-11T10:04:54.495778694Z",
-            "source": "first-seen"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.3.0",
           "released": {
             "time": "2026-10-11T10:04:54.495778694Z",
             "source": "first-seen"
@@ -102097,6 +102153,14 @@
       "origin": "aqua:bytecodealliance/wasm-pkg-tools",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.16.4",
+          "released": {
+            "time": "2026-12-28T20:02:30Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.16.3",
           "released": {
@@ -117760,6 +117824,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.74.0",
+          "released": {
+            "time": "2026-12-29T05:48:51Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.73.0",
           "released": {
             "time": "2026-12-28T07:35:30Z",
@@ -118147,14 +118219,6 @@
           "version": "1.47.5",
           "released": {
             "time": "2026-09-02T17:03:41Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.47.4",
-          "released": {
-            "time": "2026-08-24T22:14:28Z",
             "source": "publisher"
           },
           "sets": []
@@ -124570,6 +124634,14 @@
       "origin": "aqua:charmbracelet/glow",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "3.1.1",
+          "released": {
+            "time": "2026-12-29T03:20:50Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "3.1.0",
           "released": {
@@ -138346,6 +138418,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.236.1-nightly.52418693183",
+          "released": {
+            "time": "2026-12-29T01:18:21Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.236.1-nightly.52196127479",
           "released": {
             "time": "2026-12-28T01:15:29Z",
@@ -138373,14 +138453,6 @@
           "version": "1.236.1-nightly.51694731132",
           "released": {
             "time": "2026-12-25T01:10:42Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.236.1-nightly.51474009963",
-          "released": {
-            "time": "2026-12-24T01:12:56Z",
             "source": "publisher"
           },
           "sets": []
@@ -181443,6 +181515,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.26.0-alpha1",
+          "released": {
+            "time": "2026-12-28T19:04:24Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.25.6",
           "released": {
             "time": "2026-11-20T20:08:00Z",
@@ -181686,14 +181766,6 @@
           "version": "1.22.5",
           "released": {
             "time": "2023-11-27T19:08:29Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.22.5-rc2",
-          "released": {
-            "time": "2023-11-27T16:51:44Z",
             "source": "publisher"
           },
           "sets": []
@@ -181953,6 +182025,14 @@
           "sets": []
         },
         {
+          "version": "0.44.0-snapshot+20261229031616-20ba2147",
+          "released": {
+            "time": "2026-12-29T03:52:46Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.44.0-snapshot+20261228031344-20ba2147",
           "released": {
             "time": "2026-12-28T03:53:26Z",
@@ -181980,14 +182060,6 @@
           "version": "0.44.0-snapshot+20261224031148-20ba2147",
           "released": {
             "time": "2026-12-24T03:54:23Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.44.0-snapshot+20261222031153-20ba2147",
-          "released": {
-            "time": "2026-12-22T03:50:52Z",
             "source": "publisher"
           },
           "sets": []
@@ -208560,25 +208632,25 @@
           "sets": []
         },
         {
+          "version": "3.0.0-rc15",
+          "released": {
+            "time": "2026-12-28T23:52:03Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "3.0.0-rc14",
+          "released": {
+            "time": "2026-12-28T17:25:58Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.0.0-rc13",
           "released": {
             "time": "2026-12-27T03:45:46Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.0.0-rc12",
-          "released": {
-            "time": "2026-12-26T20:45:39Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.0.0-rc11",
-          "released": {
-            "time": "2026-12-24T03:00:38Z",
             "source": "publisher"
           },
           "sets": []
@@ -275253,6 +275325,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "57.0.0",
+          "released": {
+            "time": "2026-12-28T17:31:43Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "56.0.1",
           "released": {
             "time": "2026-12-27T12:42:27Z",
@@ -275640,14 +275720,6 @@
           "version": "43.1.2",
           "released": {
             "time": "2026-10-27T09:10:36Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "43.1.1",
-          "released": {
-            "time": "2026-10-27T06:30:26Z",
             "source": "publisher"
           },
           "sets": []
@@ -307009,6 +307081,535 @@
       "serving_class": "cache",
       "versions": [
         {
+          "version": "0.5.43",
+          "released": {
+            "time": "2026-12-28T19:16:45Z",
+            "source": "publisher"
+          },
+          "sets": [
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "flyctl",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  },
+                  {
+                    "name": "fly",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:17c371b885e15dcd6f19952a7b72cd5fdc41e844d761ffbebe28450dbcb271f8",
+                "full": "sha256:12edff21a32d7448056ee138b79e2cc6992c0eeaa168c42d5200c3f698e48cf8"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "flyctl_0.5.43_macOS_x86_64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "darwin/amd64/native",
+              "reason": null,
+              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:superfly/flyctl",
+                "name": "superfly/flyctl",
+                "publisher": "superfly",
+                "repository": "superfly/flyctl"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.43/flyctl_0.5.43_macOS_x86_64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.43/flyctl_0.5.43_checksums.txt"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:0c4c16f8bb0d68780fccf20838fd59ab018cbdd4ae64c95386caf4be7a4a671f",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "0c4c16f8bb0d68780fccf20838fd59ab018cbdd4ae64c95386caf4be7a4a671f"
+                  },
+                  "size": 56340640
+                },
+                "lock": {
+                  "evidence_digest": "sha256:3a615ce524357a1f9af839eda4a4e4b0d436866accaaf0efc087b6a5ba15e017",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:0c4c16f8bb0d68780fccf20838fd59ab018cbdd4ae64c95386caf4be7a4a671f",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[9]",
+                "normalized": "0.5.43",
+                "requested": "v0.5.43",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "flyctl",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  },
+                  {
+                    "name": "fly",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:1ca0699c7f24a0fb65f24c894a7b54350ee79ce8ed7f0ec6948e4131f2640717",
+                "full": "sha256:f162c563dae8b94445ed3ee276609a8693a0265210522c29c0faeda393f0a17d"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "flyctl_0.5.43_macOS_arm64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "darwin/arm64/native",
+              "reason": null,
+              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:superfly/flyctl",
+                "name": "superfly/flyctl",
+                "publisher": "superfly",
+                "repository": "superfly/flyctl"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.43/flyctl_0.5.43_macOS_arm64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.43/flyctl_0.5.43_checksums.txt"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:3790a818d301d8a9b1380d225836d69546821b8ba22bcf6aeade87e4f474ea94",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "3790a818d301d8a9b1380d225836d69546821b8ba22bcf6aeade87e4f474ea94"
+                  },
+                  "size": 53134940
+                },
+                "lock": {
+                  "evidence_digest": "sha256:3a615ce524357a1f9af839eda4a4e4b0d436866accaaf0efc087b6a5ba15e017",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:3790a818d301d8a9b1380d225836d69546821b8ba22bcf6aeade87e4f474ea94",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[9]",
+                "normalized": "0.5.43",
+                "requested": "v0.5.43",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "flyctl",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  },
+                  {
+                    "name": "fly",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:6b41e6bf3aa3a0c7ad71e7188040602a6bc353b7d046ab7527c7aab9a03abd9e",
+                "full": "sha256:e3d2625be8da96a0c732d4a4bbffbe334bd2713d53dd25427d0d798874671fa6"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "flyctl_0.5.43_Linux_x86_64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "linux/amd64/gnu",
+              "reason": null,
+              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:superfly/flyctl",
+                "name": "superfly/flyctl",
+                "publisher": "superfly",
+                "repository": "superfly/flyctl"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.43/flyctl_0.5.43_Linux_x86_64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.43/flyctl_0.5.43_checksums.txt"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:504234e05ff4f43e915ed9ab3a500cc9b1fc8c5681a884e69fbead0b9e451a45",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "504234e05ff4f43e915ed9ab3a500cc9b1fc8c5681a884e69fbead0b9e451a45"
+                  },
+                  "size": 54540395
+                },
+                "lock": {
+                  "evidence_digest": "sha256:3a615ce524357a1f9af839eda4a4e4b0d436866accaaf0efc087b6a5ba15e017",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:504234e05ff4f43e915ed9ab3a500cc9b1fc8c5681a884e69fbead0b9e451a45",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[9]",
+                "normalized": "0.5.43",
+                "requested": "v0.5.43",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "flyctl",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  },
+                  {
+                    "name": "fly",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:88a5c1cb132f2fdf4fe110083cc36f063fb2031bca6b4cc0c4fe859c092ed56b",
+                "full": "sha256:5fe1df1d5eed6ee1c7ef2189cc564141eac98acb12c327e8e9df1cb2c5ebd654"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "flyctl_0.5.43_Linux_arm64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "linux/arm64/gnu",
+              "reason": null,
+              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:superfly/flyctl",
+                "name": "superfly/flyctl",
+                "publisher": "superfly",
+                "repository": "superfly/flyctl"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.43/flyctl_0.5.43_Linux_arm64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.43/flyctl_0.5.43_checksums.txt"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:c879d1d605b999b5e8a111069719575993843c218fa1951a1cb5dae04a8e9907",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "c879d1d605b999b5e8a111069719575993843c218fa1951a1cb5dae04a8e9907"
+                  },
+                  "size": 50182713
+                },
+                "lock": {
+                  "evidence_digest": "sha256:3a615ce524357a1f9af839eda4a4e4b0d436866accaaf0efc087b6a5ba15e017",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:c879d1d605b999b5e8a111069719575993843c218fa1951a1cb5dae04a8e9907",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[9]",
+                "normalized": "0.5.43",
+                "requested": "v0.5.43",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "flyctl",
+                    "origin": "recipe",
+                    "src": "flyctl.exe"
+                  },
+                  {
+                    "name": "fly",
+                    "origin": "recipe",
+                    "src": "flyctl.exe"
+                  }
+                ],
+                "format": "zip",
+                "layout_kind": "zip"
+              },
+              "digests": {
+                "declared": "sha256:c2c183066c9091e4ddecbafe8fde2fa09c63aa8c8ec92c41420ad7533601a65b",
+                "full": "sha256:2313a1dcd0dc739cb1519ea6d32dbef9768462d61ef03825c1aff6fc137864da"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "flyctl_0.5.43_Windows_x86_64.zip"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "windows/amd64/msvc",
+              "reason": null,
+              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:superfly/flyctl",
+                "name": "superfly/flyctl",
+                "publisher": "superfly",
+                "repository": "superfly/flyctl"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.43/flyctl_0.5.43_Windows_x86_64.zip"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.43/flyctl_0.5.43_checksums.txt"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:e59c96a90549b1fdab6d26670c5f03e651d234827ed83e533d8bdf737d63178e",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "e59c96a90549b1fdab6d26670c5f03e651d234827ed83e533d8bdf737d63178e"
+                  },
+                  "size": 55228884
+                },
+                "lock": {
+                  "evidence_digest": "sha256:3a615ce524357a1f9af839eda4a4e4b0d436866accaaf0efc087b6a5ba15e017",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:e59c96a90549b1fdab6d26670c5f03e651d234827ed83e533d8bdf737d63178e",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[9]",
+                "normalized": "0.5.43",
+                "requested": "v0.5.43",
+                "source": "requested"
+              }
+            }
+          ]
+        },
+        {
           "version": "0.5.42",
           "released": {
             "time": "2026-12-24T19:14:54Z",
@@ -311775,528 +312376,7 @@
             "time": "2026-12-13T01:38:25Z",
             "source": "publisher"
           },
-          "sets": [
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "flyctl",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  },
-                  {
-                    "name": "fly",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:e53c1dad48da5de074fdbddbb523f5970cb3a187b75fb2dada2f7cb3703133e8",
-                "full": "sha256:e0451c2aa5ec0b639759c916b4f2ff421d8f5763908e5c19e94458e01d753d3b"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "flyctl_0.5.33_macOS_x86_64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                }
-              ],
-              "platform": "darwin/amd64/native",
-              "reason": null,
-              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:superfly/flyctl",
-                "name": "superfly/flyctl",
-                "publisher": "superfly",
-                "repository": "superfly/flyctl"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.33/flyctl_0.5.33_macOS_x86_64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.33/flyctl_0.5.33_checksums.txt"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:cc07c2f30c2fc7043438f6491be59d850c601a074f4fc3551f438351bae2721e",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "cc07c2f30c2fc7043438f6491be59d850c601a074f4fc3551f438351bae2721e"
-                  },
-                  "size": 57466684
-                },
-                "lock": {
-                  "evidence_digest": "sha256:19b140fb8bf3daf742f30f58f5dd0897670bb32a33e00e606e24cc832aa64383",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:cc07c2f30c2fc7043438f6491be59d850c601a074f4fc3551f438351bae2721e",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[9]",
-                "normalized": "0.5.33",
-                "requested": "v0.5.33",
-                "source": "requested"
-              }
-            },
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "flyctl",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  },
-                  {
-                    "name": "fly",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:8f8cbbb8a8e3babea1db1bf61879c1f1917cedef0bc221c4de142dc1aa8a2fb0",
-                "full": "sha256:3d8aa59860ac8e75231dde1bb00b55768d1fa06a2f5e9948eef8a11659aaefba"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "flyctl_0.5.33_macOS_arm64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                }
-              ],
-              "platform": "darwin/arm64/native",
-              "reason": null,
-              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:superfly/flyctl",
-                "name": "superfly/flyctl",
-                "publisher": "superfly",
-                "repository": "superfly/flyctl"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.33/flyctl_0.5.33_macOS_arm64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.33/flyctl_0.5.33_checksums.txt"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:84b779ff94950c996f39d5978eed7418eab8d127e917168903e54cd5d5e23305",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "84b779ff94950c996f39d5978eed7418eab8d127e917168903e54cd5d5e23305"
-                  },
-                  "size": 54122759
-                },
-                "lock": {
-                  "evidence_digest": "sha256:19b140fb8bf3daf742f30f58f5dd0897670bb32a33e00e606e24cc832aa64383",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:84b779ff94950c996f39d5978eed7418eab8d127e917168903e54cd5d5e23305",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[9]",
-                "normalized": "0.5.33",
-                "requested": "v0.5.33",
-                "source": "requested"
-              }
-            },
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "flyctl",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  },
-                  {
-                    "name": "fly",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:05a59aca75eef90892111ff054a6bfb76629cc8d53a871757797403192a018ec",
-                "full": "sha256:c6499679c928e1deb2e05b96d58cc13049419d230c4364a31f313d12e63d2bba"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "flyctl_0.5.33_Linux_x86_64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                }
-              ],
-              "platform": "linux/amd64/gnu",
-              "reason": null,
-              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:superfly/flyctl",
-                "name": "superfly/flyctl",
-                "publisher": "superfly",
-                "repository": "superfly/flyctl"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.33/flyctl_0.5.33_Linux_x86_64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.33/flyctl_0.5.33_checksums.txt"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:56468699d01cdc278ad5b6269e7f5f74bc0ab63863f96c4c1b8f0873881d6a57",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "56468699d01cdc278ad5b6269e7f5f74bc0ab63863f96c4c1b8f0873881d6a57"
-                  },
-                  "size": 55477534
-                },
-                "lock": {
-                  "evidence_digest": "sha256:19b140fb8bf3daf742f30f58f5dd0897670bb32a33e00e606e24cc832aa64383",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:56468699d01cdc278ad5b6269e7f5f74bc0ab63863f96c4c1b8f0873881d6a57",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[9]",
-                "normalized": "0.5.33",
-                "requested": "v0.5.33",
-                "source": "requested"
-              }
-            },
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "flyctl",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  },
-                  {
-                    "name": "fly",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:b0dacb99211a9e5c7c2ba1d02904e4b5f74db542cce805302a61243e0df6d1a4",
-                "full": "sha256:634cc76b6133af9247f75642e910a18240eb9406655dcc4488a90fb04e8ff61a"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "flyctl_0.5.33_Linux_arm64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                }
-              ],
-              "platform": "linux/arm64/gnu",
-              "reason": null,
-              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:superfly/flyctl",
-                "name": "superfly/flyctl",
-                "publisher": "superfly",
-                "repository": "superfly/flyctl"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.33/flyctl_0.5.33_Linux_arm64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.33/flyctl_0.5.33_checksums.txt"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:bdc103ea44b3db4f09321fec49991616a65ad16d2ac22d8e3270eca6463ad036",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "bdc103ea44b3db4f09321fec49991616a65ad16d2ac22d8e3270eca6463ad036"
-                  },
-                  "size": 50981729
-                },
-                "lock": {
-                  "evidence_digest": "sha256:19b140fb8bf3daf742f30f58f5dd0897670bb32a33e00e606e24cc832aa64383",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:bdc103ea44b3db4f09321fec49991616a65ad16d2ac22d8e3270eca6463ad036",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[9]",
-                "normalized": "0.5.33",
-                "requested": "v0.5.33",
-                "source": "requested"
-              }
-            },
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "flyctl",
-                    "origin": "recipe",
-                    "src": "flyctl.exe"
-                  },
-                  {
-                    "name": "fly",
-                    "origin": "recipe",
-                    "src": "flyctl.exe"
-                  }
-                ],
-                "format": "zip",
-                "layout_kind": "zip"
-              },
-              "digests": {
-                "declared": "sha256:8f7d49717496460db5ce65c7f19d7fb11f2704908bed416f27a3c194bbb85684",
-                "full": "sha256:b900198dfa6774c63dc10d111fb5955cd67a06a1fbb9bd45feed37bb07c68e10"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "flyctl_0.5.33_Windows_x86_64.zip"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                }
-              ],
-              "platform": "windows/amd64/msvc",
-              "reason": null,
-              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:superfly/flyctl",
-                "name": "superfly/flyctl",
-                "publisher": "superfly",
-                "repository": "superfly/flyctl"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.33/flyctl_0.5.33_Windows_x86_64.zip"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.33/flyctl_0.5.33_checksums.txt"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:157406c6cfabaeef436140f3711bfa7f595b676bfd9c935feec3dd9861e56b30",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "157406c6cfabaeef436140f3711bfa7f595b676bfd9c935feec3dd9861e56b30"
-                  },
-                  "size": 56049654
-                },
-                "lock": {
-                  "evidence_digest": "sha256:19b140fb8bf3daf742f30f58f5dd0897670bb32a33e00e606e24cc832aa64383",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:157406c6cfabaeef436140f3711bfa7f595b676bfd9c935feec3dd9861e56b30",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[9]",
-                "normalized": "0.5.33",
-                "requested": "v0.5.33",
-                "source": "requested"
-              }
-            }
-          ]
+          "sets": []
         },
         {
           "version": "0.5.32",
@@ -312606,14 +312686,6 @@
           "version": "0.4.118",
           "released": {
             "time": "2026-10-14T19:13:32Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.4.117",
-          "released": {
-            "time": "2026-10-13T19:13:23Z",
             "source": "publisher"
           },
           "sets": []
@@ -326474,6 +326546,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.35.33",
+          "released": {
+            "time": "2026-12-28T23:05:06Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.35.32",
           "released": {
             "time": "2026-12-21T21:20:50Z",
@@ -326861,14 +326941,6 @@
           "version": "1.25.0",
           "released": {
             "time": "2019-12-09T19:16:19Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.24.1",
-          "released": {
-            "time": "2019-11-26T01:31:50Z",
             "source": "publisher"
           },
           "sets": []
@@ -372299,6 +372371,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.6.5",
+          "released": {
+            "time": "2026-12-29T03:24:10Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.6.4",
           "released": {
             "time": "2026-12-24T04:25:48Z",
@@ -372686,14 +372766,6 @@
           "version": "1.4.2",
           "released": {
             "time": "2026-10-18T00:36:59Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.4.1",
-          "released": {
-            "time": "2026-10-17T20:43:34Z",
             "source": "publisher"
           },
           "sets": []
@@ -395316,6 +395388,14 @@
           "sets": []
         },
         {
+          "version": "3.2.8",
+          "released": {
+            "time": "2026-12-29T06:13:30Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.2.7",
           "released": {
             "time": "2026-11-30T15:56:47Z",
@@ -395383,6 +395463,14 @@
           "version": "3.2.0-rc.0",
           "released": {
             "time": "2026-08-03T11:42:22Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "3.1.12",
+          "released": {
+            "time": "2026-12-29T05:59:12Z",
             "source": "publisher"
           },
           "sets": []
@@ -395687,22 +395775,6 @@
           "version": "2.17.0",
           "released": {
             "time": "2025-08-15T17:03:11Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.16.2",
-          "released": {
-            "time": "2025-10-23T17:27:54Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.16.1",
-          "released": {
-            "time": "2025-06-24T23:34:26Z",
             "source": "publisher"
           },
           "sets": []
@@ -395729,6 +395801,14 @@
           "sets": []
         },
         {
+          "version": "3.2.8",
+          "released": {
+            "time": "2026-12-29T06:13:30Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.2.7",
           "released": {
             "time": "2026-11-30T15:56:47Z",
@@ -395796,6 +395876,14 @@
           "version": "3.2.0-rc.0",
           "released": {
             "time": "2026-08-03T11:42:22Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "3.1.12",
+          "released": {
+            "time": "2026-12-29T05:59:12Z",
             "source": "publisher"
           },
           "sets": []
@@ -396100,22 +396188,6 @@
           "version": "2.17.0",
           "released": {
             "time": "2025-08-15T17:03:11Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.16.2",
-          "released": {
-            "time": "2025-10-23T17:27:54Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.16.1",
-          "released": {
-            "time": "2025-06-24T23:34:26Z",
             "source": "publisher"
           },
           "sets": []
@@ -396136,6 +396208,14 @@
           "sets": []
         },
         {
+          "version": "3.2.8",
+          "released": {
+            "time": "2026-12-29T06:13:30Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.2.7",
           "released": {
             "time": "2026-11-30T15:56:47Z",
@@ -396203,6 +396283,14 @@
           "version": "3.2.0-rc.0",
           "released": {
             "time": "2026-08-03T11:42:22Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "3.1.12",
+          "released": {
+            "time": "2026-12-29T05:59:12Z",
             "source": "publisher"
           },
           "sets": []
@@ -396507,22 +396595,6 @@
           "version": "2.17.0",
           "released": {
             "time": "2025-08-15T17:03:11Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.16.2",
-          "released": {
-            "time": "2025-10-23T17:27:54Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.16.1",
-          "released": {
-            "time": "2025-06-24T23:34:26Z",
             "source": "publisher"
           },
           "sets": []
@@ -419057,6 +419129,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.51.11",
+          "released": {
+            "time": "2026-12-29T01:53:59Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.51.10",
           "released": {
             "time": "2026-12-15T11:26:38Z",
@@ -419116,6 +419196,14 @@
           "version": "2.51.1",
           "released": {
             "time": "2026-10-20T16:58:59Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "2.50.12",
+          "released": {
+            "time": "2026-12-29T01:54:27Z",
             "source": "publisher"
           },
           "sets": []
@@ -419436,22 +419524,6 @@
           "version": "2.45.11",
           "released": {
             "time": "2026-11-03T16:12:27Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.45.9",
-          "released": {
-            "time": "2026-10-20T16:57:31Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.45.8",
-          "released": {
-            "time": "2026-08-05T23:03:24Z",
             "source": "publisher"
           },
           "sets": []
@@ -451059,6 +451131,14 @@
       "origin": "aqua:hickford/git-credential-oauth",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.19.0",
+          "released": {
+            "time": "2026-12-28T14:37:49Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.18.2",
           "released": {
@@ -506848,6 +506928,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.57.0",
+          "released": {
+            "time": "2026-12-29T05:21:29Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "1.56.0",
+          "released": {
+            "time": "2026-12-29T00:05:02Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.55.0",
           "released": {
             "time": "2026-12-25T17:19:41Z",
@@ -507227,22 +507323,6 @@
           "version": "1.17.0",
           "released": {
             "time": "2026-03-09T05:26:53Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.16.1",
-          "released": {
-            "time": "2026-03-08T01:55:12Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.15.1",
-          "released": {
-            "time": "2026-03-02T14:30:30Z",
             "source": "publisher"
           },
           "sets": []
@@ -507797,6 +507877,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2026.12.21",
+          "released": {
+            "time": "2026-12-28T11:33:57Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2026.12.20",
           "released": {
             "time": "2026-12-27T13:11:00Z",
@@ -508187,14 +508275,6 @@
             "source": "publisher"
           },
           "sets": []
-        },
-        {
-          "version": "2026.10.13",
-          "released": {
-            "time": "2026-10-17T18:29:52Z",
-            "source": "publisher"
-          },
-          "sets": []
         }
       ]
     },
@@ -508466,6 +508546,14 @@
       "origin": "aqua:jdx/pitchfork",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "2.42.0",
+          "released": {
+            "time": "2026-12-29T06:25:36Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "2.41.0",
           "released": {
@@ -508854,14 +508942,6 @@
           "version": "2.3.0",
           "released": {
             "time": "2026-03-31T12:27:01Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.2.0",
-          "released": {
-            "time": "2026-03-24T22:44:46Z",
             "source": "publisher"
           },
           "sets": []
@@ -509471,6 +509551,46 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.17.160",
+          "released": {
+            "time": "2026-12-28T22:13:48Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "3.17.159",
+          "released": {
+            "time": "2026-12-28T21:58:24Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "3.17.158",
+          "released": {
+            "time": "2026-12-28T21:48:23Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "3.17.157",
+          "released": {
+            "time": "2026-12-28T21:23:40Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "3.17.156",
+          "released": {
+            "time": "2026-12-28T21:09:35Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.17.155",
           "released": {
             "time": "2026-12-23T22:28:07Z",
@@ -509826,46 +509946,6 @@
           "version": "3.17.111",
           "released": {
             "time": "2026-09-18T02:14:49Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.17.110",
-          "released": {
-            "time": "2026-09-18T01:58:11Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.17.109",
-          "released": {
-            "time": "2026-09-18T01:34:40Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.17.108",
-          "released": {
-            "time": "2026-09-18T01:22:47Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.17.107",
-          "released": {
-            "time": "2026-09-18T00:57:34Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.17.106",
-          "released": {
-            "time": "2026-09-17T10:00:40Z",
             "source": "publisher"
           },
           "sets": []
@@ -551164,6 +551244,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.27.1",
+          "released": {
+            "time": "2026-12-28T20:53:15Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.27.0",
           "released": {
             "time": "2026-12-23T18:58:37Z",
@@ -551551,14 +551639,6 @@
           "version": "1.16.1",
           "released": {
             "time": "2021-08-17T21:05:46Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.16.0",
-          "released": {
-            "time": "2021-07-21T16:19:31Z",
             "source": "publisher"
           },
           "sets": []
@@ -632855,6 +632935,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.0.16",
+          "released": {
+            "time": "2026-12-29T02:48:21Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.0.15",
           "released": {
             "time": "2026-11-17T04:25:10Z",
@@ -641664,6 +641752,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.11.4",
+          "released": {
+            "time": "2026-12-29T02:51:36Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.11.3",
           "released": {
             "time": "2026-12-15T13:42:04Z",
@@ -643767,6 +643863,22 @@
       "origin": "aqua:mackee/go-readability",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.4.0",
+          "released": {
+            "time": "2026-12-29T07:47:16Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.4.0-rc.1",
+          "released": {
+            "time": "2026-12-29T07:38:58Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.3.1",
           "released": {
@@ -660284,6 +660396,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.6.0",
+          "released": {
+            "time": "2026-12-28T15:35:11Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.5.1",
           "released": {
             "time": "2026-12-25T19:22:14Z",
@@ -661026,6 +661146,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.301.0",
+          "released": {
+            "time": "2026-12-28T22:21:59Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.300.1",
           "released": {
             "time": "2026-12-25T08:09:54Z",
@@ -661413,14 +661541,6 @@
           "version": "3.256.0",
           "released": {
             "time": "2026-09-10T01:17:45Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.255.0",
-          "released": {
-            "time": "2026-09-09T14:28:06Z",
             "source": "publisher"
           },
           "sets": []
@@ -673874,6 +673994,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.27.0",
+          "released": {
+            "time": "2026-12-29T00:40:17Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.27.0-beta.0",
           "released": {
             "time": "2026-12-23T13:53:28Z",
@@ -674261,14 +674389,6 @@
           "version": "0.9.0",
           "released": {
             "time": "2026-04-08T14:27:30Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.8.1",
-          "released": {
-            "time": "2026-03-30T04:16:22Z",
             "source": "publisher"
           },
           "sets": []
@@ -675426,6 +675546,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.0.0-alpha.4",
+          "released": {
+            "time": "2026-12-29T07:32:46Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.0.0-alpha.3",
           "released": {
             "time": "2026-12-23T20:31:48Z",
@@ -675816,14 +675944,6 @@
             "source": "publisher"
           },
           "sets": []
-        },
-        {
-          "version": "2.0.0",
-          "released": {
-            "time": "2026-02-18T21:57:11Z",
-            "source": "publisher"
-          },
-          "sets": []
         }
       ]
     },
@@ -675832,6 +675952,14 @@
       "origin": "aqua:moonrepo/proto",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.65.3",
+          "released": {
+            "time": "2026-12-29T01:01:35Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.65.2",
           "released": {
@@ -676220,14 +676348,6 @@
           "version": "0.52.4",
           "released": {
             "time": "2025-09-05T18:41:37Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.52.3",
-          "released": {
-            "time": "2025-09-01T19:34:03Z",
             "source": "publisher"
           },
           "sets": []
@@ -689139,6 +689259,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.60.0",
+          "released": {
+            "time": "2026-12-29T07:41:43Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.59.0",
           "released": {
             "time": "2026-12-24T22:08:28Z",
@@ -689526,14 +689654,6 @@
           "version": "0.35.0",
           "released": {
             "time": "2023-05-11T02:50:17Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.34.2",
-          "released": {
-            "time": "2023-05-08T14:01:06Z",
             "source": "publisher"
           },
           "sets": []
@@ -742571,25 +742691,25 @@
           "sets": []
         },
         {
+          "version": "0.20.5-alpha-fbbac1f1",
+          "released": {
+            "time": "2026-12-29T08:13:46Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.20.5-alpha-fae4d5f5",
+          "released": {
+            "time": "2026-12-28T22:20:06Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.20.5-alpha-fa9fb8a5",
           "released": {
             "time": "2026-12-27T04:18:27Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.20.5-alpha-f94e21c1",
-          "released": {
-            "time": "2026-12-26T05:01:10Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.20.5-alpha-f93fbfe2",
-          "released": {
-            "time": "2026-12-27T07:26:25Z",
             "source": "publisher"
           },
           "sets": []
@@ -743718,6 +743838,810 @@
       "origin": "aqua:opentofu/opentofu",
       "serving_class": "cache",
       "versions": [
+        {
+          "version": "1.13.14",
+          "released": {
+            "time": "2026-12-28T17:59:23Z",
+            "source": "publisher"
+          },
+          "sets": [
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "tofu",
+                    "origin": "recipe",
+                    "src": "tofu"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:15bdece1909101df27ca86e36c623d3f4b862d2d2ecb8e70f41a09ea5fe9142a",
+                "full": "sha256:5693ac714abf405bbe161a13e77eaa0c10d113cbe7a2a428bdebed0882d17f67"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "tofu_1.13.14_darwin_amd64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                },
+                {
+                  "egress_hosts": [],
+                  "id": "cosign#0",
+                  "lock_kind": "publisher-signature",
+                  "method": "cosign",
+                  "origin": "recipe",
+                  "params": {
+                    "opts": [
+                      "--certificate",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS.pem",
+                      "--certificate-identity-regexp",
+                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
+                      "--certificate-oidc-issuer",
+                      "https://token.actions.githubusercontent.com",
+                      "--signature",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS.sig"
+                    ]
+                  },
+                  "subject": "checksum-file",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                },
+                {
+                  "egress_hosts": [],
+                  "id": "cosign#1",
+                  "lock_kind": "publisher-signature",
+                  "method": "cosign",
+                  "origin": "recipe",
+                  "params": {
+                    "opts": [
+                      "--certificate",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_darwin_amd64.tar.gz.pem",
+                      "--certificate-identity-regexp",
+                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
+                      "--certificate-oidc-issuer",
+                      "https://token.actions.githubusercontent.com",
+                      "--signature",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_darwin_amd64.tar.gz.sig"
+                    ]
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": []
+                }
+              ],
+              "platform": "darwin/amd64/native",
+              "reason": null,
+              "recipe_digest": "sha256:7cd2dbe11978d3bccc1caa3fa7cd7dae9086831e986b777f2d15fa34e33fded4",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:opentofu/opentofu",
+                "name": "opentofu/opentofu",
+                "publisher": "opentofu",
+                "repository": "opentofu/opentofu"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_darwin_amd64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:67c6dd9c31f2856225837f2d2bfebf282fb9d58c89a03afcc5fc3f834b11ac5b",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "67c6dd9c31f2856225837f2d2bfebf282fb9d58c89a03afcc5fc3f834b11ac5b"
+                  },
+                  "size": 35991919
+                },
+                "lock": {
+                  "evidence_digest": "sha256:7069c9c5fa3b6829feb06601a0ad941ff4cd4ed371ff3c81e09366d338a1f0ba",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:67c6dd9c31f2856225837f2d2bfebf282fb9d58c89a03afcc5fc3f834b11ac5b",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  },
+                  {
+                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
+                    "evidence": "cosign#0",
+                    "identity": null,
+                    "outcome": "verifier-unavailable",
+                    "verifier": null
+                  },
+                  {
+                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
+                    "evidence": "cosign#1",
+                    "identity": null,
+                    "outcome": "verifier-unavailable",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[3]",
+                "normalized": "1.13.14",
+                "requested": "v1.13.14",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "tofu",
+                    "origin": "recipe",
+                    "src": "tofu"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:ea71840398482b9257b7c0e6160ebbc1554a10f50f8876bec6e4b8a66bf4c6ba",
+                "full": "sha256:d24644e3072b5c907f7ecf7eba5a560ba306e382b8f89693ff500b30f1162b28"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "tofu_1.13.14_darwin_arm64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                },
+                {
+                  "egress_hosts": [],
+                  "id": "cosign#0",
+                  "lock_kind": "publisher-signature",
+                  "method": "cosign",
+                  "origin": "recipe",
+                  "params": {
+                    "opts": [
+                      "--certificate",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS.pem",
+                      "--certificate-identity-regexp",
+                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
+                      "--certificate-oidc-issuer",
+                      "https://token.actions.githubusercontent.com",
+                      "--signature",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS.sig"
+                    ]
+                  },
+                  "subject": "checksum-file",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                },
+                {
+                  "egress_hosts": [],
+                  "id": "cosign#1",
+                  "lock_kind": "publisher-signature",
+                  "method": "cosign",
+                  "origin": "recipe",
+                  "params": {
+                    "opts": [
+                      "--certificate",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_darwin_arm64.tar.gz.pem",
+                      "--certificate-identity-regexp",
+                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
+                      "--certificate-oidc-issuer",
+                      "https://token.actions.githubusercontent.com",
+                      "--signature",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_darwin_arm64.tar.gz.sig"
+                    ]
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": []
+                }
+              ],
+              "platform": "darwin/arm64/native",
+              "reason": null,
+              "recipe_digest": "sha256:7cd2dbe11978d3bccc1caa3fa7cd7dae9086831e986b777f2d15fa34e33fded4",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:opentofu/opentofu",
+                "name": "opentofu/opentofu",
+                "publisher": "opentofu",
+                "repository": "opentofu/opentofu"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_darwin_arm64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:69c4cf501e9baf654238978d96f5fef4d08c9be5e012d22a7c259f3928114047",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "69c4cf501e9baf654238978d96f5fef4d08c9be5e012d22a7c259f3928114047"
+                  },
+                  "size": 33001243
+                },
+                "lock": {
+                  "evidence_digest": "sha256:7069c9c5fa3b6829feb06601a0ad941ff4cd4ed371ff3c81e09366d338a1f0ba",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:69c4cf501e9baf654238978d96f5fef4d08c9be5e012d22a7c259f3928114047",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  },
+                  {
+                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
+                    "evidence": "cosign#0",
+                    "identity": null,
+                    "outcome": "verifier-unavailable",
+                    "verifier": null
+                  },
+                  {
+                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
+                    "evidence": "cosign#1",
+                    "identity": null,
+                    "outcome": "verifier-unavailable",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[3]",
+                "normalized": "1.13.14",
+                "requested": "v1.13.14",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "tofu",
+                    "origin": "recipe",
+                    "src": "tofu"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:28b479148297b1765c086118780650ccf0b35294a03f8b5bf84e6d502a6d6a0a",
+                "full": "sha256:5b1350ce93b078f52651b71be2c7a1fc73ac0f51efe6fce457f06a3d43db4d21"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "tofu_1.13.14_linux_amd64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                },
+                {
+                  "egress_hosts": [],
+                  "id": "cosign#0",
+                  "lock_kind": "publisher-signature",
+                  "method": "cosign",
+                  "origin": "recipe",
+                  "params": {
+                    "opts": [
+                      "--certificate",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS.pem",
+                      "--certificate-identity-regexp",
+                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
+                      "--certificate-oidc-issuer",
+                      "https://token.actions.githubusercontent.com",
+                      "--signature",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS.sig"
+                    ]
+                  },
+                  "subject": "checksum-file",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                },
+                {
+                  "egress_hosts": [],
+                  "id": "cosign#1",
+                  "lock_kind": "publisher-signature",
+                  "method": "cosign",
+                  "origin": "recipe",
+                  "params": {
+                    "opts": [
+                      "--certificate",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_linux_amd64.tar.gz.pem",
+                      "--certificate-identity-regexp",
+                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
+                      "--certificate-oidc-issuer",
+                      "https://token.actions.githubusercontent.com",
+                      "--signature",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_linux_amd64.tar.gz.sig"
+                    ]
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": []
+                }
+              ],
+              "platform": "linux/amd64/gnu",
+              "reason": null,
+              "recipe_digest": "sha256:7cd2dbe11978d3bccc1caa3fa7cd7dae9086831e986b777f2d15fa34e33fded4",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:opentofu/opentofu",
+                "name": "opentofu/opentofu",
+                "publisher": "opentofu",
+                "repository": "opentofu/opentofu"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_linux_amd64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:6edc1135bf241ebed97821e0e818fdc0ce4e374e1650af6591002811b3a8b09c",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "6edc1135bf241ebed97821e0e818fdc0ce4e374e1650af6591002811b3a8b09c"
+                  },
+                  "size": 35173892
+                },
+                "lock": {
+                  "evidence_digest": "sha256:7069c9c5fa3b6829feb06601a0ad941ff4cd4ed371ff3c81e09366d338a1f0ba",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:6edc1135bf241ebed97821e0e818fdc0ce4e374e1650af6591002811b3a8b09c",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  },
+                  {
+                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
+                    "evidence": "cosign#0",
+                    "identity": null,
+                    "outcome": "verifier-unavailable",
+                    "verifier": null
+                  },
+                  {
+                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
+                    "evidence": "cosign#1",
+                    "identity": null,
+                    "outcome": "verifier-unavailable",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[3]",
+                "normalized": "1.13.14",
+                "requested": "v1.13.14",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "tofu",
+                    "origin": "recipe",
+                    "src": "tofu"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:cb0353a13c0e3f411188f32a1368d743bc38eb0507bf03084268366323710fb2",
+                "full": "sha256:fd93c051bce59ebe1372a11f481c28234488912b1f0b6e92ab8affb7d044dac4"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "tofu_1.13.14_linux_arm64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                },
+                {
+                  "egress_hosts": [],
+                  "id": "cosign#0",
+                  "lock_kind": "publisher-signature",
+                  "method": "cosign",
+                  "origin": "recipe",
+                  "params": {
+                    "opts": [
+                      "--certificate",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS.pem",
+                      "--certificate-identity-regexp",
+                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
+                      "--certificate-oidc-issuer",
+                      "https://token.actions.githubusercontent.com",
+                      "--signature",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS.sig"
+                    ]
+                  },
+                  "subject": "checksum-file",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                },
+                {
+                  "egress_hosts": [],
+                  "id": "cosign#1",
+                  "lock_kind": "publisher-signature",
+                  "method": "cosign",
+                  "origin": "recipe",
+                  "params": {
+                    "opts": [
+                      "--certificate",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_linux_arm64.tar.gz.pem",
+                      "--certificate-identity-regexp",
+                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
+                      "--certificate-oidc-issuer",
+                      "https://token.actions.githubusercontent.com",
+                      "--signature",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_linux_arm64.tar.gz.sig"
+                    ]
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": []
+                }
+              ],
+              "platform": "linux/arm64/gnu",
+              "reason": null,
+              "recipe_digest": "sha256:7cd2dbe11978d3bccc1caa3fa7cd7dae9086831e986b777f2d15fa34e33fded4",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:opentofu/opentofu",
+                "name": "opentofu/opentofu",
+                "publisher": "opentofu",
+                "repository": "opentofu/opentofu"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_linux_arm64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:e266cf6a58b8e03c4ea49c1a8e56b764864f95ce2235cfbd56bf67478bf112fa",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "e266cf6a58b8e03c4ea49c1a8e56b764864f95ce2235cfbd56bf67478bf112fa"
+                  },
+                  "size": 31355848
+                },
+                "lock": {
+                  "evidence_digest": "sha256:7069c9c5fa3b6829feb06601a0ad941ff4cd4ed371ff3c81e09366d338a1f0ba",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:e266cf6a58b8e03c4ea49c1a8e56b764864f95ce2235cfbd56bf67478bf112fa",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  },
+                  {
+                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
+                    "evidence": "cosign#0",
+                    "identity": null,
+                    "outcome": "verifier-unavailable",
+                    "verifier": null
+                  },
+                  {
+                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
+                    "evidence": "cosign#1",
+                    "identity": null,
+                    "outcome": "verifier-unavailable",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[3]",
+                "normalized": "1.13.14",
+                "requested": "v1.13.14",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "tofu",
+                    "origin": "recipe",
+                    "src": "tofu.exe"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:250660c1a4db52163a23f4e26471e33569b985dff8e5a762388fd4df9622168c",
+                "full": "sha256:805d802cd51a738781fa3128fbd633c243e53a10d1b53218244f06c894213a57"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "tofu_1.13.14_windows_amd64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                },
+                {
+                  "egress_hosts": [],
+                  "id": "cosign#0",
+                  "lock_kind": "publisher-signature",
+                  "method": "cosign",
+                  "origin": "recipe",
+                  "params": {
+                    "opts": [
+                      "--certificate",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS.pem",
+                      "--certificate-identity-regexp",
+                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
+                      "--certificate-oidc-issuer",
+                      "https://token.actions.githubusercontent.com",
+                      "--signature",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS.sig"
+                    ]
+                  },
+                  "subject": "checksum-file",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                },
+                {
+                  "egress_hosts": [],
+                  "id": "cosign#1",
+                  "lock_kind": "publisher-signature",
+                  "method": "cosign",
+                  "origin": "recipe",
+                  "params": {
+                    "opts": [
+                      "--certificate",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_windows_amd64.tar.gz.pem",
+                      "--certificate-identity-regexp",
+                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
+                      "--certificate-oidc-issuer",
+                      "https://token.actions.githubusercontent.com",
+                      "--signature",
+                      "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_windows_amd64.tar.gz.sig"
+                    ]
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": []
+                }
+              ],
+              "platform": "windows/amd64/msvc",
+              "reason": null,
+              "recipe_digest": "sha256:7cd2dbe11978d3bccc1caa3fa7cd7dae9086831e986b777f2d15fa34e33fded4",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:opentofu/opentofu",
+                "name": "opentofu/opentofu",
+                "publisher": "opentofu",
+                "repository": "opentofu/opentofu"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_windows_amd64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.14/tofu_1.13.14_SHA256SUMS"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:98e4ff0ed37afb19ba006a3910276437dd541878845ed75710ac7dd3f27e117e",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "98e4ff0ed37afb19ba006a3910276437dd541878845ed75710ac7dd3f27e117e"
+                  },
+                  "size": 36031512
+                },
+                "lock": {
+                  "evidence_digest": "sha256:7069c9c5fa3b6829feb06601a0ad941ff4cd4ed371ff3c81e09366d338a1f0ba",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:98e4ff0ed37afb19ba006a3910276437dd541878845ed75710ac7dd3f27e117e",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  },
+                  {
+                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
+                    "evidence": "cosign#0",
+                    "identity": null,
+                    "outcome": "verifier-unavailable",
+                    "verifier": null
+                  },
+                  {
+                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
+                    "evidence": "cosign#1",
+                    "identity": null,
+                    "outcome": "verifier-unavailable",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[3]",
+                "normalized": "1.13.14",
+                "requested": "v1.13.14",
+                "source": "requested"
+              }
+            }
+          ]
+        },
         {
           "version": "1.13.13",
           "released": {
@@ -750971,808 +751895,20 @@
           "sets": []
         },
         {
+          "version": "1.12.16",
+          "released": {
+            "time": "2026-12-28T17:47:58Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.12.15",
           "released": {
             "time": "2026-12-22T14:56:10Z",
             "source": "publisher"
           },
-          "sets": [
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "tofu",
-                    "origin": "recipe",
-                    "src": "tofu"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:0f17a6ba681d01078142956c6e17e7f10dd5966a98bf3a4b9727b9dc77833e04",
-                "full": "sha256:2b1fa13762945c31e8918dd671cdc1db5e568615d9a0fcd44bb1ce440b6ebe3e"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "tofu_1.12.15_darwin_amd64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                },
-                {
-                  "egress_hosts": [],
-                  "id": "cosign#0",
-                  "lock_kind": "publisher-signature",
-                  "method": "cosign",
-                  "origin": "recipe",
-                  "params": {
-                    "opts": [
-                      "--certificate",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS.pem",
-                      "--certificate-identity-regexp",
-                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
-                      "--certificate-oidc-issuer",
-                      "https://token.actions.githubusercontent.com",
-                      "--signature",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS.sig"
-                    ]
-                  },
-                  "subject": "checksum-file",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                },
-                {
-                  "egress_hosts": [],
-                  "id": "cosign#1",
-                  "lock_kind": "publisher-signature",
-                  "method": "cosign",
-                  "origin": "recipe",
-                  "params": {
-                    "opts": [
-                      "--certificate",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_darwin_amd64.tar.gz.pem",
-                      "--certificate-identity-regexp",
-                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
-                      "--certificate-oidc-issuer",
-                      "https://token.actions.githubusercontent.com",
-                      "--signature",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_darwin_amd64.tar.gz.sig"
-                    ]
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": []
-                }
-              ],
-              "platform": "darwin/amd64/native",
-              "reason": null,
-              "recipe_digest": "sha256:7cd2dbe11978d3bccc1caa3fa7cd7dae9086831e986b777f2d15fa34e33fded4",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:opentofu/opentofu",
-                "name": "opentofu/opentofu",
-                "publisher": "opentofu",
-                "repository": "opentofu/opentofu"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_darwin_amd64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:2027f9cd2fd51572981ff92b2a4049845d65eb4a9c5bb7c55dfc7a9040733d40",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "2027f9cd2fd51572981ff92b2a4049845d65eb4a9c5bb7c55dfc7a9040733d40"
-                  },
-                  "size": 35431943
-                },
-                "lock": {
-                  "evidence_digest": "sha256:93e3af56901c016ca1ea8585f4315823af140df10983827b01f9c10d5aed9288",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:2027f9cd2fd51572981ff92b2a4049845d65eb4a9c5bb7c55dfc7a9040733d40",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  },
-                  {
-                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
-                    "evidence": "cosign#0",
-                    "identity": null,
-                    "outcome": "verifier-unavailable",
-                    "verifier": null
-                  },
-                  {
-                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
-                    "evidence": "cosign#1",
-                    "identity": null,
-                    "outcome": "verifier-unavailable",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[3]",
-                "normalized": "1.12.15",
-                "requested": "v1.12.15",
-                "source": "requested"
-              }
-            },
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "tofu",
-                    "origin": "recipe",
-                    "src": "tofu"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:ecaf2046a150793e432b8070d2164f73bb7d3ef0cbfe05d53be332dad2707ba6",
-                "full": "sha256:46fe8bdef4b1a29e58f7e4c3da3a6844095f9e5b5dc54d95fbc242c3da9d3d45"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "tofu_1.12.15_darwin_arm64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                },
-                {
-                  "egress_hosts": [],
-                  "id": "cosign#0",
-                  "lock_kind": "publisher-signature",
-                  "method": "cosign",
-                  "origin": "recipe",
-                  "params": {
-                    "opts": [
-                      "--certificate",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS.pem",
-                      "--certificate-identity-regexp",
-                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
-                      "--certificate-oidc-issuer",
-                      "https://token.actions.githubusercontent.com",
-                      "--signature",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS.sig"
-                    ]
-                  },
-                  "subject": "checksum-file",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                },
-                {
-                  "egress_hosts": [],
-                  "id": "cosign#1",
-                  "lock_kind": "publisher-signature",
-                  "method": "cosign",
-                  "origin": "recipe",
-                  "params": {
-                    "opts": [
-                      "--certificate",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_darwin_arm64.tar.gz.pem",
-                      "--certificate-identity-regexp",
-                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
-                      "--certificate-oidc-issuer",
-                      "https://token.actions.githubusercontent.com",
-                      "--signature",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_darwin_arm64.tar.gz.sig"
-                    ]
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": []
-                }
-              ],
-              "platform": "darwin/arm64/native",
-              "reason": null,
-              "recipe_digest": "sha256:7cd2dbe11978d3bccc1caa3fa7cd7dae9086831e986b777f2d15fa34e33fded4",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:opentofu/opentofu",
-                "name": "opentofu/opentofu",
-                "publisher": "opentofu",
-                "repository": "opentofu/opentofu"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_darwin_arm64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:ce2c585ec5030af264ad6c88298cb7c8b21a33ca4e51c02b39943864c9c9cef7",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "ce2c585ec5030af264ad6c88298cb7c8b21a33ca4e51c02b39943864c9c9cef7"
-                  },
-                  "size": 32632336
-                },
-                "lock": {
-                  "evidence_digest": "sha256:93e3af56901c016ca1ea8585f4315823af140df10983827b01f9c10d5aed9288",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:ce2c585ec5030af264ad6c88298cb7c8b21a33ca4e51c02b39943864c9c9cef7",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  },
-                  {
-                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
-                    "evidence": "cosign#0",
-                    "identity": null,
-                    "outcome": "verifier-unavailable",
-                    "verifier": null
-                  },
-                  {
-                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
-                    "evidence": "cosign#1",
-                    "identity": null,
-                    "outcome": "verifier-unavailable",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[3]",
-                "normalized": "1.12.15",
-                "requested": "v1.12.15",
-                "source": "requested"
-              }
-            },
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "tofu",
-                    "origin": "recipe",
-                    "src": "tofu"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:2ec8cec4cda51f55797f29e24d09423453173240ae9d325911f470ee67cba94d",
-                "full": "sha256:cadf082df71f23f5e164746482e9ad2cced2384e64275db6399513b916e8e847"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "tofu_1.12.15_linux_amd64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                },
-                {
-                  "egress_hosts": [],
-                  "id": "cosign#0",
-                  "lock_kind": "publisher-signature",
-                  "method": "cosign",
-                  "origin": "recipe",
-                  "params": {
-                    "opts": [
-                      "--certificate",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS.pem",
-                      "--certificate-identity-regexp",
-                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
-                      "--certificate-oidc-issuer",
-                      "https://token.actions.githubusercontent.com",
-                      "--signature",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS.sig"
-                    ]
-                  },
-                  "subject": "checksum-file",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                },
-                {
-                  "egress_hosts": [],
-                  "id": "cosign#1",
-                  "lock_kind": "publisher-signature",
-                  "method": "cosign",
-                  "origin": "recipe",
-                  "params": {
-                    "opts": [
-                      "--certificate",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_linux_amd64.tar.gz.pem",
-                      "--certificate-identity-regexp",
-                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
-                      "--certificate-oidc-issuer",
-                      "https://token.actions.githubusercontent.com",
-                      "--signature",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_linux_amd64.tar.gz.sig"
-                    ]
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": []
-                }
-              ],
-              "platform": "linux/amd64/gnu",
-              "reason": null,
-              "recipe_digest": "sha256:7cd2dbe11978d3bccc1caa3fa7cd7dae9086831e986b777f2d15fa34e33fded4",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:opentofu/opentofu",
-                "name": "opentofu/opentofu",
-                "publisher": "opentofu",
-                "repository": "opentofu/opentofu"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_linux_amd64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:0bf73249670056ba4949b8b0edcfe8d8a4c8516d83baafa889584ad07e8b194e",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "0bf73249670056ba4949b8b0edcfe8d8a4c8516d83baafa889584ad07e8b194e"
-                  },
-                  "size": 34673510
-                },
-                "lock": {
-                  "evidence_digest": "sha256:93e3af56901c016ca1ea8585f4315823af140df10983827b01f9c10d5aed9288",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:0bf73249670056ba4949b8b0edcfe8d8a4c8516d83baafa889584ad07e8b194e",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  },
-                  {
-                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
-                    "evidence": "cosign#0",
-                    "identity": null,
-                    "outcome": "verifier-unavailable",
-                    "verifier": null
-                  },
-                  {
-                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
-                    "evidence": "cosign#1",
-                    "identity": null,
-                    "outcome": "verifier-unavailable",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[3]",
-                "normalized": "1.12.15",
-                "requested": "v1.12.15",
-                "source": "requested"
-              }
-            },
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "tofu",
-                    "origin": "recipe",
-                    "src": "tofu"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:75fd926133feb96f392ba81e49c0f22b3fe77987004fb47972aaefa60ca72037",
-                "full": "sha256:557bc36334b7e40568cc4d9faefbb1f2a6dabd1d3a238b2bf6284a0e7f830969"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "tofu_1.12.15_linux_arm64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                },
-                {
-                  "egress_hosts": [],
-                  "id": "cosign#0",
-                  "lock_kind": "publisher-signature",
-                  "method": "cosign",
-                  "origin": "recipe",
-                  "params": {
-                    "opts": [
-                      "--certificate",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS.pem",
-                      "--certificate-identity-regexp",
-                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
-                      "--certificate-oidc-issuer",
-                      "https://token.actions.githubusercontent.com",
-                      "--signature",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS.sig"
-                    ]
-                  },
-                  "subject": "checksum-file",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                },
-                {
-                  "egress_hosts": [],
-                  "id": "cosign#1",
-                  "lock_kind": "publisher-signature",
-                  "method": "cosign",
-                  "origin": "recipe",
-                  "params": {
-                    "opts": [
-                      "--certificate",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_linux_arm64.tar.gz.pem",
-                      "--certificate-identity-regexp",
-                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
-                      "--certificate-oidc-issuer",
-                      "https://token.actions.githubusercontent.com",
-                      "--signature",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_linux_arm64.tar.gz.sig"
-                    ]
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": []
-                }
-              ],
-              "platform": "linux/arm64/gnu",
-              "reason": null,
-              "recipe_digest": "sha256:7cd2dbe11978d3bccc1caa3fa7cd7dae9086831e986b777f2d15fa34e33fded4",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:opentofu/opentofu",
-                "name": "opentofu/opentofu",
-                "publisher": "opentofu",
-                "repository": "opentofu/opentofu"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_linux_arm64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:4f96bf23265bcb36d15cd63a19a21e6f73cabc487c6aa6c4f4c7d0f9fb091f86",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "4f96bf23265bcb36d15cd63a19a21e6f73cabc487c6aa6c4f4c7d0f9fb091f86"
-                  },
-                  "size": 31029638
-                },
-                "lock": {
-                  "evidence_digest": "sha256:93e3af56901c016ca1ea8585f4315823af140df10983827b01f9c10d5aed9288",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:4f96bf23265bcb36d15cd63a19a21e6f73cabc487c6aa6c4f4c7d0f9fb091f86",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  },
-                  {
-                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
-                    "evidence": "cosign#0",
-                    "identity": null,
-                    "outcome": "verifier-unavailable",
-                    "verifier": null
-                  },
-                  {
-                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
-                    "evidence": "cosign#1",
-                    "identity": null,
-                    "outcome": "verifier-unavailable",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[3]",
-                "normalized": "1.12.15",
-                "requested": "v1.12.15",
-                "source": "requested"
-              }
-            },
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "tofu",
-                    "origin": "recipe",
-                    "src": "tofu.exe"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:181955b111746ef6e8d791b587e419e75f7bb3ab11a6b4cb9d4009db79414d9e",
-                "full": "sha256:bdb0c2f45d37dc5967faf6204b50e5e544a6f9dde7e86bf27b864d674cc10176"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "tofu_1.12.15_windows_amd64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                },
-                {
-                  "egress_hosts": [],
-                  "id": "cosign#0",
-                  "lock_kind": "publisher-signature",
-                  "method": "cosign",
-                  "origin": "recipe",
-                  "params": {
-                    "opts": [
-                      "--certificate",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS.pem",
-                      "--certificate-identity-regexp",
-                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
-                      "--certificate-oidc-issuer",
-                      "https://token.actions.githubusercontent.com",
-                      "--signature",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS.sig"
-                    ]
-                  },
-                  "subject": "checksum-file",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                },
-                {
-                  "egress_hosts": [],
-                  "id": "cosign#1",
-                  "lock_kind": "publisher-signature",
-                  "method": "cosign",
-                  "origin": "recipe",
-                  "params": {
-                    "opts": [
-                      "--certificate",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_windows_amd64.tar.gz.pem",
-                      "--certificate-identity-regexp",
-                      "^https://github\\.com/opentofu/opentofu/\\.github/workflows/release\\.yml@refs/heads/(main|v\\d+\\..+)$",
-                      "--certificate-oidc-issuer",
-                      "https://token.actions.githubusercontent.com",
-                      "--signature",
-                      "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_windows_amd64.tar.gz.sig"
-                    ]
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": []
-                }
-              ],
-              "platform": "windows/amd64/msvc",
-              "reason": null,
-              "recipe_digest": "sha256:7cd2dbe11978d3bccc1caa3fa7cd7dae9086831e986b777f2d15fa34e33fded4",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:opentofu/opentofu",
-                "name": "opentofu/opentofu",
-                "publisher": "opentofu",
-                "repository": "opentofu/opentofu"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_windows_amd64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.15/tofu_1.12.15_SHA256SUMS"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:6b40b476c98309eac11cf143c4da393acaa8158f9203d35edb54bb7db466c792",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "6b40b476c98309eac11cf143c4da393acaa8158f9203d35edb54bb7db466c792"
-                  },
-                  "size": 35499551
-                },
-                "lock": {
-                  "evidence_digest": "sha256:93e3af56901c016ca1ea8585f4315823af140df10983827b01f9c10d5aed9288",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:6b40b476c98309eac11cf143c4da393acaa8158f9203d35edb54bb7db466c792",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  },
-                  {
-                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
-                    "evidence": "cosign#0",
-                    "identity": null,
-                    "outcome": "verifier-unavailable",
-                    "verifier": null
-                  },
-                  {
-                    "detail": "this build has no `cosign` verifier; the evidence is declared but unchecked",
-                    "evidence": "cosign#1",
-                    "identity": null,
-                    "outcome": "verifier-unavailable",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[3]",
-                "normalized": "1.12.15",
-                "requested": "v1.12.15",
-                "source": "requested"
-              }
-            }
-          ]
+          "sets": []
         },
         {
           "version": "1.12.14",
@@ -752061,22 +752197,6 @@
             "source": "publisher"
           },
           "sets": []
-        },
-        {
-          "version": "1.10.6",
-          "released": {
-            "time": "2025-09-03T18:46:37Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.10.5",
-          "released": {
-            "time": "2025-08-01T14:57:00Z",
-            "source": "publisher"
-          },
-          "sets": []
         }
       ]
     },
@@ -752355,6 +752475,14 @@
       "origin": "aqua:openziti/zrok",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "2.0.13",
+          "released": {
+            "time": "2026-12-28T18:08:56Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "2.0.12",
           "released": {
@@ -752743,14 +752871,6 @@
           "version": "0.4.38",
           "released": {
             "time": "2024-07-31T18:25:17Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.4.37",
-          "released": {
-            "time": "2024-07-29T18:59:59Z",
             "source": "publisher"
           },
           "sets": []
@@ -843433,6 +843553,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.21.3-nightly20261229+372c9532",
+          "released": {
+            "time": "2026-12-29T03:00:18Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.21.3-nightly20261225+a10db3fb",
           "released": {
             "time": "2026-12-25T00:13:19Z",
@@ -843460,14 +843588,6 @@
           "version": "0.21.3-nightly20261222+a9a47395",
           "released": {
             "time": "2026-12-22T02:09:43Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.21.3-nightly20261220+877deb55",
-          "released": {
-            "time": "2026-12-20T23:32:59Z",
             "source": "publisher"
           },
           "sets": []
@@ -1187361,6 +1187481,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.12.1",
+          "released": {
+            "time": "2026-12-29T07:22:56Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.12.0",
           "released": {
             "time": "2026-11-17T23:34:49Z",
@@ -1189945,6 +1190073,30 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.38.0",
+          "released": {
+            "time": "2026-12-28T18:52:45Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.37.26",
+          "released": {
+            "time": "2026-12-28T16:32:36Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.37.25",
+          "released": {
+            "time": "2026-12-28T14:04:47Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.37.24",
           "released": {
             "time": "2025-01-18T15:12:36Z",
@@ -1190316,30 +1190468,6 @@
           "version": "0.35.9",
           "released": {
             "time": "2022-02-24T22:09:29Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.35.8",
-          "released": {
-            "time": "2022-01-11T16:48:23Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.35.7",
-          "released": {
-            "time": "2021-12-11T10:25:34Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.35.6",
-          "released": {
-            "time": "2021-11-01T16:18:35Z",
             "source": "publisher"
           },
           "sets": []
@@ -1204193,6 +1204321,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "15.5.0",
+          "released": {
+            "time": "2026-12-28T12:53:58Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "15.4.0",
           "released": {
             "time": "2026-12-27T05:23:26Z",
@@ -1204580,14 +1204716,6 @@
           "version": "9.3.0",
           "released": {
             "time": "2025-04-01T08:24:55Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "9.2.1",
-          "released": {
-            "time": "2025-03-31T13:26:58Z",
             "source": "publisher"
           },
           "sets": []
@@ -1221286,6 +1221414,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.25.1",
+          "released": {
+            "time": "2026-12-28T12:51:36Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.25.0",
           "released": {
             "time": "2026-12-25T14:50:39Z",
@@ -1221673,14 +1221809,6 @@
           "version": "1.7.7",
           "released": {
             "time": "2026-06-11T15:23:37Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.7.6",
-          "released": {
-            "time": "2026-06-07T19:27:36Z",
             "source": "publisher"
           },
           "sets": []
@@ -1225287,6 +1225415,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.46.2",
+          "released": {
+            "time": "2026-12-29T02:57:33Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "1.46.1",
+          "released": {
+            "time": "2026-12-29T00:52:53Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.46.0",
           "released": {
             "time": "2026-12-28T09:52:28Z",
@@ -1225666,22 +1225810,6 @@
           "version": "1.39.3",
           "released": {
             "time": "2026-12-05T13:28:46Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.39.2",
-          "released": {
-            "time": "2026-12-05T09:51:21Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.39.1",
-          "released": {
-            "time": "2026-12-05T06:08:25Z",
             "source": "publisher"
           },
           "sets": []
@@ -1241209,6 +1241337,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.17.1",
+          "released": {
+            "time": "2026-12-28T23:40:39Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.17.0",
           "released": {
             "time": "2026-11-06T14:35:39Z",
@@ -1241596,14 +1241732,6 @@
           "version": "0.8.0",
           "released": {
             "time": "2025-08-06T20:25:29Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.7.0",
-          "released": {
-            "time": "2025-08-04T15:50:43Z",
             "source": "publisher"
           },
           "sets": []
@@ -1260873,6 +1261001,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.36.2",
+          "released": {
+            "time": "2026-12-29T02:05:20Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.36.1",
           "released": {
             "time": "2026-12-28T06:35:12Z",
@@ -1261260,14 +1261396,6 @@
           "version": "0.13.1",
           "released": {
             "time": "2021-01-05T05:36:18Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.12.0",
-          "released": {
-            "time": "2020-12-08T05:24:20Z",
             "source": "publisher"
           },
           "sets": []
@@ -1288622,6 +1288750,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.35.2",
+          "released": {
+            "time": "2026-12-29T08:47:51Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.35.1",
           "released": {
             "time": "2026-12-25T11:39:23Z",
@@ -1289012,14 +1289148,6 @@
             "source": "publisher"
           },
           "sets": []
-        },
-        {
-          "version": "2.22.0",
-          "released": {
-            "time": "2025-03-14T07:15:12Z",
-            "source": "publisher"
-          },
-          "sets": []
         }
       ]
     },
@@ -1289338,6 +1289466,14 @@
       "origin": "aqua:temporalio/cli",
       "serving_class": "cache",
       "versions": [
+        {
+          "version": "1.12.0-rc.1",
+          "released": {
+            "time": "2026-12-28T20:22:19Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "1.11.0",
           "released": {
@@ -1291886,14 +1292022,6 @@
           "version": "1.9.3-nexus-serialization-context",
           "released": {
             "time": "2026-10-16T18:22:58Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.9.2-nexus-handler-callbacks",
-          "released": {
-            "time": "2026-10-02T22:46:31Z",
             "source": "publisher"
           },
           "sets": []
@@ -1320961,6 +1321089,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.12.11",
+          "released": {
+            "time": "2026-12-29T05:45:38Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.12.10",
           "released": {
             "time": "2026-12-28T11:18:36Z",
@@ -1321348,14 +1321484,6 @@
           "version": "1.5.5",
           "released": {
             "time": "2026-09-12T13:29:28Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.5.4",
-          "released": {
-            "time": "2026-09-09T14:45:53Z",
             "source": "publisher"
           },
           "sets": []
@@ -1339379,41 +1339507,41 @@
       "serving_class": "direct",
       "versions": [
         {
-          "version": "4.223.0-canary.2",
+          "version": "4.223.0-canary.7",
           "released": {
-            "time": "2026-12-28T09:45:37Z",
+            "time": "2026-12-29T10:18:55Z",
             "source": "publisher"
           },
           "sets": []
         },
         {
-          "version": "4.223.0-canary.1",
+          "version": "4.223.0-canary.6",
           "released": {
-            "time": "2026-12-28T08:33:14Z",
+            "time": "2026-12-29T08:49:59Z",
             "source": "publisher"
           },
           "sets": []
         },
         {
-          "version": "4.222.0-rc.1",
+          "version": "4.223.0-canary.5",
           "released": {
-            "time": "2026-12-28T07:21:58Z",
+            "time": "2026-12-28T21:16:09Z",
             "source": "publisher"
           },
           "sets": []
         },
         {
-          "version": "4.222.0-canary.48",
+          "version": "4.223.0-canary.4",
           "released": {
-            "time": "2026-12-27T14:17:57Z",
+            "time": "2026-12-28T19:27:44Z",
             "source": "publisher"
           },
           "sets": []
         },
         {
-          "version": "4.222.0-canary.47",
+          "version": "4.223.0-canary.3",
           "released": {
-            "time": "2026-12-27T12:41:22Z",
+            "time": "2026-12-28T17:58:46Z",
             "source": "publisher"
           },
           "sets": []
@@ -1377760,6 +1377888,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.14.1",
+          "released": {
+            "time": "2026-12-28T22:59:13Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.14.0",
           "released": {
             "time": "2026-12-16T05:26:22Z",
@@ -1378147,14 +1378283,6 @@
           "version": "1.4.0-rc.2",
           "released": {
             "time": "2024-10-22T15:51:21Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.4.0-rc.1",
-          "released": {
-            "time": "2024-10-17T17:22:19Z",
             "source": "publisher"
           },
           "sets": []
@@ -1384399,6 +1384527,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.17.2",
+          "released": {
+            "time": "2026-12-29T09:26:30Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.17.1",
           "released": {
             "time": "2026-12-24T12:04:40Z",
@@ -1384631,6 +1384767,14 @@
           "sets": []
         },
         {
+          "version": "2.88.1",
+          "released": {
+            "time": "2026-12-29T09:45:05Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.88.0",
           "released": {
             "time": "2026-12-18T12:25:14Z",
@@ -1384778,22 +1384922,6 @@
           "version": "2.80.0",
           "released": {
             "time": "2026-09-28T08:03:46Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.79.2",
-          "released": {
-            "time": "2026-09-25T08:49:59Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.79.1",
-          "released": {
-            "time": "2026-09-23T14:23:39Z",
             "source": "publisher"
           },
           "sets": []
@@ -1385172,6 +1385300,30 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.307.1",
+          "released": {
+            "time": "2026-12-28T19:33:40Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.307.0",
+          "released": {
+            "time": "2026-12-28T13:56:02Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.306.0",
+          "released": {
+            "time": "2026-12-28T12:31:28Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.305.0",
           "released": {
             "time": "2026-12-28T07:52:09Z",
@@ -1385543,30 +1385695,6 @@
           "version": "0.270.0",
           "released": {
             "time": "2026-11-17T08:06:37Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.269.2",
-          "released": {
-            "time": "2026-11-17T03:19:28Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.269.0",
-          "released": {
-            "time": "2026-11-16T09:11:43Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.268.2",
-          "released": {
-            "time": "2026-11-15T21:19:03Z",
             "source": "publisher"
           },
           "sets": []
@@ -1400526,6 +1400654,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.8.1",
+          "released": {
+            "time": "2026-12-28T20:55:50Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.8.0",
           "released": {
             "time": "2026-12-20T06:34:00Z",
@@ -1400913,14 +1401049,6 @@
           "version": "0.1.8",
           "released": {
             "time": "2023-08-13T19:45:26Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.1.7",
-          "released": {
-            "time": "2023-08-08T18:35:11Z",
             "source": "publisher"
           },
           "sets": []
@@ -1407735,6 +1407863,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.9.2",
+          "released": {
+            "time": "2026-12-29T02:27:49Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.9.1",
           "released": {
             "time": "2026-11-17T04:10:21Z",
@@ -1407972,6 +1408108,14 @@
       "origin": "aqua:yvgude/lean-ctx",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "3.12.31",
+          "released": {
+            "time": "2026-12-28T22:25:49Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "3.12.30",
           "released": {
@@ -1408360,14 +1408504,6 @@
           "version": "3.9.14",
           "released": {
             "time": "2026-08-03T19:17:08Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.9.13",
-          "released": {
-            "time": "2026-07-29T06:35:47Z",
             "source": "publisher"
           },
           "sets": []
