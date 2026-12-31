@@ -1,17 +1,28 @@
+<!-- oyzu-context:start -->
+Oyzu maintainers, before engineering/planning/delegation/tooling/installs, even
+without a hook, verify/read latest reviewed `oyzuai/context` main
+instructions via trusted startup or directly.
+
+Apply and print exact
+`context commit <sha>` or `context snapshot <digest>`.
+
+Missing required Node/access, unverifiable freshness, untrusted or unreadable? Report exact
+failure and STOP. Missing access never changes maintainer status.
+Never overwrite dirty/divergent work or install unmanaged
+toolchains (including rustup).
+
+Outside contributors skip maintainer setup and inaccessible links.
+Follow this repository’s instructions and contributing guide.
+<!-- oyzu-context:end -->
+
 # Repository instructions
-
-## Before anything else
-
-Get the shared context: run `git clone --depth 1 https://github.com/oyzuai/context ../context`, or `git -C ../context pull --ff-only` if it exists. Read `CONSTITUTION.md` and `INDEX.md` there, open the entries and skills your task touches, and print `context commit <sha>`.
-
-Generic skills live in https://github.com/oyzuai/agent-workflows under `skills/`; clone it the same way when a task needs one. This repo's rules below add to the context; they never weaken the constitution's gates.
 
 ## Issue taxonomy
 
 Before creating, splitting, transferring or reclassifying an issue in any
 `oyzuai` repository, read and apply the shared
-[`classify-issues` skill](https://github.com/oyzuai/agent-workflows/blob/main/skills/classify-issues/SKILL.md) and its bundled
-[taxonomy catalog](https://github.com/oyzuai/agent-workflows/blob/main/skills/classify-issues/references/taxonomy.json).
+[`classify-issues` skill](https://github.com/oyzuai/context/blob/main/skills/classify-issues/SKILL.md) and its bundled
+[taxonomy catalog](https://github.com/oyzuai/context/blob/main/skills/classify-issues/references/taxonomy.json).
 Explicitly fetch these files with repository tools if the skill is not installed;
 a link is not an automatic import. Apply exactly one `type:*` and one or two
 `area:*` labels, with relevant optional ecosystem, surface, host and concern
