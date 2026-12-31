@@ -3056,6 +3056,13 @@
         "attempts": 1,
         "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
         "reason": "no record reached the verified tier"
+      },
+      "11.29.2": {
+        "first_failed": "2026-12-31T10:56:24.480167361Z",
+        "last_attempt": "2026-12-31T10:56:24.480167361Z",
+        "attempts": 1,
+        "engine": "865a1e80f45c2858acfce5076af6904a134758fd",
+        "reason": "no record reached the verified tier"
       }
     },
     "core:python": {
