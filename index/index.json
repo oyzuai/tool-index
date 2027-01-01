@@ -21801,6 +21801,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.15.7",
+          "released": {
+            "time": "2026-12-31T14:25:58Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.15.6",
           "released": {
             "time": "2026-12-30T03:42:31Z",
@@ -22188,14 +22196,6 @@
           "version": "1.12.4",
           "released": {
             "time": "2026-09-16T10:12:20Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.12.3",
-          "released": {
-            "time": "2026-09-16T00:34:22Z",
             "source": "publisher"
           },
           "sets": []
@@ -51225,6 +51225,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.4.0-stable",
+          "released": {
+            "time": "2027-01-01T11:11:22.873506331Z",
+            "source": "first-seen"
+          },
+          "sets": []
+        },
+        {
           "version": "1.3.43-stable",
           "released": {
             "time": "2026-12-26T10:02:37.370275656Z",
@@ -51252,14 +51260,6 @@
           "version": "1.3.40-stable",
           "released": {
             "time": "2026-11-15T23:03:05.347556261Z",
-            "source": "first-seen"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.3.39-stable",
-          "released": {
-            "time": "2026-10-10T14:46:59.567059913Z",
             "source": "first-seen"
           },
           "sets": []
@@ -63009,6 +63009,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.12.1-preview.20261231.1",
+          "released": {
+            "time": "2027-01-01T02:38:16Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "2.12.1-preview.20261230.1",
+          "released": {
+            "time": "2026-12-31T20:49:58Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.12.1-preview.20261229.1",
           "released": {
             "time": "2026-12-30T02:04:57Z",
@@ -63028,22 +63044,6 @@
           "version": "2.12.1-preview.20261227.1",
           "released": {
             "time": "2026-12-28T02:19:16Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.12.1-preview.20261226.1",
-          "released": {
-            "time": "2026-12-27T02:06:45Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.12.1-preview.20261225.1",
-          "released": {
-            "time": "2026-12-26T02:23:24Z",
             "source": "publisher"
           },
           "sets": []
@@ -74584,6 +74584,14 @@
       "origin": "aqua:benbjohnson/litestream",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.5.22",
+          "released": {
+            "time": "2026-12-31T20:43:11Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.5.21",
           "released": {
@@ -120943,6 +120951,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "13.12.1",
+          "released": {
+            "time": "2027-01-01T02:02:12Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "13.12.0",
           "released": {
             "time": "2026-12-24T20:36:07Z",
@@ -121330,14 +121346,6 @@
           "version": "12.1.4",
           "released": {
             "time": "2026-03-31T17:01:40Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "12.1.3",
-          "released": {
-            "time": "2026-03-25T19:35:41Z",
             "source": "publisher"
           },
           "sets": []
@@ -122075,6 +122083,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.6.0",
+          "released": {
+            "time": "2027-01-01T03:10:08Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "1.5.32",
+          "released": {
+            "time": "2026-12-31T19:17:37Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.5.31",
           "released": {
             "time": "2026-12-30T20:58:48Z",
@@ -122454,22 +122478,6 @@
           "version": "1.4.3",
           "released": {
             "time": "2026-09-17T18:58:08Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.4.2",
-          "released": {
-            "time": "2026-09-17T17:39:34Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.4.1",
-          "released": {
-            "time": "2026-09-14T20:24:47Z",
             "source": "publisher"
           },
           "sets": []
@@ -138522,6 +138530,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.236.1-nightly.53063384454",
+          "released": {
+            "time": "2027-01-01T01:10:58Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.236.1-nightly.52871218049",
           "released": {
             "time": "2026-12-31T01:05:59Z",
@@ -138549,14 +138565,6 @@
           "version": "1.236.1-nightly.52196127479",
           "released": {
             "time": "2026-12-28T01:15:29Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.236.1-nightly.52032377003",
-          "released": {
-            "time": "2026-12-27T01:08:51Z",
             "source": "publisher"
           },
           "sets": []
@@ -167768,6 +167776,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.54.0",
+          "released": {
+            "time": "2027-01-01T00:56:20Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.53.0",
           "released": {
             "time": "2026-12-01T03:36:28Z",
@@ -168155,14 +168171,6 @@
           "version": "1.36.1",
           "released": {
             "time": "2025-09-03T20:20:09Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.36.0",
-          "released": {
-            "time": "2025-09-02T13:54:51Z",
             "source": "publisher"
           },
           "sets": []
@@ -174024,6 +174032,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.12.2",
+          "released": {
+            "time": "2026-12-31T13:23:59Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.12.1",
           "released": {
             "time": "2026-12-26T10:42:09Z",
@@ -175427,6 +175443,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.32.2",
+          "released": {
+            "time": "2027-01-01T08:52:25Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.32.1",
           "released": {
             "time": "2026-12-27T10:29:56Z",
@@ -175814,14 +175838,6 @@
           "version": "2.12.0",
           "released": {
             "time": "2026-08-06T16:20:31Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.11.4",
-          "released": {
-            "time": "2026-08-03T15:04:31Z",
             "source": "publisher"
           },
           "sets": []
@@ -273293,6 +273309,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.26.4",
+          "released": {
+            "time": "2026-12-31T15:53:32Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.26.3",
           "released": {
             "time": "2026-10-21T07:47:42Z",
@@ -275445,6 +275469,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "60.0.1",
+          "released": {
+            "time": "2027-01-01T05:19:34Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "60.0.0",
+          "released": {
+            "time": "2027-01-01T03:54:53Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "59.0.0",
           "released": {
             "time": "2026-12-30T15:59:55Z",
@@ -275824,22 +275864,6 @@
           "version": "43.4.1",
           "released": {
             "time": "2026-10-31T07:29:15Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "43.4.0",
-          "released": {
-            "time": "2026-10-30T20:14:02Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "43.3.0",
-          "released": {
-            "time": "2026-10-29T06:28:09Z",
             "source": "publisher"
           },
           "sets": []
@@ -277955,6 +277979,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.70.0",
+          "released": {
+            "time": "2026-12-31T20:14:45Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.69.1",
           "released": {
             "time": "2026-11-05T21:07:33Z",
@@ -278342,14 +278374,6 @@
           "version": "3.50.0",
           "released": {
             "time": "2025-03-18T14:07:39Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.49.1",
-          "released": {
-            "time": "2025-03-18T13:22:54Z",
             "source": "publisher"
           },
           "sets": []
@@ -286383,6 +286407,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.14.2-nightly.202701010616.46863be9b",
+          "released": {
+            "time": "2027-01-01T06:24:26Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.14.2-nightly.202612300615.dfdbf256a",
           "released": {
             "time": "2026-12-30T06:24:06Z",
@@ -286410,14 +286442,6 @@
           "version": "0.14.2-nightly.202612230615.337bc7084",
           "released": {
             "time": "2026-12-23T06:24:17Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.14.2-nightly.202612220615.c1f97c59f",
-          "released": {
-            "time": "2026-12-22T06:26:49Z",
             "source": "publisher"
           },
           "sets": []
@@ -292910,6 +292934,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2027-01-01",
+          "released": {
+            "time": "2027-01-01T02:06:01Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2026-12-15",
           "released": {
             "time": "2026-12-15T01:06:23Z",
@@ -293297,14 +293329,6 @@
           "version": "2024-11-15",
           "released": {
             "time": "2024-11-15T00:51:56Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2024-11-01",
-          "released": {
-            "time": "2024-11-01T09:35:55Z",
             "source": "publisher"
           },
           "sets": []
@@ -307201,6 +307225,535 @@
       "serving_class": "cache",
       "versions": [
         {
+          "version": "0.5.46",
+          "released": {
+            "time": "2026-12-31T19:15:31Z",
+            "source": "publisher"
+          },
+          "sets": [
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "flyctl",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  },
+                  {
+                    "name": "fly",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:a74440e0e130b8d991f2c1c0233deb2c6dd0ffe4e57df35c927a3045911ba4aa",
+                "full": "sha256:552fa7a7dd2d1b47ef2b78ddd1e9b5a66de88f6b1db3a26263b6c3655f079167"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "flyctl_0.5.46_macOS_x86_64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "darwin/amd64/native",
+              "reason": null,
+              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:superfly/flyctl",
+                "name": "superfly/flyctl",
+                "publisher": "superfly",
+                "repository": "superfly/flyctl"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.46/flyctl_0.5.46_macOS_x86_64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.46/flyctl_0.5.46_checksums.txt"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:2ae00f43749fceee67a2dd79c1afd555d8b42c28d73f541c9611f1dfe9e783b5",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "2ae00f43749fceee67a2dd79c1afd555d8b42c28d73f541c9611f1dfe9e783b5"
+                  },
+                  "size": 56612000
+                },
+                "lock": {
+                  "evidence_digest": "sha256:78c05ad9e32814c8a84e1d8c9619cbd7e206143a12913581fae231cd25ec5825",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:2ae00f43749fceee67a2dd79c1afd555d8b42c28d73f541c9611f1dfe9e783b5",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[9]",
+                "normalized": "0.5.46",
+                "requested": "v0.5.46",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "flyctl",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  },
+                  {
+                    "name": "fly",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:7b5c7c1d8797d89bb9fe6ceae03cdb84be914c5a124d07833bbbaf2db35b1961",
+                "full": "sha256:43bab439a9ee0441a43fcec79813373bc23c7f8ad02cf87e7e027c6968a5efde"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "flyctl_0.5.46_macOS_arm64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "darwin/arm64/native",
+              "reason": null,
+              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:superfly/flyctl",
+                "name": "superfly/flyctl",
+                "publisher": "superfly",
+                "repository": "superfly/flyctl"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.46/flyctl_0.5.46_macOS_arm64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.46/flyctl_0.5.46_checksums.txt"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:8ea7fa3c596fc187f6422ead1035c315bb411ea28584a5fb99acbcef85f0db55",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "8ea7fa3c596fc187f6422ead1035c315bb411ea28584a5fb99acbcef85f0db55"
+                  },
+                  "size": 53353836
+                },
+                "lock": {
+                  "evidence_digest": "sha256:78c05ad9e32814c8a84e1d8c9619cbd7e206143a12913581fae231cd25ec5825",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:8ea7fa3c596fc187f6422ead1035c315bb411ea28584a5fb99acbcef85f0db55",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[9]",
+                "normalized": "0.5.46",
+                "requested": "v0.5.46",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "flyctl",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  },
+                  {
+                    "name": "fly",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:793da019f117dba38bc486d5cabde365643c9b2fd90b5aa5d321b9abf5f1cc7c",
+                "full": "sha256:b43fc0a50ed6b141c4359876da0c5a22673c08287b276f093666fe1ba41a2aad"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "flyctl_0.5.46_Linux_x86_64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "linux/amd64/gnu",
+              "reason": null,
+              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:superfly/flyctl",
+                "name": "superfly/flyctl",
+                "publisher": "superfly",
+                "repository": "superfly/flyctl"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.46/flyctl_0.5.46_Linux_x86_64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.46/flyctl_0.5.46_checksums.txt"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:9529fcc05a0538c3020273945435e963c912160e62e1cff485be68d4b44a074f",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "9529fcc05a0538c3020273945435e963c912160e62e1cff485be68d4b44a074f"
+                  },
+                  "size": 54781505
+                },
+                "lock": {
+                  "evidence_digest": "sha256:78c05ad9e32814c8a84e1d8c9619cbd7e206143a12913581fae231cd25ec5825",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:9529fcc05a0538c3020273945435e963c912160e62e1cff485be68d4b44a074f",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[9]",
+                "normalized": "0.5.46",
+                "requested": "v0.5.46",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "flyctl",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  },
+                  {
+                    "name": "fly",
+                    "origin": "recipe",
+                    "src": "flyctl"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:a4126c82dbaeed76e53b187edc80ca23d36fc5b96c02dd7a1239999c6293b60c",
+                "full": "sha256:dc7c80c4c53b5745b0a7c214f99b6fecdb19a7763d68310e8444d40fb7c37115"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "flyctl_0.5.46_Linux_arm64.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "linux/arm64/gnu",
+              "reason": null,
+              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:superfly/flyctl",
+                "name": "superfly/flyctl",
+                "publisher": "superfly",
+                "repository": "superfly/flyctl"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.46/flyctl_0.5.46_Linux_arm64.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.46/flyctl_0.5.46_checksums.txt"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:831869ee78617e03d21ca4996f494aaf6c6271d3a9c85098f2e74a90b31c8241",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "831869ee78617e03d21ca4996f494aaf6c6271d3a9c85098f2e74a90b31c8241"
+                  },
+                  "size": 50388878
+                },
+                "lock": {
+                  "evidence_digest": "sha256:78c05ad9e32814c8a84e1d8c9619cbd7e206143a12913581fae231cd25ec5825",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:831869ee78617e03d21ca4996f494aaf6c6271d3a9c85098f2e74a90b31c8241",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[9]",
+                "normalized": "0.5.46",
+                "requested": "v0.5.46",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "flyctl",
+                    "origin": "recipe",
+                    "src": "flyctl.exe"
+                  },
+                  {
+                    "name": "fly",
+                    "origin": "recipe",
+                    "src": "flyctl.exe"
+                  }
+                ],
+                "format": "zip",
+                "layout_kind": "zip"
+              },
+              "digests": {
+                "declared": "sha256:5ef1b1868e36c854dbedbb8dcada3af2cfa8f0960a0a3f2f4ea002b48098091a",
+                "full": "sha256:daeaeb3f9078e95a6e3cc6a603fe6fd45aceb5845ca51bb07701cb3afa5ec39e"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "flyctl_0.5.46_Windows_x86_64.zip"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "windows/amd64/msvc",
+              "reason": null,
+              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:superfly/flyctl",
+                "name": "superfly/flyctl",
+                "publisher": "superfly",
+                "repository": "superfly/flyctl"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.46/flyctl_0.5.46_Windows_x86_64.zip"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.46/flyctl_0.5.46_checksums.txt"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:2e69e6f32f1c7ffe5ceedcf6ba04e674e50f1cfa72c78e1cc8819bf184836e12",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "2e69e6f32f1c7ffe5ceedcf6ba04e674e50f1cfa72c78e1cc8819bf184836e12"
+                  },
+                  "size": 55476966
+                },
+                "lock": {
+                  "evidence_digest": "sha256:78c05ad9e32814c8a84e1d8c9619cbd7e206143a12913581fae231cd25ec5825",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:2e69e6f32f1c7ffe5ceedcf6ba04e674e50f1cfa72c78e1cc8819bf184836e12",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[9]",
+                "normalized": "0.5.46",
+                "requested": "v0.5.46",
+                "source": "requested"
+              }
+            }
+          ]
+        },
+        {
           "version": "0.5.45",
           "released": {
             "time": "2026-12-30T19:16:38Z",
@@ -311967,528 +312520,7 @@
             "time": "2026-12-16T19:16:01Z",
             "source": "publisher"
           },
-          "sets": [
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "flyctl",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  },
-                  {
-                    "name": "fly",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:d257dd28f084ddd8c88c6c5bd4bf1b05a26d5e4091669970ac3b5ce524848722",
-                "full": "sha256:62226b8de811cffd539f4eec370caefe217174c36d07a4d792bd51b80f1e076f"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "flyctl_0.5.36_macOS_x86_64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                }
-              ],
-              "platform": "darwin/amd64/native",
-              "reason": null,
-              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:superfly/flyctl",
-                "name": "superfly/flyctl",
-                "publisher": "superfly",
-                "repository": "superfly/flyctl"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_macOS_x86_64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_checksums.txt"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:85a5872f7868701ab426630ccfeef41810ba6b7b03a28fca4048a4ba52639ae8",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "85a5872f7868701ab426630ccfeef41810ba6b7b03a28fca4048a4ba52639ae8"
-                  },
-                  "size": 56776863
-                },
-                "lock": {
-                  "evidence_digest": "sha256:4b99e4912b9abe88d10e63396fa593406a29d6a4d2fffc5106f9e5c4ba9be30e",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:85a5872f7868701ab426630ccfeef41810ba6b7b03a28fca4048a4ba52639ae8",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[9]",
-                "normalized": "0.5.36",
-                "requested": "v0.5.36",
-                "source": "requested"
-              }
-            },
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "flyctl",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  },
-                  {
-                    "name": "fly",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:4f7431d7cc753f16128dd1574b47dea2c1b8434fb0114c09ec1d62aead6071dd",
-                "full": "sha256:eb4eb0cb092630f7ec037e37bb476ef03f83b073b99abc70a2f4530f6b087e6a"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "flyctl_0.5.36_macOS_arm64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                }
-              ],
-              "platform": "darwin/arm64/native",
-              "reason": null,
-              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:superfly/flyctl",
-                "name": "superfly/flyctl",
-                "publisher": "superfly",
-                "repository": "superfly/flyctl"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_macOS_arm64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_checksums.txt"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:bb5975f9bc9d78bd15c48b04afc39cd65c7135ab0eb1de13ddf413a114f03a5c",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "bb5975f9bc9d78bd15c48b04afc39cd65c7135ab0eb1de13ddf413a114f03a5c"
-                  },
-                  "size": 53487107
-                },
-                "lock": {
-                  "evidence_digest": "sha256:4b99e4912b9abe88d10e63396fa593406a29d6a4d2fffc5106f9e5c4ba9be30e",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:bb5975f9bc9d78bd15c48b04afc39cd65c7135ab0eb1de13ddf413a114f03a5c",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[9]",
-                "normalized": "0.5.36",
-                "requested": "v0.5.36",
-                "source": "requested"
-              }
-            },
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "flyctl",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  },
-                  {
-                    "name": "fly",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:a19ad01f6cdca1ae6d77a0bc9ffe421528ffba95d8526641b77f6e3ed38a2e01",
-                "full": "sha256:3a06983dcdb08fd340417793143e1046520adb9d1accc34db8239772430cb218"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "flyctl_0.5.36_Linux_x86_64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                }
-              ],
-              "platform": "linux/amd64/gnu",
-              "reason": null,
-              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:superfly/flyctl",
-                "name": "superfly/flyctl",
-                "publisher": "superfly",
-                "repository": "superfly/flyctl"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_Linux_x86_64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_checksums.txt"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:47122bb40fedd1411c38f07d71859664299821609059489a31d8a63ef2871766",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "47122bb40fedd1411c38f07d71859664299821609059489a31d8a63ef2871766"
-                  },
-                  "size": 54853186
-                },
-                "lock": {
-                  "evidence_digest": "sha256:4b99e4912b9abe88d10e63396fa593406a29d6a4d2fffc5106f9e5c4ba9be30e",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:47122bb40fedd1411c38f07d71859664299821609059489a31d8a63ef2871766",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[9]",
-                "normalized": "0.5.36",
-                "requested": "v0.5.36",
-                "source": "requested"
-              }
-            },
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "flyctl",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  },
-                  {
-                    "name": "fly",
-                    "origin": "recipe",
-                    "src": "flyctl"
-                  }
-                ],
-                "format": "tar.gz",
-                "layout_kind": "tar.gz"
-              },
-              "digests": {
-                "declared": "sha256:759b1b1b0a0ce5960d4ffa963eceee78fd76ca2805b3fa75ef037a7f1230e95e",
-                "full": "sha256:a885725ae5fd32f68028b091e0c7d331df0037d3f040e232b404d17e333bf934"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "flyctl_0.5.36_Linux_arm64.tar.gz"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                }
-              ],
-              "platform": "linux/arm64/gnu",
-              "reason": null,
-              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:superfly/flyctl",
-                "name": "superfly/flyctl",
-                "publisher": "superfly",
-                "repository": "superfly/flyctl"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_Linux_arm64.tar.gz"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_checksums.txt"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:32f5dbd0556d938a770b0399b7e603f95396edb758cd981261b1671caf0a9379",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "32f5dbd0556d938a770b0399b7e603f95396edb758cd981261b1671caf0a9379"
-                  },
-                  "size": 50403963
-                },
-                "lock": {
-                  "evidence_digest": "sha256:4b99e4912b9abe88d10e63396fa593406a29d6a4d2fffc5106f9e5c4ba9be30e",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:32f5dbd0556d938a770b0399b7e603f95396edb758cd981261b1671caf0a9379",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[9]",
-                "normalized": "0.5.36",
-                "requested": "v0.5.36",
-                "source": "requested"
-              }
-            },
-            {
-              "archive": {
-                "files": [
-                  {
-                    "name": "flyctl",
-                    "origin": "recipe",
-                    "src": "flyctl.exe"
-                  },
-                  {
-                    "name": "fly",
-                    "origin": "recipe",
-                    "src": "flyctl.exe"
-                  }
-                ],
-                "format": "zip",
-                "layout_kind": "zip"
-              },
-              "digests": {
-                "declared": "sha256:f777ad7aa205ab036d97d8006a6a49a94b805961b77f3100da983b77586bc584",
-                "full": "sha256:bc7f701476e090ab856333bee1055aa6371e546d1485349438dc16ddd698220d"
-              },
-              "evidence": [
-                {
-                  "egress_hosts": [],
-                  "id": "checksum#0",
-                  "lock_kind": "digest-only",
-                  "method": "checksum",
-                  "origin": "recipe",
-                  "params": {
-                    "algorithm": "sha256",
-                    "entry_name": "flyctl_0.5.36_Windows_x86_64.zip"
-                  },
-                  "subject": "artifact",
-                  "supplement": null,
-                  "uses": [
-                    "checksum"
-                  ]
-                }
-              ],
-              "platform": "windows/amd64/msvc",
-              "reason": null,
-              "recipe_digest": "sha256:03358eaa1818730791ee21c0b98284f91003f37f6de5409bafecaf563682496b",
-              "release": {
-                "precision": null,
-                "source": "none",
-                "time": null
-              },
-              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
-              "source_kind": "github_release",
-              "status": "resolved",
-              "tier": "verified",
-              "tool": {
-                "id": "aqua:superfly/flyctl",
-                "name": "superfly/flyctl",
-                "publisher": "superfly",
-                "repository": "superfly/flyctl"
-              },
-              "urls": [
-                {
-                  "role": "artifact",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_Windows_x86_64.zip"
-                },
-                {
-                  "role": "checksum",
-                  "url": "https://github.com/superfly/flyctl/releases/download/v0.5.36/flyctl_0.5.36_checksums.txt"
-                }
-              ],
-              "verified": {
-                "artifact": {
-                  "agree": true,
-                  "digest": "sha256:e4589e49e35262fea6e213ccf555f9b68155e4d45e295effe7030dc76f30399b",
-                  "publisher_digest": {
-                    "algorithm": "sha256",
-                    "value": "e4589e49e35262fea6e213ccf555f9b68155e4d45e295effe7030dc76f30399b"
-                  },
-                  "size": 55429552
-                },
-                "lock": {
-                  "evidence_digest": "sha256:4b99e4912b9abe88d10e63396fa593406a29d6a4d2fffc5106f9e5c4ba9be30e",
-                  "kind": "digest-only",
-                  "subject_digest": "sha256:e4589e49e35262fea6e213ccf555f9b68155e4d45e295effe7030dc76f30399b",
-                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
-                },
-                "observed_redirect_hosts": [
-                  "release-assets.githubusercontent.com"
-                ],
-                "results": [
-                  {
-                    "detail": null,
-                    "evidence": "checksum#0",
-                    "identity": null,
-                    "outcome": "verified",
-                    "verifier": null
-                  }
-                ],
-                "status": "ok"
-              },
-              "version": {
-                "branch": "override[9]",
-                "normalized": "0.5.36",
-                "requested": "v0.5.36",
-                "source": "requested"
-              }
-            }
-          ]
+          "sets": []
         },
         {
           "version": "0.5.35",
@@ -312798,14 +312830,6 @@
           "version": "0.4.121",
           "released": {
             "time": "2026-10-22T19:12:36Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.4.120",
-          "released": {
-            "time": "2026-10-20T12:34:12Z",
             "source": "publisher"
           },
           "sets": []
@@ -322623,6 +322647,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.11.21",
+          "released": {
+            "time": "2026-12-31T19:55:41Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.11.19",
           "released": {
             "time": "2026-12-20T20:44:03Z",
@@ -323010,14 +323042,6 @@
           "version": "1.7.12",
           "released": {
             "time": "2022-03-19T17:23:16Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.7.11",
-          "released": {
-            "time": "2022-03-05T17:17:27Z",
             "source": "publisher"
           },
           "sets": []
@@ -324768,6 +324792,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.10.0",
+          "released": {
+            "time": "2026-12-31T15:41:23Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "3.9.1",
+          "released": {
+            "time": "2026-12-31T11:35:44Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.9.0",
           "released": {
             "time": "2026-12-22T22:16:24Z",
@@ -325150,22 +325190,6 @@
             "source": "publisher"
           },
           "sets": []
-        },
-        {
-          "version": "1.15.1",
-          "released": {
-            "time": "2026-04-30T21:40:04Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.15.0",
-          "released": {
-            "time": "2026-04-30T09:23:49Z",
-            "source": "publisher"
-          },
-          "sets": []
         }
       ]
     },
@@ -325174,6 +325198,14 @@
       "origin": "aqua:Gentleman-Programming/gentle-ai",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "5.6.0",
+          "released": {
+            "time": "2026-12-31T16:26:59Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "5.5.1",
           "released": {
@@ -325562,14 +325594,6 @@
           "version": "2.1.5",
           "released": {
             "time": "2026-07-14T15:22:54Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.1.4",
-          "released": {
-            "time": "2026-07-13T21:41:04Z",
             "source": "publisher"
           },
           "sets": []
@@ -357224,6 +357248,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.39.0",
+          "released": {
+            "time": "2026-12-31T12:50:03Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.38.0",
           "released": {
             "time": "2026-12-20T14:47:51Z",
@@ -357611,14 +357643,6 @@
           "version": "0.11.0",
           "released": {
             "time": "2017-07-24T18:08:35Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.10.0",
-          "released": {
-            "time": "2017-04-23T08:00:03Z",
             "source": "publisher"
           },
           "sets": []
@@ -360484,6 +360508,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.174.0",
+          "released": {
+            "time": "2026-12-31T16:14:45Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.173.2",
           "released": {
             "time": "2026-12-27T15:22:19Z",
@@ -360871,14 +360903,6 @@
           "version": "0.153.2",
           "released": {
             "time": "2025-12-22T18:25:24Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.153.1",
-          "released": {
-            "time": "2025-12-20T15:42:45Z",
             "source": "publisher"
           },
           "sets": []
@@ -360891,6 +360915,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.174.0",
+          "released": {
+            "time": "2026-12-31T16:14:45Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.173.2",
           "released": {
             "time": "2026-12-27T15:22:19Z",
@@ -361278,14 +361310,6 @@
           "version": "0.153.2",
           "released": {
             "time": "2025-12-22T18:25:24Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.153.1",
-          "released": {
-            "time": "2025-12-20T15:42:45Z",
             "source": "publisher"
           },
           "sets": []
@@ -361298,6 +361322,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.174.0",
+          "released": {
+            "time": "2026-12-31T16:14:45Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.173.2",
           "released": {
             "time": "2026-12-27T15:22:19Z",
@@ -361685,14 +361717,6 @@
           "version": "0.153.2",
           "released": {
             "time": "2025-12-22T18:25:24Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.153.1",
-          "released": {
-            "time": "2025-12-20T15:42:45Z",
             "source": "publisher"
           },
           "sets": []
@@ -468338,6 +468362,30 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.6.1-rc2",
+          "released": {
+            "time": "2027-01-01T06:56:54Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.6.1-rc1",
+          "released": {
+            "time": "2027-01-01T06:50:46Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.6.0",
+          "released": {
+            "time": "2027-01-01T06:29:13Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.5.0",
           "released": {
             "time": "2026-12-10T02:44:25Z",
@@ -471161,6 +471209,14 @@
       "origin": "aqua:itchyny/gojq",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.12.22",
+          "released": {
+            "time": "2027-01-01T02:48:09Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.12.21",
           "released": {
@@ -474984,6 +475040,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "33.7.0",
+          "released": {
+            "time": "2026-12-31T17:17:44Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "33.6.1",
           "released": {
             "time": "2026-12-26T15:07:02Z",
@@ -475371,14 +475435,6 @@
           "version": "30.0.0",
           "released": {
             "time": "2026-07-30T17:55:09Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "29.37.0",
-          "released": {
-            "time": "2026-07-28T07:12:50Z",
             "source": "publisher"
           },
           "sets": []
@@ -509072,6 +509128,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.3.0",
+          "released": {
+            "time": "2026-12-31T15:16:14Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.2.0",
           "released": {
             "time": "2026-12-26T16:12:07Z",
@@ -509206,6 +509270,14 @@
       "origin": "aqua:jdx/mise",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "2026.12.23",
+          "released": {
+            "time": "2026-12-31T12:50:54Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "2026.12.22",
           "released": {
@@ -509594,14 +509666,6 @@
           "version": "2026.10.17",
           "released": {
             "time": "2026-10-21T01:29:26Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2026.10.15",
-          "released": {
-            "time": "2026-10-19T10:19:30Z",
             "source": "publisher"
           },
           "sets": []
@@ -510881,6 +510945,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.17.171",
+          "released": {
+            "time": "2027-01-01T08:21:48Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "3.17.170",
+          "released": {
+            "time": "2027-01-01T05:17:27Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.17.169",
           "released": {
             "time": "2026-12-30T09:24:33Z",
@@ -511260,22 +511340,6 @@
           "version": "3.17.122",
           "released": {
             "time": "2026-11-03T20:07:38Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.17.121",
-          "released": {
-            "time": "2026-11-02T11:43:55Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.17.120",
-          "released": {
-            "time": "2026-10-21T02:59:30Z",
             "source": "publisher"
           },
           "sets": []
@@ -521336,6 +521400,14 @@
           "sets": []
         },
         {
+          "version": "1.28.0",
+          "released": {
+            "time": "2026-12-31T14:29:25Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.27.0",
           "released": {
             "time": "2026-10-31T09:24:46Z",
@@ -521714,6 +521786,14 @@
           "version": "2.0.0-SNAPSHOT",
           "released": {
             "time": "2026-11-10T23:38:24Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "1.28.0",
+          "released": {
+            "time": "2026-12-31T14:29:25Z",
             "source": "publisher"
           },
           "sets": []
@@ -641447,6 +641527,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "4.0.11-preview",
+          "released": {
+            "time": "2027-01-01T08:45:55Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "4.0.10-preview",
+          "released": {
+            "time": "2026-12-31T19:51:02Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "4.0.9-preview",
           "released": {
             "time": "2026-12-30T17:45:51Z",
@@ -641826,22 +641922,6 @@
           "version": "3.7.0",
           "released": {
             "time": "2023-08-24T09:33:57Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.6.25",
-          "released": {
-            "time": "2023-07-26T07:31:23Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.6.24",
-          "released": {
-            "time": "2023-07-21T10:11:14Z",
             "source": "publisher"
           },
           "sets": []
@@ -649075,6 +649155,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "4.4.5",
+          "released": {
+            "time": "2027-01-01T04:40:06Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "4.4.4",
           "released": {
             "time": "2026-12-27T12:32:19Z",
@@ -649462,14 +649550,6 @@
           "version": "4.2.6",
           "released": {
             "time": "2023-10-31T03:24:05Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "4.2.5",
-          "released": {
-            "time": "2023-10-28T02:44:47Z",
             "source": "publisher"
           },
           "sets": []
@@ -674702,6 +674782,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.2.55",
+          "released": {
+            "time": "2027-01-01T09:50:52Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.2.54",
           "released": {
             "time": "2026-12-25T20:49:50Z",
@@ -675089,14 +675177,6 @@
           "version": "2.0.48",
           "released": {
             "time": "2019-08-13T15:14:44Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.0.47",
-          "released": {
-            "time": "2019-08-13T15:13:19Z",
             "source": "publisher"
           },
           "sets": []
@@ -685942,6 +686022,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.0.615",
+          "released": {
+            "time": "2027-01-01T02:01:03Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.0.614",
           "released": {
             "time": "2026-12-24T10:01:41Z",
@@ -686329,14 +686417,6 @@
           "version": "0.0.565",
           "released": {
             "time": "2026-09-07T19:06:49Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.0.564",
-          "released": {
-            "time": "2026-09-06T08:53:23Z",
             "source": "publisher"
           },
           "sets": []
@@ -698497,6 +698577,14 @@
       "origin": "aqua:NikitaCOEUR/dirvana",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.13.0",
+          "released": {
+            "time": "2026-12-31T14:56:33Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.12.0",
           "released": {
@@ -744174,6 +744262,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.3.0",
+          "released": {
+            "time": "2026-12-31T15:39:35Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.2.0",
           "released": {
             "time": "2026-12-16T14:34:39Z",
@@ -744564,14 +744660,6 @@
             "source": "publisher"
           },
           "sets": []
-        },
-        {
-          "version": "1.10.2",
-          "released": {
-            "time": "2025-10-14T18:09:07Z",
-            "source": "publisher"
-          },
-          "sets": []
         }
       ]
     },
@@ -744605,17 +744693,17 @@
           "sets": []
         },
         {
-          "version": "0.20.5-alpha-fb2c1d38",
+          "version": "0.20.5-alpha-fba38a45",
           "released": {
-            "time": "2026-12-29T21:39:58Z",
+            "time": "2026-12-31T17:02:50Z",
             "source": "publisher"
           },
           "sets": []
         },
         {
-          "version": "0.20.5-alpha-fae4d5f5",
+          "version": "0.20.5-alpha-fb2c1d38",
           "released": {
-            "time": "2026-12-28T22:20:06Z",
+            "time": "2026-12-29T21:39:58Z",
             "source": "publisher"
           },
           "sets": []
@@ -845483,6 +845571,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.21.3-nightly20270101+164a0918",
+          "released": {
+            "time": "2027-01-01T01:26:45Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.21.3-nightly20261231+1b03d9d2",
           "released": {
             "time": "2026-12-31T01:05:00Z",
@@ -845510,14 +845606,6 @@
           "version": "0.21.3-nightly20261225+a10db3fb",
           "released": {
             "time": "2026-12-25T00:13:19Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.21.3-nightly20261224+17dc19c7",
-          "released": {
-            "time": "2026-12-24T00:17:12Z",
             "source": "publisher"
           },
           "sets": []
@@ -858002,6 +858090,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.39.0",
+          "released": {
+            "time": "2027-01-01T10:59:49Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.38.10",
           "released": {
             "time": "2026-12-27T19:07:27Z",
@@ -858389,14 +858485,6 @@
           "version": "0.26.2",
           "released": {
             "time": "2026-10-22T06:20:37Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.26.1",
-          "released": {
-            "time": "2026-10-21T20:07:04Z",
             "source": "publisher"
           },
           "sets": []
@@ -1189897,6 +1189985,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.5.0",
+          "released": {
+            "time": "2026-12-31T12:41:42Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.4.5",
           "released": {
             "time": "2026-12-29T18:50:06Z",
@@ -1190284,14 +1190380,6 @@
           "version": "0.2.49",
           "released": {
             "time": "2026-08-02T20:18:39Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.2.48",
-          "released": {
-            "time": "2026-08-01T08:56:26Z",
             "source": "publisher"
           },
           "sets": []
@@ -1192011,6 +1192099,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.39.0",
+          "released": {
+            "time": "2026-12-31T18:12:40Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.38.3",
           "released": {
             "time": "2026-12-31T08:24:16Z",
@@ -1192398,14 +1192494,6 @@
           "version": "0.35.13",
           "released": {
             "time": "2022-06-11T11:58:27Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.35.12",
-          "released": {
-            "time": "2022-05-05T20:07:00Z",
             "source": "publisher"
           },
           "sets": []
@@ -1195771,6 +1195859,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.70.0",
+          "released": {
+            "time": "2026-12-31T13:09:32Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.69.0",
           "released": {
             "time": "2026-12-17T15:18:49Z",
@@ -1196158,14 +1196254,6 @@
           "version": "2.27.0",
           "released": {
             "time": "2024-02-19T09:47:55Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.26.0",
-          "released": {
-            "time": "2023-12-07T10:31:51Z",
             "source": "publisher"
           },
           "sets": []
@@ -1227361,6 +1227449,38 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.47.4",
+          "released": {
+            "time": "2027-01-01T08:33:31Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "1.47.3",
+          "released": {
+            "time": "2027-01-01T03:57:53Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "1.47.2",
+          "released": {
+            "time": "2027-01-01T00:06:28Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "1.47.1",
+          "released": {
+            "time": "2026-12-31T10:58:54Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.47.0",
           "released": {
             "time": "2026-12-31T04:06:11Z",
@@ -1227724,38 +1227844,6 @@
           "version": "1.40.4",
           "released": {
             "time": "2026-12-07T13:33:15Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.40.3",
-          "released": {
-            "time": "2026-12-07T01:17:28Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.40.2",
-          "released": {
-            "time": "2026-12-07T00:33:12Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.40.1",
-          "released": {
-            "time": "2026-12-06T21:46:08Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.40.0",
-          "released": {
-            "time": "2026-12-06T21:21:49Z",
             "source": "publisher"
           },
           "sets": []
@@ -1284315,6 +1284403,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.11.3",
+          "released": {
+            "time": "2027-01-01T01:17:40Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.11.2",
+          "released": {
+            "time": "2027-01-01T00:22:15Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.11.1",
           "released": {
             "time": "2026-10-28T00:29:12Z",
@@ -1290704,6 +1290808,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.36.0",
+          "released": {
+            "time": "2026-12-31T12:31:58Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.35.2",
           "released": {
             "time": "2026-12-29T08:47:51Z",
@@ -1291091,14 +1291203,6 @@
           "version": "2.22.2",
           "released": {
             "time": "2025-03-28T22:20:31Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.22.1",
-          "released": {
-            "time": "2025-03-27T03:53:16Z",
             "source": "publisher"
           },
           "sets": []
@@ -1325994,6 +1326098,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.39.0",
+          "released": {
+            "time": "2026-12-31T20:10:56Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.38.1",
+          "released": {
+            "time": "2026-12-31T21:21:40Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.38.0",
           "released": {
             "time": "2026-12-16T19:50:54Z",
@@ -1326373,22 +1326493,6 @@
           "version": "0.33.10",
           "released": {
             "time": "2026-09-03T12:54:13Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.33.9",
-          "released": {
-            "time": "2026-09-03T07:13:49Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.33.8",
-          "released": {
-            "time": "2026-09-02T14:53:16Z",
             "source": "publisher"
           },
           "sets": []
@@ -1341722,6 +1341826,14 @@
       "origin": "aqua:turbot/flowpipe",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "1.3.0",
+          "released": {
+            "time": "2026-12-31T20:25:10Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "1.2.4",
           "released": {
@@ -1387254,6 +1387366,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.310.2",
+          "released": {
+            "time": "2027-01-01T03:04:06Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.310.1",
           "released": {
             "time": "2026-12-31T03:08:00Z",
@@ -1387641,14 +1387761,6 @@
           "version": "0.276.0",
           "released": {
             "time": "2026-12-06T14:33:03Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.275.0",
-          "released": {
-            "time": "2026-12-06T08:46:55Z",
             "source": "publisher"
           },
           "sets": []
