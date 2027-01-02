@@ -18876,6 +18876,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.5.1",
+          "released": {
+            "time": "2027-01-01T19:44:13Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.5.0",
           "released": {
             "time": "2026-12-29T13:33:21Z",
@@ -24255,6 +24263,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.12.0",
+          "released": {
+            "time": "2027-01-02T01:41:16Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.11.5",
           "released": {
             "time": "2026-12-24T18:28:35Z",
@@ -24642,14 +24658,6 @@
           "version": "0.4.2",
           "released": {
             "time": "2025-11-13T17:37:44Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.4.1",
-          "released": {
-            "time": "2025-11-12T21:07:34Z",
             "source": "publisher"
           },
           "sets": []
@@ -63009,6 +63017,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.12.1-preview.20270101.1",
+          "released": {
+            "time": "2027-01-02T02:23:59Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.12.1-preview.20261231.1",
           "released": {
             "time": "2027-01-01T02:38:16Z",
@@ -63036,14 +63052,6 @@
           "version": "2.12.1-preview.20261228.1",
           "released": {
             "time": "2026-12-29T02:10:59Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.12.1-preview.20261227.1",
-          "released": {
-            "time": "2026-12-28T02:19:16Z",
             "source": "publisher"
           },
           "sets": []
@@ -64615,6 +64623,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.35.2",
+          "released": {
+            "time": "2027-01-01T20:41:42Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.35.1",
           "released": {
             "time": "2026-12-13T07:21:23Z",
@@ -65002,14 +65018,6 @@
           "version": "1.26.1",
           "released": {
             "time": "2025-06-14T05:34:28Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.26.0",
-          "released": {
-            "time": "2025-06-06T07:10:45Z",
             "source": "publisher"
           },
           "sets": []
@@ -103534,6 +103542,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "7.19.8",
+          "released": {
+            "time": "2027-01-01T14:59:54Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "7.19.7",
           "released": {
             "time": "2026-12-17T17:31:17Z",
@@ -103921,14 +103937,6 @@
           "version": "7.10.5",
           "released": {
             "time": "2026-05-04T11:18:14Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "7.10.4",
-          "released": {
-            "time": "2026-04-30T11:51:21Z",
             "source": "publisher"
           },
           "sets": []
@@ -125446,6 +125454,46 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "20270101163052",
+          "released": {
+            "time": "2027-01-01T16:34:11Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "20270101160625",
+          "released": {
+            "time": "2027-01-01T16:10:08Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "20270101155942",
+          "released": {
+            "time": "2027-01-01T16:03:01Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "20270101154746",
+          "released": {
+            "time": "2027-01-01T15:50:16Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "20270101152825",
+          "released": {
+            "time": "2027-01-01T15:32:08Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "20261226182237",
           "released": {
             "time": "2026-12-26T18:25:13Z",
@@ -125801,46 +125849,6 @@
           "version": "20261102075211",
           "released": {
             "time": "2026-11-02T07:55:56Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "20261102075159",
-          "released": {
-            "time": "2026-11-02T07:55:39Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "20261029090436",
-          "released": {
-            "time": "2026-10-29T09:08:07Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "20261029090433",
-          "released": {
-            "time": "2026-10-29T09:08:18Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "20261028145328",
-          "released": {
-            "time": "2026-10-28T14:57:29Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "20261026152028",
-          "released": {
-            "time": "2026-10-26T15:24:10Z",
             "source": "publisher"
           },
           "sets": []
@@ -138530,6 +138538,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.236.1-nightly.53223373894",
+          "released": {
+            "time": "2027-01-02T01:04:55Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.236.1-nightly.53063384454",
           "released": {
             "time": "2027-01-01T01:10:58Z",
@@ -138557,14 +138573,6 @@
           "version": "1.236.1-nightly.52418693183",
           "released": {
             "time": "2026-12-29T01:18:21Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.236.1-nightly.52196127479",
-          "released": {
-            "time": "2026-12-28T01:15:29Z",
             "source": "publisher"
           },
           "sets": []
@@ -167776,6 +167784,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.54.1",
+          "released": {
+            "time": "2027-01-02T02:45:39Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.54.0",
           "released": {
             "time": "2027-01-01T00:56:20Z",
@@ -168163,14 +168179,6 @@
           "version": "1.36.2",
           "released": {
             "time": "2025-09-04T14:24:17Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.36.1",
-          "released": {
-            "time": "2025-09-03T20:20:09Z",
             "source": "publisher"
           },
           "sets": []
@@ -175443,6 +175451,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.32.3",
+          "released": {
+            "time": "2027-01-02T09:31:18Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.32.2",
           "released": {
             "time": "2027-01-01T08:52:25Z",
@@ -175833,14 +175849,6 @@
             "source": "publisher"
           },
           "sets": []
-        },
-        {
-          "version": "2.12.0",
-          "released": {
-            "time": "2026-08-06T16:20:31Z",
-            "source": "publisher"
-          },
-          "sets": []
         }
       ]
     },
@@ -175849,6 +175857,14 @@
       "origin": "aqua:dahlia/gukhanmun",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.3.3",
+          "released": {
+            "time": "2027-01-02T09:32:58Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.3.2",
           "released": {
@@ -177921,6 +177937,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.57.1",
+          "released": {
+            "time": "2027-01-01T22:51:49Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.57.0",
           "released": {
             "time": "2026-12-30T05:26:06Z",
@@ -178308,14 +178332,6 @@
           "version": "0.29.0",
           "released": {
             "time": "2024-11-19T15:36:34Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.28.1",
-          "released": {
-            "time": "2024-11-12T04:24:22Z",
             "source": "publisher"
           },
           "sets": []
@@ -182161,6 +182177,14 @@
           "sets": []
         },
         {
+          "version": "0.44.0-snapshot+20270102031113-20ba2147",
+          "released": {
+            "time": "2027-01-02T03:54:41Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.44.0-snapshot+20261231031200-20ba2147",
           "released": {
             "time": "2026-12-31T03:53:28Z",
@@ -182188,14 +182212,6 @@
           "version": "0.44.0-snapshot+20261227031225-20ba2147",
           "released": {
             "time": "2026-12-27T03:50:35Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.44.0-snapshot+20261225031153-20ba2147",
-          "released": {
-            "time": "2026-12-25T03:48:58Z",
             "source": "publisher"
           },
           "sets": []
@@ -275062,6 +275078,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "6.1.0",
+          "released": {
+            "time": "2027-01-01T19:49:12Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "6.0.0",
           "released": {
             "time": "2026-12-31T09:11:54Z",
@@ -275449,14 +275473,6 @@
           "version": "5.24.9",
           "released": {
             "time": "2025-07-25T13:57:01Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "5.24.8",
-          "released": {
-            "time": "2025-07-25T12:03:01Z",
             "source": "publisher"
           },
           "sets": []
@@ -285985,6 +286001,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.1.0-nightly.20270102",
+          "released": {
+            "time": "2027-01-02T02:44:56Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.1.0-nightly.20261224",
           "released": {
             "time": "2026-12-24T02:36:23Z",
@@ -286012,14 +286036,6 @@
           "version": "2.1.0-nightly.20261219",
           "released": {
             "time": "2026-12-19T03:11:24Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.1.0-nightly.20261218",
-          "released": {
-            "time": "2026-12-18T02:42:19Z",
             "source": "publisher"
           },
           "sets": []
@@ -288199,6 +288215,14 @@
       "origin": "aqua:Epistates/treemd",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.16.0",
+          "released": {
+            "time": "2027-01-01T17:33:39Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.15.0",
           "released": {
@@ -290758,6 +290782,14 @@
       "origin": "aqua:eth-p/bat-extras",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "2027.01.02",
+          "released": {
+            "time": "2027-01-02T06:28:20Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "2024.08.24",
           "released": {
@@ -294967,6 +294999,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "4.3.0",
+          "released": {
+            "time": "2027-01-02T07:57:07Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "4.2.0",
           "released": {
             "time": "2026-12-30T22:34:49Z",
@@ -295354,14 +295394,6 @@
           "version": "3.23.0",
           "released": {
             "time": "2026-09-07T12:00:24Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.22.0",
-          "released": {
-            "time": "2026-09-01T19:49:57Z",
             "source": "publisher"
           },
           "sets": []
@@ -322647,6 +322679,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.11.22",
+          "released": {
+            "time": "2027-01-01T20:17:10Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.11.21",
           "released": {
             "time": "2026-12-31T19:55:41Z",
@@ -323034,14 +323074,6 @@
           "version": "1.7.13",
           "released": {
             "time": "2022-04-18T00:53:06Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.7.12",
-          "released": {
-            "time": "2022-03-19T17:23:16Z",
             "source": "publisher"
           },
           "sets": []
@@ -324792,6 +324824,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.11.0",
+          "released": {
+            "time": "2027-01-02T05:51:16Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.10.0",
           "released": {
             "time": "2026-12-31T15:41:23Z",
@@ -325179,14 +325219,6 @@
           "version": "1.15.3",
           "released": {
             "time": "2026-05-03T11:46:45Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.15.2",
-          "released": {
-            "time": "2026-05-03T01:05:24Z",
             "source": "publisher"
           },
           "sets": []
@@ -356109,6 +356141,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.3.4-nightly.20270101",
+          "released": {
+            "time": "2027-01-01T15:30:07Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.3.4-nightly.20261230",
           "released": {
             "time": "2026-12-30T15:31:24Z",
@@ -356136,14 +356176,6 @@
           "version": "3.3.4-nightly.20261111",
           "released": {
             "time": "2026-11-11T15:29:59Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.3.4-nightly.20261102",
-          "released": {
-            "time": "2026-11-02T15:30:50Z",
             "source": "publisher"
           },
           "sets": []
@@ -377982,6 +378014,14 @@
           "sets": []
         },
         {
+          "version": "2.21.0-dd547a7e4-nightly",
+          "released": {
+            "time": "2027-01-02T00:56:07Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.21.0-cf0a85938-nightly",
           "released": {
             "time": "2026-12-24T00:49:50Z",
@@ -378001,14 +378041,6 @@
           "version": "2.21.0-aafac388-nightly",
           "released": {
             "time": "2026-11-26T01:02:57Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.21.0-a8f1c1ec-nightly",
-          "released": {
-            "time": "2026-11-10T19:18:14Z",
             "source": "publisher"
           },
           "sets": []
@@ -453541,6 +453573,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.14.0",
+          "released": {
+            "time": "2027-01-01T16:10:08Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.13.1",
           "released": {
             "time": "2026-12-31T10:28:07Z",
@@ -453928,14 +453968,6 @@
           "version": "1.1.3",
           "released": {
             "time": "2020-11-04T14:39:03Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.1.2",
-          "released": {
-            "time": "2020-11-04T14:05:13Z",
             "source": "publisher"
           },
           "sets": []
@@ -475040,6 +475072,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "33.7.1",
+          "released": {
+            "time": "2027-01-01T13:26:09Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "33.7.0",
           "released": {
             "time": "2026-12-31T17:17:44Z",
@@ -475427,14 +475467,6 @@
           "version": "30.1.0",
           "released": {
             "time": "2026-08-01T09:29:46Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "30.0.0",
-          "released": {
-            "time": "2026-07-30T17:55:09Z",
             "source": "publisher"
           },
           "sets": []
@@ -508314,6 +508346,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.60.0",
+          "released": {
+            "time": "2027-01-01T20:50:26Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.59.0",
           "released": {
             "time": "2026-12-31T03:44:25Z",
@@ -508704,14 +508744,6 @@
             "source": "publisher"
           },
           "sets": []
-        },
-        {
-          "version": "1.19.0",
-          "released": {
-            "time": "2026-03-22T22:52:18Z",
-            "source": "publisher"
-          },
-          "sets": []
         }
       ]
     },
@@ -508720,6 +508752,14 @@
       "origin": "aqua:jdx/hk",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "2.20.0",
+          "released": {
+            "time": "2027-01-01T18:33:33Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "2.19.0",
           "released": {
@@ -509111,14 +509151,6 @@
             "source": "publisher"
           },
           "sets": []
-        },
-        {
-          "version": "1.41.1",
-          "released": {
-            "time": "2026-04-10T01:03:57Z",
-            "source": "publisher"
-          },
-          "sets": []
         }
       ]
     },
@@ -509270,6 +509302,22 @@
       "origin": "aqua:jdx/mise",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "2027.1.1",
+          "released": {
+            "time": "2027-01-02T08:49:09Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "2027.1.0",
+          "released": {
+            "time": "2027-01-02T01:17:25Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "2026.12.23",
           "released": {
@@ -509653,22 +509701,6 @@
             "source": "publisher"
           },
           "sets": []
-        },
-        {
-          "version": "2026.10.18",
-          "released": {
-            "time": "2026-10-23T11:54:36Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2026.10.17",
-          "released": {
-            "time": "2026-10-21T01:29:26Z",
-            "source": "publisher"
-          },
-          "sets": []
         }
       ]
     },
@@ -509677,6 +509709,14 @@
       "origin": "aqua:jdx/packslip",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "1.13.1",
+          "released": {
+            "time": "2027-01-01T20:16:10Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "1.13.0",
           "released": {
@@ -526728,6 +526768,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.24.9",
+          "released": {
+            "time": "2027-01-02T05:32:26Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.24.8",
           "released": {
             "time": "2026-12-11T18:06:26Z",
@@ -527115,14 +527163,6 @@
           "version": "1.5.0",
           "released": {
             "time": "2025-07-27T07:13:38Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.4.1",
-          "released": {
-            "time": "2025-07-26T13:30:48Z",
             "source": "publisher"
           },
           "sets": []
@@ -528148,6 +528188,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.26.3",
+          "released": {
+            "time": "2027-01-02T09:32:45Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.26.2",
           "released": {
             "time": "2026-10-09T07:53:40Z",
@@ -528535,14 +528583,6 @@
           "version": "0.7.1",
           "released": {
             "time": "2023-09-13T03:24:53Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.7.0",
-          "released": {
-            "time": "2023-09-13T02:09:17Z",
             "source": "publisher"
           },
           "sets": []
@@ -529304,6 +529344,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.83.6",
+          "released": {
+            "time": "2027-01-02T06:27:43Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.83.5",
           "released": {
             "time": "2026-11-05T02:11:03Z",
@@ -529691,14 +529739,6 @@
           "version": "0.67.2",
           "released": {
             "time": "2025-05-19T14:53:40Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.67.1",
-          "released": {
-            "time": "2025-05-15T14:50:54Z",
             "source": "publisher"
           },
           "sets": []
@@ -674782,6 +674822,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "2.2.56",
+          "released": {
+            "time": "2027-01-02T06:48:04Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "2.2.55",
           "released": {
             "time": "2027-01-01T09:50:52Z",
@@ -675169,14 +675217,6 @@
           "version": "2.0.50",
           "released": {
             "time": "2019-08-16T16:58:12Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "2.0.48",
-          "released": {
-            "time": "2019-08-13T15:14:44Z",
             "source": "publisher"
           },
           "sets": []
@@ -676988,6 +677028,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.0.0-rc.0",
+          "released": {
+            "time": "2027-01-02T03:00:53Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.0.0-alpha.4",
           "released": {
             "time": "2026-12-29T07:32:46Z",
@@ -677015,14 +677063,6 @@
           "version": "3.0.0-alpha.1",
           "released": {
             "time": "2026-12-16T02:25:12Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.0.0-alpha.0",
-          "released": {
-            "time": "2026-12-16T01:30:01Z",
             "source": "publisher"
           },
           "sets": []
@@ -677394,6 +677434,14 @@
       "origin": "aqua:moonrepo/proto",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.66.0",
+          "released": {
+            "time": "2027-01-01T17:40:08Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.65.3",
           "released": {
@@ -677782,14 +677830,6 @@
           "version": "0.52.5",
           "released": {
             "time": "2025-09-06T20:27:17Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.52.4",
-          "released": {
-            "time": "2025-09-05T18:41:37Z",
             "source": "publisher"
           },
           "sets": []
@@ -690725,6 +690765,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.63.0",
+          "released": {
+            "time": "2027-01-02T08:23:28Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.62.0",
+          "released": {
+            "time": "2027-01-02T07:06:47Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.61.0",
           "released": {
             "time": "2026-12-30T08:15:16Z",
@@ -691104,22 +691160,6 @@
           "version": "0.37.0",
           "released": {
             "time": "2023-06-13T17:54:50Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.36.2",
-          "released": {
-            "time": "2023-05-27T03:23:52Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.36.1",
-          "released": {
-            "time": "2023-05-26T20:55:05Z",
             "source": "publisher"
           },
           "sets": []
@@ -698577,6 +698617,14 @@
       "origin": "aqua:NikitaCOEUR/dirvana",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.14.0",
+          "released": {
+            "time": "2027-01-01T14:00:37Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.13.0",
           "released": {
@@ -771027,6 +771075,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.32.0",
+          "released": {
+            "time": "2027-01-02T01:38:38Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.31.0",
           "released": {
             "time": "2026-12-24T14:02:57Z",
@@ -771414,14 +771470,6 @@
           "version": "0.2.0",
           "released": {
             "time": "2025-09-10T11:26:10Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.1.0",
-          "released": {
-            "time": "2025-09-07T12:51:37Z",
             "source": "publisher"
           },
           "sets": []
@@ -793427,8 +793475,8 @@
             {
               "archive": null,
               "digests": {
-                "declared": "sha256:039dcbf33437432d6dadf3e875de274d712bf11e4e1d1967ae8a47bb9b9f8589",
-                "full": "sha256:f2b2cab1938e8b2865874c419730dc830f30a3fd98782b6c4b06fe2464388d47"
+                "declared": "sha256:bbedc0029a9adf8b9a64940e8e24a8b439ea0254aa57fb0c847ddcfd04c0fe7d",
+                "full": "sha256:2a859dc533c6cb7b844a68658250384ce3d81479f562a9e08e9b9a9f1798eae3"
               },
               "evidence": [],
               "platform": "darwin/amd64/native",
@@ -793442,7 +793490,7 @@
                 "source": "none",
                 "time": null
               },
-              "snapshot_digest": "sha256:69de12650683705a18e6a128eb93f75c4c0d0be2428824a96a2b47e6acdc80cc",
+              "snapshot_digest": "sha256:e61349d2fd7b01488fe253fe35d1c64d97fec885bda92d270c8aea0be7843658",
               "source_kind": "http",
               "status": "error",
               "tier": "discovery",
@@ -793881,8 +793929,8 @@
             {
               "archive": null,
               "digests": {
-                "declared": "sha256:1bb34f2c5a63d27f8e3cb94cef013be41f9d36539a9c2b6e1c996f6c251ec8c1",
-                "full": "sha256:9c2d5c5ab43db4ba80b65e472f2805e4bd5f3f86be1bea803390186f6343a7bc"
+                "declared": "sha256:d4a5a16ef304b5eac56b0146938a76f9d416159093d8745eb0d4e32781bb6b3a",
+                "full": "sha256:82a280911d6e9386736610c3309f0a928bdef4e057c4206bcbce6ed6b35624ad"
               },
               "evidence": [],
               "platform": "darwin/amd64/native",
@@ -793896,7 +793944,7 @@
                 "source": "none",
                 "time": null
               },
-              "snapshot_digest": "sha256:69de12650683705a18e6a128eb93f75c4c0d0be2428824a96a2b47e6acdc80cc",
+              "snapshot_digest": "sha256:e61349d2fd7b01488fe253fe35d1c64d97fec885bda92d270c8aea0be7843658",
               "source_kind": "http",
               "status": "error",
               "tier": "discovery",
@@ -801450,6 +801498,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.6.0",
+          "released": {
+            "time": "2027-01-01T18:58:21Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.5.0",
           "released": {
             "time": "2026-12-24T14:03:08Z",
@@ -808455,6 +808511,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.12.0",
+          "released": {
+            "time": "2027-01-01T16:01:06Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.11.1",
           "released": {
             "time": "2026-08-08T12:21:32Z",
@@ -808842,14 +808906,6 @@
           "version": "3.1.6",
           "released": {
             "time": "2024-01-18T19:50:20Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.1.5",
-          "released": {
-            "time": "2024-01-10T13:27:49Z",
             "source": "publisher"
           },
           "sets": []
@@ -831553,6 +831609,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.46.0",
+          "released": {
+            "time": "2027-01-01T21:45:07Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.45.0",
           "released": {
             "time": "2026-12-18T19:46:50Z",
@@ -831940,14 +832004,6 @@
           "version": "0.25.13",
           "released": {
             "time": "2025-03-06T16:16:16Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.25.12",
-          "released": {
-            "time": "2025-03-06T10:30:26Z",
             "source": "publisher"
           },
           "sets": []
@@ -845571,6 +845627,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.21.3-nightly20270102+4251e42c",
+          "released": {
+            "time": "2027-01-02T01:16:06Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.21.3-nightly20270101+164a0918",
           "released": {
             "time": "2027-01-01T01:26:45Z",
@@ -845598,14 +845662,6 @@
           "version": "0.21.3-nightly20261229+372c9532",
           "released": {
             "time": "2026-12-29T03:00:18Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.21.3-nightly20261225+a10db3fb",
-          "released": {
-            "time": "2026-12-25T00:13:19Z",
             "source": "publisher"
           },
           "sets": []
@@ -850646,6 +850702,14 @@
       "origin": "aqua:rs/curlie",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "1.9.0",
+          "released": {
+            "time": "2027-01-01T18:44:30Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "1.8.2",
           "released": {
@@ -857276,6 +857340,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.2.0",
+          "released": {
+            "time": "2027-01-02T06:49:57Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.1.0",
           "released": {
             "time": "2026-12-24T05:13:50Z",
@@ -857663,14 +857735,6 @@
           "version": "1.4.0",
           "released": {
             "time": "2022-08-05T02:54:54Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.3.1",
-          "released": {
-            "time": "2022-07-01T08:27:59Z",
             "source": "publisher"
           },
           "sets": []
@@ -858090,6 +858154,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.39.1",
+          "released": {
+            "time": "2027-01-01T19:57:28Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.39.0",
           "released": {
             "time": "2027-01-01T10:59:49Z",
@@ -858477,14 +858549,6 @@
           "version": "0.26.3",
           "released": {
             "time": "2026-10-23T12:34:24Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.26.2",
-          "released": {
-            "time": "2026-10-22T06:20:37Z",
             "source": "publisher"
           },
           "sets": []
@@ -1206347,6 +1206411,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "15.6.0",
+          "released": {
+            "time": "2027-01-02T08:19:23Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "15.5.0",
           "released": {
             "time": "2026-12-28T12:53:58Z",
@@ -1206734,14 +1206806,6 @@
           "version": "9.3.1",
           "released": {
             "time": "2025-04-14T14:57:52Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "9.3.0",
-          "released": {
-            "time": "2025-04-01T08:24:55Z",
             "source": "publisher"
           },
           "sets": []
@@ -1221916,6 +1221980,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.8.0",
+          "released": {
+            "time": "2027-01-01T17:21:28Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.7.0",
           "released": {
             "time": "2026-12-12T13:27:50Z",
@@ -1223041,6 +1223113,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "6.1.1",
+          "released": {
+            "time": "2027-01-01T23:56:02Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "6.1.0",
+          "released": {
+            "time": "2027-01-01T17:30:13Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "6.0.1",
           "released": {
             "time": "2026-12-30T23:30:53Z",
@@ -1223420,22 +1223508,6 @@
           "version": "3.5.0",
           "released": {
             "time": "2026-02-22T11:17:24Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.4.0",
-          "released": {
-            "time": "2026-02-19T20:22:01Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.3.0",
-          "released": {
-            "time": "2026-02-18T12:05:04Z",
             "source": "publisher"
           },
           "sets": []
@@ -1227449,6 +1227521,30 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.47.7",
+          "released": {
+            "time": "2027-01-02T07:49:51Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "1.47.6",
+          "released": {
+            "time": "2027-01-01T23:17:51Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "1.47.5",
+          "released": {
+            "time": "2027-01-01T12:40:07Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.47.4",
           "released": {
             "time": "2027-01-01T08:33:31Z",
@@ -1227820,30 +1227916,6 @@
           "version": "1.40.8",
           "released": {
             "time": "2026-12-09T00:45:50Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.40.6",
-          "released": {
-            "time": "2026-12-08T07:48:52Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.40.5",
-          "released": {
-            "time": "2026-12-08T00:11:45Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "1.40.4",
-          "released": {
-            "time": "2026-12-07T13:33:15Z",
             "source": "publisher"
           },
           "sets": []
@@ -1249477,6 +1249549,510 @@
       "serving_class": "cache",
       "versions": [
         {
+          "version": "1.28.2",
+          "released": {
+            "time": "2027-01-02T09:59:07Z",
+            "source": "publisher"
+          },
+          "sets": [
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "starship",
+                    "origin": "default",
+                    "src": "starship"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:b00cf02ecf796054e36b179c83be0d74c4e5a0384764c0b1d8225bbe0418533c",
+                "full": "sha256:90e7d3fbe3ec10832faaab66145c1cab0a411a944158c249178886a1abfa2b85"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "starship-x86_64-apple-darwin.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "darwin/amd64/native",
+              "reason": null,
+              "recipe_digest": "sha256:789eeed48da9bd9d5a15b720c65a99f5a6857f6acfa99e42b9104c4b1a3c30ce",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:starship/starship",
+                "name": "starship/starship",
+                "publisher": "starship",
+                "repository": "starship/starship"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/starship/starship/releases/download/v1.28.2/starship-x86_64-apple-darwin.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/starship/starship/releases/download/v1.28.2/starship-x86_64-apple-darwin.tar.gz.sha256"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:00723cdcff66d3c1ac6328848b7a1b56c2a6efbfc4adae9878a1425c9dac6709",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "00723cdcff66d3c1ac6328848b7a1b56c2a6efbfc4adae9878a1425c9dac6709"
+                  },
+                  "size": 5151115
+                },
+                "lock": {
+                  "evidence_digest": "sha256:04b5f96018ed5fe9ebaae379acbd7aee8c0242e5408742c0c28e7fd6e4b43921",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:00723cdcff66d3c1ac6328848b7a1b56c2a6efbfc4adae9878a1425c9dac6709",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[13]",
+                "normalized": "1.28.2",
+                "requested": "v1.28.2",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "starship",
+                    "origin": "default",
+                    "src": "starship"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:ffa7968255cf9fc759c8b9b4944ebd14c48bb4e668addb500d6d5690322aa66a",
+                "full": "sha256:56d6e0aea0e3a37d4b11e198291a783d17345a0416f7e51bb5208cb8342f53e1"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "starship-aarch64-apple-darwin.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "darwin/arm64/native",
+              "reason": null,
+              "recipe_digest": "sha256:789eeed48da9bd9d5a15b720c65a99f5a6857f6acfa99e42b9104c4b1a3c30ce",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:starship/starship",
+                "name": "starship/starship",
+                "publisher": "starship",
+                "repository": "starship/starship"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/starship/starship/releases/download/v1.28.2/starship-aarch64-apple-darwin.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/starship/starship/releases/download/v1.28.2/starship-aarch64-apple-darwin.tar.gz.sha256"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:418f2034a2e2ffd9d0c32f43ac22ea30f7259ca3b45e50fa6f56f7eacea4fb2a",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "418f2034a2e2ffd9d0c32f43ac22ea30f7259ca3b45e50fa6f56f7eacea4fb2a"
+                  },
+                  "size": 4588206
+                },
+                "lock": {
+                  "evidence_digest": "sha256:f6ffa0852de7ec899622b992d4234fa99505b92e67881bc3df5b8ea422873ff4",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:418f2034a2e2ffd9d0c32f43ac22ea30f7259ca3b45e50fa6f56f7eacea4fb2a",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[13]",
+                "normalized": "1.28.2",
+                "requested": "v1.28.2",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "starship",
+                    "origin": "default",
+                    "src": "starship"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:90a0ec3167087ce5e6d9fd9c1ee6dcc8c52e88478b7343bf2e80c6b8a7703208",
+                "full": "sha256:c1fa05a00cc8e4694695f69c15b3fb4cdbeb33ab8979c0a7a12e44a91091c6f1"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "starship-x86_64-unknown-linux-musl.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "linux/amd64/gnu",
+              "reason": null,
+              "recipe_digest": "sha256:789eeed48da9bd9d5a15b720c65a99f5a6857f6acfa99e42b9104c4b1a3c30ce",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:starship/starship",
+                "name": "starship/starship",
+                "publisher": "starship",
+                "repository": "starship/starship"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/starship/starship/releases/download/v1.28.2/starship-x86_64-unknown-linux-musl.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/starship/starship/releases/download/v1.28.2/starship-x86_64-unknown-linux-musl.tar.gz.sha256"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:16fd950df14f210db93dfe31c81ba8acaa4efb0db5cb5162d8cee99fbb36cc98",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "16fd950df14f210db93dfe31c81ba8acaa4efb0db5cb5162d8cee99fbb36cc98"
+                  },
+                  "size": 5674740
+                },
+                "lock": {
+                  "evidence_digest": "sha256:ae1d944da6fbf7f66ff92137797944d6235a9f71072857691055611a284611d9",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:16fd950df14f210db93dfe31c81ba8acaa4efb0db5cb5162d8cee99fbb36cc98",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[13]",
+                "normalized": "1.28.2",
+                "requested": "v1.28.2",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "starship",
+                    "origin": "default",
+                    "src": "starship"
+                  }
+                ],
+                "format": "tar.gz",
+                "layout_kind": "tar.gz"
+              },
+              "digests": {
+                "declared": "sha256:34ddb6e1dc5ccb5ffe6e9095e28bee9e74e672139140257d11430c2b4b7ce5ef",
+                "full": "sha256:0a478bfb14861060f43ab3efba5947592bc2619f7ff7114b5b2a0407bd2b7921"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "starship-aarch64-unknown-linux-musl.tar.gz"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "linux/arm64/gnu",
+              "reason": null,
+              "recipe_digest": "sha256:789eeed48da9bd9d5a15b720c65a99f5a6857f6acfa99e42b9104c4b1a3c30ce",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:starship/starship",
+                "name": "starship/starship",
+                "publisher": "starship",
+                "repository": "starship/starship"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/starship/starship/releases/download/v1.28.2/starship-aarch64-unknown-linux-musl.tar.gz"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/starship/starship/releases/download/v1.28.2/starship-aarch64-unknown-linux-musl.tar.gz.sha256"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:eae0760af02b201faf07e08c08af1685b7ec6f95442fba320963d467d4454440",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "eae0760af02b201faf07e08c08af1685b7ec6f95442fba320963d467d4454440"
+                  },
+                  "size": 5175996
+                },
+                "lock": {
+                  "evidence_digest": "sha256:d4794edc33615c3c607e1cd47fc8d025d52dd3150b5ede8767c5272a0513c74f",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:eae0760af02b201faf07e08c08af1685b7ec6f95442fba320963d467d4454440",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[13]",
+                "normalized": "1.28.2",
+                "requested": "v1.28.2",
+                "source": "requested"
+              }
+            },
+            {
+              "archive": {
+                "files": [
+                  {
+                    "name": "starship",
+                    "origin": "default",
+                    "src": "starship.exe"
+                  }
+                ],
+                "format": "zip",
+                "layout_kind": "zip"
+              },
+              "digests": {
+                "declared": "sha256:243f9bb974e3a3d43fdb59a77dbf6e27be4ac3e03765ff00d1994279c52eec28",
+                "full": "sha256:ec293507ac615d995aa901799b79c7dc1f5678b9e1f0990c89ea283e97691801"
+              },
+              "evidence": [
+                {
+                  "egress_hosts": [],
+                  "id": "checksum#0",
+                  "lock_kind": "digest-only",
+                  "method": "checksum",
+                  "origin": "recipe",
+                  "params": {
+                    "algorithm": "sha256",
+                    "entry_name": "starship-x86_64-pc-windows-msvc.zip"
+                  },
+                  "subject": "artifact",
+                  "supplement": null,
+                  "uses": [
+                    "checksum"
+                  ]
+                }
+              ],
+              "platform": "windows/amd64/msvc",
+              "reason": null,
+              "recipe_digest": "sha256:789eeed48da9bd9d5a15b720c65a99f5a6857f6acfa99e42b9104c4b1a3c30ce",
+              "release": {
+                "precision": null,
+                "source": "none",
+                "time": null
+              },
+              "snapshot_digest": "sha256:52a43b0b2817a56fe7566625809d7cca41a1178ccae2b152941221b516e70228",
+              "source_kind": "github_release",
+              "status": "resolved",
+              "tier": "verified",
+              "tool": {
+                "id": "aqua:starship/starship",
+                "name": "starship/starship",
+                "publisher": "starship",
+                "repository": "starship/starship"
+              },
+              "urls": [
+                {
+                  "role": "artifact",
+                  "url": "https://github.com/starship/starship/releases/download/v1.28.2/starship-x86_64-pc-windows-msvc.zip"
+                },
+                {
+                  "role": "checksum",
+                  "url": "https://github.com/starship/starship/releases/download/v1.28.2/starship-x86_64-pc-windows-msvc.zip.sha256"
+                }
+              ],
+              "verified": {
+                "artifact": {
+                  "agree": true,
+                  "digest": "sha256:485248c6d45ce5f5ecf05bac783bfadfd2f86dc65d3b9b393d99843eb1c869d3",
+                  "publisher_digest": {
+                    "algorithm": "sha256",
+                    "value": "485248c6d45ce5f5ecf05bac783bfadfd2f86dc65d3b9b393d99843eb1c869d3"
+                  },
+                  "size": 5557757
+                },
+                "lock": {
+                  "evidence_digest": "sha256:ff35344a649db89b3241b6f72144b86b3ab71af48e7c0c72192603b28c1a17b1",
+                  "kind": "digest-only",
+                  "subject_digest": "sha256:485248c6d45ce5f5ecf05bac783bfadfd2f86dc65d3b9b393d99843eb1c869d3",
+                  "verifier_digest": "sha256:bb1d8b2f1c3e90d5183e8ece9e8ef954b0ec2a094e61bbcf2caf478afab77ea3"
+                },
+                "observed_redirect_hosts": [
+                  "release-assets.githubusercontent.com"
+                ],
+                "results": [
+                  {
+                    "detail": null,
+                    "evidence": "checksum#0",
+                    "identity": null,
+                    "outcome": "verified",
+                    "verifier": null
+                  }
+                ],
+                "status": "ok"
+              },
+              "version": {
+                "branch": "override[13]",
+                "normalized": "1.28.2",
+                "requested": "v1.28.2",
+                "source": "requested"
+              }
+            }
+          ]
+        },
+        {
           "version": "1.28.1",
           "released": {
             "time": "2026-12-19T17:42:17Z",
@@ -1252840,14 +1253416,6 @@
           "version": "1.0.0",
           "released": {
             "time": "2021-11-09T21:43:51Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.58.0",
-          "released": {
-            "time": "2021-09-21T13:49:04Z",
             "source": "publisher"
           },
           "sets": []
@@ -1280961,8 +1281529,8 @@
             {
               "archive": null,
               "digests": {
-                "declared": "sha256:e65babc64640acbd17926cb69bf90d9324009f2cac6b2c1b7dc93cfbb1f5c05a",
-                "full": "sha256:748471b39cd8ad27d3e40a0a4dd76c390fdd9ffa14fd1d669fa1870ab63099c4"
+                "declared": "sha256:66e41cdc4dffa153bcadd41a398cc9db054b7f87e115fc76e9ddc6f0ff536fab",
+                "full": "sha256:256e5ead29099845b803156db6473bc84794ee3df4f7abee4d285ead9db73f45"
               },
               "evidence": [],
               "platform": "darwin/amd64/native",
@@ -1280976,7 +1281544,7 @@
                 "source": "none",
                 "time": null
               },
-              "snapshot_digest": "sha256:cb8399caebc07c50cdba470a981ee00ad2880d9e0b02d189eba23d6720294de7",
+              "snapshot_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "source_kind": "http",
               "status": "unsupported",
               "tier": "discovery",
@@ -1280998,8 +1281566,8 @@
             {
               "archive": null,
               "digests": {
-                "declared": "sha256:38d397abb6fc0e31eaf374e946ce825199bd278b470917a56ee7294e9bb44f85",
-                "full": "sha256:e99af0f4034555d1ccc8d26402eb666c2e04c7efcb864e1499e9838ad5121ced"
+                "declared": "sha256:0dc65250ccd5e51ff1dcbc83adf20f9882fe5b7cf1284126ea5802b0ffbe859a",
+                "full": "sha256:45963b6ae097198dbbe380c9b8431f175e6aa2af15c4cc54397f64b39f282cc3"
               },
               "evidence": [],
               "platform": "darwin/arm64/native",
@@ -1281013,7 +1281581,7 @@
                 "source": "none",
                 "time": null
               },
-              "snapshot_digest": "sha256:cb8399caebc07c50cdba470a981ee00ad2880d9e0b02d189eba23d6720294de7",
+              "snapshot_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "source_kind": "http",
               "status": "unsupported",
               "tier": "discovery",
@@ -1281035,8 +1281603,8 @@
             {
               "archive": null,
               "digests": {
-                "declared": "sha256:06aa0fa91b69c87dfa1dc056b84a3382013d38323f8c97d2e130ffa40a57402e",
-                "full": "sha256:f480dd3cba70fea4a86c94da6f7a0aae761a0ac71f77fb12c1639ba2e3beae83"
+                "declared": "sha256:1a307db954523de7ce2ed44d121955dd54183a04307527f574451b0349c8a731",
+                "full": "sha256:91e17ab84d8d9f931b07c763d8e6d09f2e0776833c9b7ec0fb80a42ba8fed62f"
               },
               "evidence": [],
               "platform": "linux/amd64/gnu",
@@ -1281050,7 +1281618,7 @@
                 "source": "none",
                 "time": null
               },
-              "snapshot_digest": "sha256:cb8399caebc07c50cdba470a981ee00ad2880d9e0b02d189eba23d6720294de7",
+              "snapshot_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "source_kind": "http",
               "status": "error",
               "tier": "discovery",
@@ -1281072,8 +1281640,8 @@
             {
               "archive": null,
               "digests": {
-                "declared": "sha256:b96e601d538814e73bfcd6aadfee2327947ed238c52888a57be1f1cee2adcbe5",
-                "full": "sha256:c1fa338b4872d48993b372f41ed4185df9a338aa973848a17c69f6e82fa3097f"
+                "declared": "sha256:25ec9695d9bf5e8783d1e91d3fdae487bcfdd582f665b2a6373ae3cb0dda4d16",
+                "full": "sha256:999cd243e59699685892a3088fca36430810434208889d13deeff2e55da20d26"
               },
               "evidence": [],
               "platform": "linux/arm64/gnu",
@@ -1281087,7 +1281655,7 @@
                 "source": "none",
                 "time": null
               },
-              "snapshot_digest": "sha256:cb8399caebc07c50cdba470a981ee00ad2880d9e0b02d189eba23d6720294de7",
+              "snapshot_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "source_kind": "http",
               "status": "error",
               "tier": "discovery",
@@ -1281109,8 +1281677,8 @@
             {
               "archive": null,
               "digests": {
-                "declared": "sha256:036a841fc92722c0bbb0698a853ae116f9d5b70e7e003728f43b0fbfae6828b9",
-                "full": "sha256:2367985e03576a1358596aa0dd7149ed3b5b0733e9ee7440b0585de8415c1202"
+                "declared": "sha256:389cb35d21c4b16f121eee9c0a491310e17a89af0b8a30a5edf0985a3a3e5125",
+                "full": "sha256:b2a35b71aae8360e4e03f2ca1c57ece47834aa09eadddce448ff1e55cced9c7e"
               },
               "evidence": [],
               "platform": "windows/amd64/msvc",
@@ -1281124,7 +1281692,7 @@
                 "source": "none",
                 "time": null
               },
-              "snapshot_digest": "sha256:cb8399caebc07c50cdba470a981ee00ad2880d9e0b02d189eba23d6720294de7",
+              "snapshot_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "source_kind": "http",
               "status": "unsupported",
               "tier": "discovery",
@@ -1281155,8 +1281723,8 @@
             {
               "archive": null,
               "digests": {
-                "declared": "sha256:7597350724c228ac32fd0beace901777f0506650742af2db24ef11100c3ede3e",
-                "full": "sha256:9b21356826daa9aae7c8c1b69250c99ec9676eea468d53f891e513ffa1cab8dc"
+                "declared": "sha256:fe8b62bc203738727be5ed9b669ac89a03551356d5c814a1ac99cf378e913bfe",
+                "full": "sha256:2ca460368ab1eb65a17e6f415eb0e98c6fd266ca131cce3e2d97cc515cf71b8f"
               },
               "evidence": [],
               "platform": "darwin/amd64/native",
@@ -1281170,7 +1281738,7 @@
                 "source": "none",
                 "time": null
               },
-              "snapshot_digest": "sha256:cb8399caebc07c50cdba470a981ee00ad2880d9e0b02d189eba23d6720294de7",
+              "snapshot_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "source_kind": "http",
               "status": "unsupported",
               "tier": "discovery",
@@ -1281192,8 +1281760,8 @@
             {
               "archive": null,
               "digests": {
-                "declared": "sha256:3fbc199b2893ab5aa9edd999df85a6b6e2edf859821c24438b005f68d65f4dc1",
-                "full": "sha256:980420f8df607ad7b5ed6df2caad3d8d76b38c9fe18d625d6c354ef126e4a044"
+                "declared": "sha256:2be21f00883753e3f49dbff2a00fcbc855d92cef0d780e87da74539955685dde",
+                "full": "sha256:775f8fe6a54a1a614a5bfff9117daa440c20f5d5a2a227027aed4ed68b1a2d47"
               },
               "evidence": [],
               "platform": "darwin/arm64/native",
@@ -1281207,7 +1281775,7 @@
                 "source": "none",
                 "time": null
               },
-              "snapshot_digest": "sha256:cb8399caebc07c50cdba470a981ee00ad2880d9e0b02d189eba23d6720294de7",
+              "snapshot_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "source_kind": "http",
               "status": "unsupported",
               "tier": "discovery",
@@ -1281229,8 +1281797,8 @@
             {
               "archive": null,
               "digests": {
-                "declared": "sha256:cfd9a7c3394db9c05914144aac7625f44fb8bd59882dd97a78ddfc02cad74858",
-                "full": "sha256:8d16a09e4685797c86cef1bbc9e590b941396cc190c6c3d9ba482a2dd059980d"
+                "declared": "sha256:49099e2ae8c081aee3bcb7b15f5432482e7bca6608f66338b14487225f4fb683",
+                "full": "sha256:5c5b26b246d0c0840d14b2316f852beb5b9f1ff4c52d29c6c686b54437f577dc"
               },
               "evidence": [],
               "platform": "linux/amd64/gnu",
@@ -1281244,7 +1281812,7 @@
                 "source": "none",
                 "time": null
               },
-              "snapshot_digest": "sha256:cb8399caebc07c50cdba470a981ee00ad2880d9e0b02d189eba23d6720294de7",
+              "snapshot_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "source_kind": "http",
               "status": "error",
               "tier": "discovery",
@@ -1281266,8 +1281834,8 @@
             {
               "archive": null,
               "digests": {
-                "declared": "sha256:d50d11035992207c5b145c3256fd167e6b8d83493dd3297a346384698e15bc16",
-                "full": "sha256:79708200a948d391b234ccc75adad2cb51d3271d1857fbee895b3a3f64a04551"
+                "declared": "sha256:a3778f2b2b59815421d4763985731dbd347ff3d99d1ef207ad8e98c273326481",
+                "full": "sha256:16e9c1c54ec2fbcefa170e57217375a8d54e6876f0bbe34f5d1941dd7bd67575"
               },
               "evidence": [],
               "platform": "linux/arm64/gnu",
@@ -1281281,7 +1281849,7 @@
                 "source": "none",
                 "time": null
               },
-              "snapshot_digest": "sha256:cb8399caebc07c50cdba470a981ee00ad2880d9e0b02d189eba23d6720294de7",
+              "snapshot_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "source_kind": "http",
               "status": "error",
               "tier": "discovery",
@@ -1281303,8 +1281871,8 @@
             {
               "archive": null,
               "digests": {
-                "declared": "sha256:bb1395247cbdf9af7cafc901b9a918f0c64a136f7cc96c310a9c18460ca0a0e7",
-                "full": "sha256:8f2469c75165c851d8db042871428d50c2d91283464256d106c3cd88ccf75e5a"
+                "declared": "sha256:0b9bcc100f93e515460b3ecd0ec56e93f4e4472500b78e0d1d123ceb66129685",
+                "full": "sha256:7fa37ba4db3004455ff003565b6fcca06368bf3d14f925425b331896df359186"
               },
               "evidence": [],
               "platform": "windows/amd64/msvc",
@@ -1281318,7 +1281886,7 @@
                 "source": "none",
                 "time": null
               },
-              "snapshot_digest": "sha256:cb8399caebc07c50cdba470a981ee00ad2880d9e0b02d189eba23d6720294de7",
+              "snapshot_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
               "source_kind": "http",
               "status": "unsupported",
               "tier": "discovery",
@@ -1284402,6 +1284970,14 @@
       "origin": "aqua:tak848/ccgate",
       "serving_class": "direct",
       "versions": [
+        {
+          "version": "0.12.0",
+          "released": {
+            "time": "2027-01-02T08:19:28Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
         {
           "version": "0.11.3",
           "released": {
@@ -1288205,6 +1288781,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.7.18",
+          "released": {
+            "time": "2027-01-02T02:17:42Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.7.17",
           "released": {
             "time": "2026-11-26T02:41:13Z",
@@ -1288592,14 +1289176,6 @@
           "version": "0.1.44",
           "released": {
             "time": "2026-01-23T15:18:53Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.1.43",
-          "released": {
-            "time": "2026-01-21T13:06:05Z",
             "source": "publisher"
           },
           "sets": []
@@ -1324678,6 +1325254,22 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "18.1.1",
+          "released": {
+            "time": "2027-01-01T16:48:02Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "18.1.0",
+          "released": {
+            "time": "2027-01-01T17:08:53Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "18.0.0",
           "released": {
             "time": "2026-12-06T16:36:58Z",
@@ -1325057,22 +1325649,6 @@
           "version": "14.0.1",
           "released": {
             "time": "2024-01-25T07:48:25Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "14.0.0",
-          "released": {
-            "time": "2024-01-22T03:19:59Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "13.0.0",
-          "released": {
-            "time": "2023-10-20T00:23:40Z",
             "source": "publisher"
           },
           "sets": []
@@ -1326098,6 +1326674,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "0.39.1",
+          "released": {
+            "time": "2027-01-01T19:43:09Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "0.39.0",
           "released": {
             "time": "2026-12-31T20:10:56Z",
@@ -1326485,14 +1327069,6 @@
           "version": "0.33.11",
           "released": {
             "time": "2026-09-04T14:29:18Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.33.10",
-          "released": {
-            "time": "2026-09-03T12:54:13Z",
             "source": "publisher"
           },
           "sets": []
@@ -1345918,6 +1346494,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "1.0.0-alpha.5",
+          "released": {
+            "time": "2027-01-02T10:18:27Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "1.0.0-alpha.4",
           "released": {
             "time": "2026-12-28T11:24:09Z",
@@ -1345945,6 +1346529,14 @@
           "version": "1.0.0-alpha.1",
           "released": {
             "time": "2026-12-25T11:01:26Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
+          "version": "0.936.0",
+          "released": {
+            "time": "2027-01-02T09:33:17Z",
             "source": "publisher"
           },
           "sets": []
@@ -1346297,22 +1346889,6 @@
           "version": "0.892.0",
           "released": {
             "time": "2026-12-13T03:51:26Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.891.0",
-          "released": {
-            "time": "2026-12-13T02:49:52Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "0.890.0",
-          "released": {
-            "time": "2026-12-12T18:41:21Z",
             "source": "publisher"
           },
           "sets": []
@@ -1356637,6 +1357213,14 @@
       "serving_class": "direct",
       "versions": [
         {
+          "version": "3.34.0",
+          "released": {
+            "time": "2027-01-01T20:43:50Z",
+            "source": "publisher"
+          },
+          "sets": []
+        },
+        {
           "version": "3.33.2",
           "released": {
             "time": "2026-12-26T15:12:35Z",
@@ -1357024,14 +1357608,6 @@
           "version": "3.4.2",
           "released": {
             "time": "2024-05-01T03:09:01Z",
-            "source": "publisher"
-          },
-          "sets": []
-        },
-        {
-          "version": "3.4.1",
-          "released": {
-            "time": "2024-04-08T11:05:42Z",
             "source": "publisher"
           },
           "sets": []
